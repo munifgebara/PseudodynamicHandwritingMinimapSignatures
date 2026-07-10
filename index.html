@@ -1,0 +1,258 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Pseudodynamic Handwriting Minimap Signatures</title>
+    <style>
+      :root {
+        color-scheme: light;
+        --bg: #f4f7f8;
+        --surface: #ffffff;
+        --ink: #172026;
+        --muted: #5f6f78;
+        --line: #d9e2e7;
+        --accent: #0f766e;
+        --accent-dark: #0b5f59;
+      }
+
+      * {
+        box-sizing: border-box;
+      }
+
+      body {
+        margin: 0;
+        background: var(--bg);
+        color: var(--ink);
+        font-family: Arial, Helvetica, sans-serif;
+        line-height: 1.55;
+      }
+
+      a {
+        color: var(--accent-dark);
+      }
+
+      .page {
+        width: min(1120px, calc(100% - 32px));
+        margin: 0 auto;
+      }
+
+      .hero {
+        display: grid;
+        grid-template-columns: minmax(0, 1.2fr) minmax(280px, 0.8fr);
+        gap: 40px;
+        align-items: center;
+        min-height: 78vh;
+        padding: 56px 0 36px;
+      }
+
+      .eyebrow {
+        margin: 0 0 12px;
+        color: var(--accent-dark);
+        font-size: 13px;
+        font-weight: 700;
+        letter-spacing: 0.08em;
+        text-transform: uppercase;
+      }
+
+      h1 {
+        margin: 0;
+        max-width: 880px;
+        font-size: clamp(38px, 7vw, 76px);
+        line-height: 1.02;
+        letter-spacing: 0;
+      }
+
+      .summary {
+        max-width: 760px;
+        margin: 24px 0 0;
+        color: var(--muted);
+        font-size: 20px;
+      }
+
+      .actions {
+        display: flex;
+        flex-wrap: wrap;
+        gap: 12px;
+        margin-top: 30px;
+      }
+
+      .button {
+        display: inline-flex;
+        align-items: center;
+        justify-content: center;
+        min-height: 44px;
+        padding: 0 18px;
+        border: 1px solid var(--accent);
+        border-radius: 6px;
+        background: var(--accent);
+        color: #ffffff;
+        font-weight: 700;
+        text-decoration: none;
+      }
+
+      .button:hover {
+        background: var(--accent-dark);
+      }
+
+      .button.secondary {
+        background: var(--surface);
+        color: var(--accent-dark);
+      }
+
+      .panel {
+        border: 1px solid var(--line);
+        border-radius: 8px;
+        background: var(--surface);
+        padding: 20px;
+      }
+
+      .encoding {
+        display: grid;
+        gap: 12px;
+      }
+
+      .encoding h2,
+      .links h2 {
+        margin: 0 0 8px;
+        font-size: 20px;
+      }
+
+      .encoding ul,
+      .links ul {
+        margin: 0;
+        padding-left: 20px;
+      }
+
+      .encoding li + li,
+      .links li + li {
+        margin-top: 8px;
+      }
+
+      .swatches {
+        display: grid;
+        grid-template-columns: repeat(5, 1fr);
+        gap: 6px;
+        margin: 12px 0 0;
+      }
+
+      .swatch {
+        height: 56px;
+        border: 1px solid var(--line);
+        border-radius: 6px;
+      }
+
+      .swatch:nth-child(1) {
+        background: rgb(220, 70, 50);
+      }
+
+      .swatch:nth-child(2) {
+        background: rgb(70, 190, 90);
+      }
+
+      .swatch:nth-child(3) {
+        background: rgb(55, 105, 220);
+      }
+
+      .swatch:nth-child(4) {
+        background: linear-gradient(90deg, #172026 20%, transparent 20% 40%, #172026 40% 60%, transparent 60% 80%, #172026 80%);
+      }
+
+      .swatch:nth-child(5) {
+        background: repeating-linear-gradient(90deg, #e1e1e1 0 10px, #ffffff 10px 18px);
+      }
+
+      .links {
+        display: grid;
+        grid-template-columns: 1fr 1fr;
+        gap: 16px;
+        padding: 20px 0 56px;
+      }
+
+      .note {
+        color: var(--muted);
+        font-size: 14px;
+      }
+
+      @media (max-width: 800px) {
+        .hero,
+        .links {
+          grid-template-columns: 1fr;
+        }
+
+        .hero {
+          min-height: auto;
+          padding-top: 36px;
+        }
+
+        .summary {
+          font-size: 18px;
+        }
+      }
+    </style>
+  </head>
+  <body>
+    <main class="page">
+      <section class="hero">
+        <div>
+          <p class="eyebrow">PaHaW visual analytics</p>
+          <h1>Pseudodynamic Handwriting Minimap Signatures</h1>
+          <p class="summary">
+            This project transforms online handwriting data from the PaHaW dataset into pseudo-dynamic minimap-style visual representations for exploratory Parkinson's disease handwriting analysis and future classification experiments.
+          </p>
+          <div class="actions" aria-label="Primary links">
+            <a class="button" href="web/viewer.html">Open Interactive Viewer</a>
+            <a class="button secondary" href="README.md">Read README</a>
+          </div>
+        </div>
+
+        <aside class="panel encoding" aria-label="V1 visual encoding">
+          <h2>Visual Encoding V1</h2>
+          <ul>
+            <li>White background.</li>
+            <li>Velocity mapped to the red channel.</li>
+            <li>Altitude mapped to the green channel.</li>
+            <li>Azimuth mapped to the blue channel.</li>
+            <li>Pressure mapped to line width.</li>
+            <li>In-air pen movement rendered as a very light gray dashed line.</li>
+          </ul>
+          <div class="swatches" aria-hidden="true">
+            <div class="swatch"></div>
+            <div class="swatch"></div>
+            <div class="swatch"></div>
+            <div class="swatch"></div>
+            <div class="swatch"></div>
+          </div>
+        </aside>
+      </section>
+
+      <section class="links" aria-label="Repository resources">
+        <article class="panel">
+          <h2>Open The Viewer</h2>
+          <p>
+            The animated viewer loads generated JSON data from <code>dataset/viewer_data/</code>, lets you choose a subject, and replays all available handwriting tasks in the browser.
+          </p>
+          <p class="note">
+            The viewer requires generated files such as <code>dataset/viewer_data/index.json</code>. If the data was not generated or published, the viewer shell will open but cannot load subjects.
+          </p>
+          <ul>
+            <li><a href="web/viewer.html">web/viewer.html</a></li>
+            <li><a href="dataset/viewer_data/index.json">dataset/viewer_data/index.json</a></li>
+          </ul>
+        </article>
+
+        <article class="panel">
+          <h2>Project Files</h2>
+          <p>
+            Source code is organized under <code>src/pdhms/</code>, executable scripts are under <code>scripts/</code>, and static viewer assets are under <code>web/</code>.
+          </p>
+          <ul>
+            <li><a href="README.md">README.md</a></li>
+            <li><a href="web/js/viewer.js">web/js/viewer.js</a></li>
+            <li><a href="web/css/viewer.css">web/css/viewer.css</a></li>
+          </ul>
+        </article>
+      </section>
+    </main>
+  </body>
+</html>

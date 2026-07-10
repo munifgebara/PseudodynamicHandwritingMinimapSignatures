@@ -1,5 +1,9 @@
 # Pseudodynamic Handwriting Minimap Signatures
 
+Project page: https://munifgebara.github.io/PseudodynamicHandwritingMinimapSignatures/
+
+Interactive viewer: https://munifgebara.github.io/PseudodynamicHandwritingMinimapSignatures/web/viewer.html
+
 Pseudo-dynamic handwriting minimap signatures are compact visual representations of online handwriting trajectories. This repository focuses on the PaHaW dataset and supports exploratory Parkinson's disease handwriting analysis, visual analytics, and future classification experiments.
 
 This is a research software project. It is not a medical diagnosis system and should not be described or used as a replacement for clinical assessment.
@@ -178,6 +182,20 @@ http://localhost:8000/web/viewer.html
 ```
 
 The viewer loads `dataset/viewer_data/index.json`, lets you select a subject, displays available tasks on one page, and replays handwriting with 1x, 2x, 4x, and 8x playback speeds.
+
+## GitHub Pages
+
+The static project page is published by GitHub Actions from the repository root. During deployment, the workflow generates `dataset/viewer_data/` so the browser viewer can load subject JSON data on GitHub Pages.
+
+1. Push changes to the default branch.
+2. Open GitHub repository settings.
+3. Go to Settings > Pages.
+4. Select GitHub Actions as the Pages source if it is not already selected.
+5. Open `https://munifgebara.github.io/PseudodynamicHandwritingMinimapSignatures/`.
+
+This repository currently uses `master` in `.github/workflows/pages.yml`. If the default branch is renamed to `main`, update the workflow branch filter from `master` to `main`.
+
+The GitHub Pages viewer uses relative paths, so it works under the repository subpath. The viewer still depends on generated JSON files in `dataset/viewer_data/`; the Pages workflow generates those files before uploading the static artifact.
 
 ## Repository Structure
 
