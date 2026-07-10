@@ -3,11 +3,14 @@
 from __future__ import annotations
 
 from dataclasses import dataclass
+import logging
 from pathlib import Path
 from typing import ClassVar
 
 import numpy as np
 from numpy.typing import NDArray
+
+logger = logging.getLogger(__name__)
 
 SVC_COLUMNS = (
     "y",
@@ -91,11 +94,13 @@ class SVCData:
         return self.column("pressure")
 
 
-def load_svc_file(path: Path, *, strict_count: bool = True) -> SVCData:
+def load_svc_file(path: Path, *, strict_count: bool = False) -> SVCData:
     """Load a PaHaW `.svc` file.
 
     The first line contains the expected point count. Remaining lines contain
     the seven numeric PaHaW columns in the order defined by `SVC_COLUMNS`.
+    Point-count mismatches are non-fatal by default because some PaHaW files
+    declare more samples than they contain.
     """
 
     path = Path(path)
@@ -111,7 +116,9 @@ def load_svc_file(path: Path, *, strict_count: bool = True) -> SVCData:
         data = np.empty((0, len(SVC_COLUMNS)), dtype=np.float64)
     else:
         data = np.loadtxt(path, skiprows=1, dtype=np.float64)
-        if data.ndim == 1:
+        if data.size == 0:
+            data = np.empty((0, len(SVC_COLUMNS)), dtype=np.float64)
+        elif data.ndim == 1:
             data = data.reshape(1, -1)
 
     if data.shape[1] != len(SVC_COLUMNS):
@@ -122,6 +129,14 @@ def load_svc_file(path: Path, *, strict_count: bool = True) -> SVCData:
     if strict_count and data.shape[0] != expected_point_count:
         raise ValueError(
             f"Expected {expected_point_count} points in {path}, got {data.shape[0]}."
+        )
+    if not strict_count and data.shape[0] != expected_point_count:
+        logger.warning(
+            "SVC point count mismatch in %s: expected %s, got %s. "
+            "Using available rows.",
+            path,
+            expected_point_count,
+            data.shape[0],
         )
 
     return SVCData(path=path, points=data)

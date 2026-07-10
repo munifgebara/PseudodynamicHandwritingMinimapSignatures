@@ -3,6 +3,7 @@
 from __future__ import annotations
 
 import argparse
+import logging
 from pathlib import Path
 import sys
 
@@ -19,6 +20,7 @@ from pdhms.preprocessing.normalization import (
     combine_normalization_stats,
     compute_normalization_stats,
 )
+from pdhms.utils.logging import configure_logging
 from pdhms.visualization.minimap_renderer import MinimapRenderConfig, render_minimap
 
 
@@ -148,6 +150,7 @@ def _positive_int(value: str) -> int:
 def main() -> int:
     """CLI entry point."""
 
+    configure_logging(logging.INFO)
     parser = build_parser()
     args = parser.parse_args()
     return create_minimaps(args)
