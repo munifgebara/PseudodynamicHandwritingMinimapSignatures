@@ -10,9 +10,19 @@ from pdhms.visualization.minimap_renderer import (
     render_minimap,
     render_minimap_image,
 )
+from pdhms.visualization.viewer_exporter import (
+    VIEWER_COLUMNS,
+    VIEWER_DATA_VERSION,
+    ViewerExportResult,
+    export_viewer_data,
+)
 
 __all__ = [
     "MinimapRenderConfig",
+    "VIEWER_COLUMNS",
+    "VIEWER_DATA_VERSION",
+    "ViewerExportResult",
+    "export_viewer_data",
     "normalized_channel_to_rgb_value",
     "pressure_to_line_width",
     "render_minimap",

@@ -5,7 +5,9 @@ from __future__ import annotations
 from dataclasses import dataclass
 from pathlib import Path
 import re
+from collections import defaultdict
 from collections.abc import Iterable, Sequence
+from numbers import Real
 
 _SVC_FILENAME_RE = re.compile(
     r"^(?P<subject>\d+)__(?P<task>\d+)_(?P<repetition>\d+)\.svc$",
@@ -44,12 +46,19 @@ class SVCFileInfo:
         return (subject_number, self.task_id, self.repetition_id, str(self.path))
 
 
-def normalize_subject_id(subject: str | int) -> str:
+def normalize_subject_id(subject: str | int | float) -> str:
     """Normalize subject identifiers to the PaHaW five-digit format."""
+
+    if isinstance(subject, Real) and not isinstance(subject, bool):
+        subject_number = float(subject)
+        if subject_number.is_integer():
+            return f"{int(subject_number):05d}"
 
     subject_text = str(subject).strip()
     if subject_text.isdigit():
         return f"{int(subject_text):05d}"
+    if subject_text.endswith(".0") and subject_text[:-2].isdigit():
+        return f"{int(subject_text[:-2]):05d}"
     return subject_text
 
 
@@ -109,6 +118,27 @@ def select_svc_files(
         files = files[:limit]
 
     return files
+
+
+def group_svc_files_by_subject(
+    files: Sequence[SVCFileInfo],
+) -> dict[str, dict[int, SVCFileInfo]]:
+    """Group selected `.svc` files by subject and task.
+
+    If multiple repetitions exist for the same subject/task, the first item by
+    deterministic sort order is used.
+    """
+
+    grouped: dict[str, dict[int, SVCFileInfo]] = defaultdict(dict)
+    for info in sorted(files, key=lambda item: item.sort_key()):
+        grouped[info.subject_id].setdefault(info.task_id, info)
+    return dict(grouped)
+
+
+def list_task_ids(files: Sequence[SVCFileInfo]) -> list[int]:
+    """Return sorted task IDs present in a sequence of indexed files."""
+
+    return sorted({info.task_id for info in files})
 
 
 def _normalize_subject_filter(subjects: Iterable[str] | None) -> set[str] | None:

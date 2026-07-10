@@ -1,0 +1,64 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>PaHaW Animated Handwriting Viewer</title>
+    <link rel="stylesheet" href="css/viewer.css">
+  </head>
+  <body>
+    <main class="app-shell">
+      <header class="topbar">
+        <div class="brand">
+          <h1>PaHaW Animated Viewer</h1>
+          <p>Pseudo-dynamic handwriting task replay</p>
+        </div>
+        <div class="subject-picker">
+          <label for="subject-select">Subject</label>
+          <select id="subject-select" disabled>
+            <option>Loading index...</option>
+          </select>
+        </div>
+      </header>
+
+      <section class="controls" aria-label="Playback controls">
+        <button id="play-button" type="button">Play</button>
+        <button id="pause-button" type="button">Pause</button>
+        <button id="reset-button" type="button">Reset</button>
+        <fieldset class="speed-control">
+          <legend>Speed</legend>
+          <label><input type="radio" name="speed" value="1" checked> 1x</label>
+          <label><input type="radio" name="speed" value="2"> 2x</label>
+          <label><input type="radio" name="speed" value="4"> 4x</label>
+          <label><input type="radio" name="speed" value="8"> 8x</label>
+        </fieldset>
+        <div class="time-readout">
+          <span id="time-label">0.00s</span>
+          <progress id="timeline" value="0" max="1"></progress>
+        </div>
+      </section>
+
+      <section class="subject-summary" aria-live="polite">
+        <dl id="metadata-grid" class="metadata-grid"></dl>
+      </section>
+
+      <section id="status" class="status" role="status">Load viewer data to begin.</section>
+      <section id="tasks-grid" class="tasks-grid" aria-label="Subject handwriting tasks"></section>
+    </main>
+
+    <template id="task-template">
+      <article class="task-card">
+        <div class="task-header">
+          <div>
+            <h2></h2>
+            <p class="task-meta"></p>
+          </div>
+          <canvas class="pen-canvas" width="96" height="64" aria-label="Pen azimuth projection"></canvas>
+        </div>
+        <canvas class="task-canvas" width="420" height="320"></canvas>
+      </article>
+    </template>
+
+    <script src="js/viewer.js" defer></script>
+  </body>
+</html>

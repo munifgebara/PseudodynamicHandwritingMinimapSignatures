@@ -133,6 +133,52 @@ Useful options:
 
 `global` computes normalization ranges across the selected files before rendering. This is better suited for cross-subject comparison and future machine learning experiments.
 
+## Generate Animated Viewer Data
+
+Create multilevel JSON data for the HTML viewer:
+
+```bash
+python scripts/create_viewer_data.py --dataset-root dataset/PaHaW --output-dir dataset/viewer_data --overwrite
+```
+
+Generate a small sample:
+
+```bash
+python scripts/create_viewer_data.py --dataset-root dataset/PaHaW --output-dir dataset/viewer_data --limit-subjects 2 --overwrite
+```
+
+Useful options:
+
+```text
+--subjects 00053 00066
+--tasks 1 2 3 4 5 6 7 8
+--limit-subjects 2
+--overwrite
+```
+
+The exporter creates:
+
+```text
+dataset/viewer_data/index.json
+dataset/viewer_data/subjects/subject_00053.json
+```
+
+## Animated HTML Viewer
+
+Browsers usually block `fetch` requests when `viewer.html` is opened directly with `file://`. Start a local static server from the repository root:
+
+```bash
+python -m http.server 8000
+```
+
+Then open:
+
+```text
+http://localhost:8000/web/viewer.html
+```
+
+The viewer loads `dataset/viewer_data/index.json`, lets you select a subject, displays available tasks on one page, and replays handwriting with 1x, 2x, 4x, and 8x playback speeds.
+
 ## Repository Structure
 
 ```text
@@ -155,7 +201,8 @@ Useful options:
 |   |-- models/
 |   `-- reports/
 |-- scripts/
-|   `-- create_minimaps.py
+|   |-- create_minimaps.py
+|   `-- create_viewer_data.py
 |-- src/
 |   `-- pdhms/
 |       |-- pahaw/
@@ -166,6 +213,9 @@ Useful options:
 |       `-- utils/
 |-- tests/
 `-- web/
+    |-- viewer.html
+    |-- css/
+    `-- js/
 ```
 
 Key modules:
@@ -175,7 +225,9 @@ Key modules:
 - `pdhms.preprocessing.kinematics`: computes segment velocity.
 - `pdhms.preprocessing.normalization`: computes per-file and global normalization ranges.
 - `pdhms.visualization.minimap_renderer`: renders V1 minimap images.
+- `pdhms.visualization.viewer_exporter`: exports multilevel JSON for the animated viewer.
 - `scripts/create_minimaps.py`: command-line entry point.
+- `scripts/create_viewer_data.py`: viewer JSON export entry point.
 
 ## Testing
 
@@ -195,6 +247,12 @@ Minimum functional smoke test:
 
 ```bash
 python scripts/create_minimaps.py --dataset-root dataset/PaHaW --output-dir dataset/minimaps --limit 4 --normalization per_file --overwrite
+```
+
+Minimum viewer data smoke test:
+
+```bash
+python scripts/create_viewer_data.py --dataset-root dataset/PaHaW --output-dir dataset/viewer_data --limit-subjects 2 --overwrite
 ```
 
 ## Research Roadmap

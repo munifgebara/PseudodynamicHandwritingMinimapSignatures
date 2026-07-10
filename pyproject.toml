@@ -9,6 +9,7 @@ description = "Pseudo-dynamic handwriting minimap signatures for PaHaW handwriti
 requires-python = ">=3.10"
 dependencies = [
     "numpy",
+    "openpyxl",
     "pillow",
 ]
 
