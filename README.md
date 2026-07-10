@@ -185,7 +185,7 @@ The viewer loads `dataset/viewer_data/index.json`, lets you select a subject, di
 
 ## GitHub Pages
 
-The static project page is published by GitHub Actions from the repository root. During deployment, the workflow generates `dataset/viewer_data/` so the browser viewer can load subject JSON data on GitHub Pages.
+The static project page is published by GitHub Actions from the repository root. During deployment, the workflow generates `dataset/viewer_data/` so the browser viewer can load subject JSON data on GitHub Pages. The workflow attempts to enable GitHub Pages automatically through `actions/configure-pages`.
 
 1. Push changes to the default branch.
 2. Open GitHub repository settings.
@@ -193,7 +193,7 @@ The static project page is published by GitHub Actions from the repository root.
 4. Select GitHub Actions as the Pages source if it is not already selected.
 5. Open `https://munifgebara.github.io/PseudodynamicHandwritingMinimapSignatures/`.
 
-This repository currently uses `master` in `.github/workflows/pages.yml`. If the default branch is renamed to `main`, update the workflow branch filter from `master` to `main`.
+If the first workflow run fails because Pages is not enabled, set Settings > Pages > Source to GitHub Actions and rerun the workflow. This repository currently uses `master` in `.github/workflows/pages.yml`. If the default branch is renamed to `main`, update the workflow branch filter from `master` to `main`.
 
 The GitHub Pages viewer uses relative paths, so it works under the repository subpath. The viewer still depends on generated JSON files in `dataset/viewer_data/`; the Pages workflow generates those files before uploading the static artifact.
 
