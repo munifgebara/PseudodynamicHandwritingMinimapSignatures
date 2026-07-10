@@ -1,0 +1,9 @@
+numpy
+pandas
+pillow
+matplotlib
+scikit-image
+scikit-learn
+joblib
+tqdm
+pytest

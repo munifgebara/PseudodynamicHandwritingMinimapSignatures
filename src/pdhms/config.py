@@ -1,0 +1,13 @@
+"""Project-level defaults for minimap generation."""
+
+from __future__ import annotations
+
+DEFAULT_IMAGE_SIZE = 512
+DEFAULT_NORMALIZATION = "per_file"
+DEFAULT_MIN_WIDTH = 0.8
+DEFAULT_MAX_WIDTH = 6.0
+DEFAULT_AIR_COLOR = (225, 225, 225)
+DEFAULT_AIR_WIDTH = 1.0
+DEFAULT_AIR_DASH = (4.0, 4.0)
+DEFAULT_BACKGROUND_COLOR = (255, 255, 255)
+DEFAULT_CANVAS_MARGIN = 16
