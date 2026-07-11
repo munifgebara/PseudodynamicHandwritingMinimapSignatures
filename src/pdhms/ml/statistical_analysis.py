@@ -1,0 +1,125 @@
+"""Statistical comparison helpers for paired OOF predictions."""
+
+from __future__ import annotations
+
+from dataclasses import dataclass
+from typing import Sequence
+
+import numpy as np
+from sklearn.metrics import f1_score
+
+
+@dataclass(frozen=True)
+class PairedComparisonResult:
+    """Result of a paired model comparison."""
+
+    baseline_macro_f1: float
+    candidate_macro_f1: float
+    difference_macro_f1: float
+    permutation_p_value: float | None
+    mcnemar_p_value: float | None
+    n_pairs: int
+    note: str
+
+
+def paired_permutation_test_macro_f1(
+    y_true: Sequence[str],
+    baseline_pred: Sequence[str],
+    candidate_pred: Sequence[str],
+    *,
+    n_permutations: int = 2000,
+    random_seed: int = 42,
+) -> PairedComparisonResult:
+    """Compare two paired prediction sets with a label-swap permutation test."""
+
+    y_true_array = np.asarray(y_true)
+    baseline_array = np.asarray(baseline_pred)
+    candidate_array = np.asarray(candidate_pred)
+    if not (len(y_true_array) == len(baseline_array) == len(candidate_array)):
+        raise ValueError("Paired comparison inputs must have the same length.")
+    if len(y_true_array) == 0:
+        return PairedComparisonResult(0.0, 0.0, 0.0, None, None, 0, "No paired rows.")
+
+    baseline_score = _macro_f1(y_true_array, baseline_array)
+    candidate_score = _macro_f1(y_true_array, candidate_array)
+    observed_diff = candidate_score - baseline_score
+
+    rng = np.random.default_rng(random_seed)
+    extreme_count = 0
+    for _ in range(n_permutations):
+        swap = rng.random(len(y_true_array)) < 0.5
+        perm_baseline = baseline_array.copy()
+        perm_candidate = candidate_array.copy()
+        perm_baseline[swap], perm_candidate[swap] = (
+            perm_candidate[swap],
+            perm_baseline[swap],
+        )
+        diff = _macro_f1(y_true_array, perm_candidate) - _macro_f1(y_true_array, perm_baseline)
+        if abs(diff) >= abs(observed_diff):
+            extreme_count += 1
+
+    p_value = (extreme_count + 1) / (n_permutations + 1)
+    return PairedComparisonResult(
+        baseline_macro_f1=baseline_score,
+        candidate_macro_f1=candidate_score,
+        difference_macro_f1=observed_diff,
+        permutation_p_value=float(p_value),
+        mcnemar_p_value=mcnemar_exact_p_value(
+            y_true_array,
+            baseline_array,
+            candidate_array,
+        ),
+        n_pairs=int(len(y_true_array)),
+        note="Permutation test swaps paired predictions within the same subject/split rows.",
+    )
+
+
+def mcnemar_exact_p_value(
+    y_true: Sequence[str],
+    baseline_pred: Sequence[str],
+    candidate_pred: Sequence[str],
+) -> float | None:
+    """Compute a two-sided exact McNemar p-value for paired correctness."""
+
+    y_true_array = np.asarray(y_true)
+    baseline_correct = np.asarray(baseline_pred) == y_true_array
+    candidate_correct = np.asarray(candidate_pred) == y_true_array
+    b = int(np.sum(baseline_correct & ~candidate_correct))
+    c = int(np.sum(~baseline_correct & candidate_correct))
+    n = b + c
+    if n == 0:
+        return None
+    tail = sum(_binomial_probability(n, k, 0.5) for k in range(0, min(b, c) + 1))
+    return float(min(1.0, 2.0 * tail))
+
+
+def comparison_to_dict(result: PairedComparisonResult) -> dict[str, object]:
+    """Serialize a paired comparison result."""
+
+    return {
+        "baseline_macro_f1": result.baseline_macro_f1,
+        "candidate_macro_f1": result.candidate_macro_f1,
+        "difference_macro_f1": result.difference_macro_f1,
+        "permutation_p_value": result.permutation_p_value,
+        "mcnemar_p_value": result.mcnemar_p_value,
+        "n_pairs": result.n_pairs,
+        "note": result.note,
+    }
+
+
+def _macro_f1(y_true: Sequence[str], y_pred: Sequence[str]) -> float:
+    return float(
+        f1_score(
+            y_true,
+            y_pred,
+            labels=["H", "PD"],
+            average="macro",
+            zero_division=0,
+        )
+    )
+
+
+def _binomial_probability(n: int, k: int, p: float) -> float:
+    from math import comb
+
+    return comb(n, k) * (p**k) * ((1 - p) ** (n - k))
