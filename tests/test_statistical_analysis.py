@@ -31,6 +31,17 @@ def test_mcnemar_returns_probability_or_none() -> None:
     assert p_value is None or 0.0 <= p_value <= 1.0
 
 
+def test_mcnemar_handles_large_paired_outputs_without_overflow() -> None:
+    y_true = ["H", "PD"] * 5000
+    baseline = ["H", "H"] * 5000
+    candidate = ["H", "PD"] * 5000
+
+    p_value = mcnemar_exact_p_value(y_true, baseline, candidate)
+
+    assert p_value is not None
+    assert 0.0 <= p_value <= 1.0
+
+
 def test_task_level_alignment_requires_subject_and_task() -> None:
     left = [{"repeat": 1, "outer_fold": 1, "subject_id": "00001", "y_true": "H", "y_pred": "H"}]
     right = [{"repeat": 1, "outer_fold": 1, "subject_id": "00001", "task_id": 2, "y_true": "H", "y_pred": "PD"}]

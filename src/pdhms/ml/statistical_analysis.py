@@ -89,7 +89,7 @@ def mcnemar_exact_p_value(
     n = b + c
     if n == 0:
         return None
-    tail = sum(_binomial_probability(n, k, 0.5) for k in range(0, min(b, c) + 1))
+    tail = _binomial_half_cdf(n, min(b, c))
     return float(min(1.0, 2.0 * tail))
 
 
@@ -199,3 +199,21 @@ def _binomial_probability(n: int, k: int, p: float) -> float:
     from math import comb
 
     return comb(n, k) * (p**k) * ((1 - p) ** (n - k))
+
+
+def _binomial_half_cdf(n: int, max_k: int) -> float:
+    """Compute P[X <= max_k] for X~Binomial(n, 0.5) without integer overflow."""
+
+    from math import exp, fsum, lgamma, log
+
+    if max_k < 0:
+        return 0.0
+    if max_k >= n:
+        return 1.0
+    log_half = log(0.5)
+    log_probs = [
+        lgamma(n + 1) - lgamma(k + 1) - lgamma(n - k + 1) + n * log_half
+        for k in range(max_k + 1)
+    ]
+    max_log = max(log_probs)
+    return float(exp(max_log) * fsum(exp(value - max_log) for value in log_probs))
