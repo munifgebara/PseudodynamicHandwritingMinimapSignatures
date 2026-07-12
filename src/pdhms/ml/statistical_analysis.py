@@ -107,6 +107,58 @@ def comparison_to_dict(result: PairedComparisonResult) -> dict[str, object]:
     }
 
 
+def align_task_level_predictions(
+    left_rows: Sequence[dict[str, object]],
+    right_rows: Sequence[dict[str, object]],
+) -> list[tuple[dict[str, object], dict[str, object]]]:
+    """Align task-level predictions by repeat, fold, subject, and task."""
+
+    return _align_predictions(
+        left_rows,
+        right_rows,
+        keys=("repeat", "outer_fold", "subject_id", "task_id"),
+    )
+
+
+def align_subject_level_predictions(
+    left_rows: Sequence[dict[str, object]],
+    right_rows: Sequence[dict[str, object]],
+) -> list[tuple[dict[str, object], dict[str, object]]]:
+    """Align subject-level predictions by repeat, fold, and subject."""
+
+    return _align_predictions(
+        left_rows,
+        right_rows,
+        keys=("repeat", "outer_fold", "subject_id"),
+    )
+
+
+def paired_comparison_from_aligned(
+    aligned_rows: Sequence[tuple[dict[str, object], dict[str, object]]],
+    *,
+    n_permutations: int = 2000,
+    random_seed: int = 42,
+) -> dict[str, object]:
+    """Run paired comparison from already aligned row pairs."""
+
+    if not aligned_rows:
+        return {"status": "insufficient_data", "reason": "No aligned prediction pairs."}
+    y_true_left = [str(left["y_true"]) for left, _ in aligned_rows]
+    y_true_right = [str(right["y_true"]) for _, right in aligned_rows]
+    if y_true_left != y_true_right:
+        raise ValueError("Aligned prediction pairs have inconsistent y_true values.")
+    result = paired_permutation_test_macro_f1(
+        y_true_left,
+        [str(right["y_pred"]) for _, right in aligned_rows],
+        [str(left["y_pred"]) for left, _ in aligned_rows],
+        n_permutations=n_permutations,
+        random_seed=random_seed,
+    )
+    payload = comparison_to_dict(result)
+    payload["status"] = "completed"
+    return payload
+
+
 def _macro_f1(y_true: Sequence[str], y_pred: Sequence[str]) -> float:
     return float(
         f1_score(
@@ -117,6 +169,30 @@ def _macro_f1(y_true: Sequence[str], y_pred: Sequence[str]) -> float:
             zero_division=0,
         )
     )
+
+
+def _align_predictions(
+    left_rows: Sequence[dict[str, object]],
+    right_rows: Sequence[dict[str, object]],
+    *,
+    keys: Sequence[str],
+) -> list[tuple[dict[str, object], dict[str, object]]]:
+    right_by_key = {}
+    for row in right_rows:
+        missing = [key for key in keys if key not in row]
+        if missing:
+            raise ValueError(f"Right prediction row missing alignment keys {missing}: {row}")
+        right_by_key[tuple(row[key] for key in keys)] = row
+
+    aligned = []
+    for row in left_rows:
+        missing = [key for key in keys if key not in row]
+        if missing:
+            raise ValueError(f"Left prediction row missing alignment keys {missing}: {row}")
+        key = tuple(row[item] for item in keys)
+        if key in right_by_key:
+            aligned.append((row, right_by_key[key]))
+    return aligned
 
 
 def _binomial_probability(n: int, k: int, p: float) -> float:
