@@ -1,0 +1,5 @@
+# Optional GPU backend for descriptor extraction.
+# Install after requirements.txt when CUDA acceleration is desired:
+#   python -m pip install -r requirements-gpu.txt
+--index-url https://download.pytorch.org/whl/cu128
+torch
