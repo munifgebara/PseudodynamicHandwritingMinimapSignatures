@@ -3,7 +3,7 @@
     "branch":  "feature/minimap-encoding-v2",
     "pre_migration_tag":  "pre-minimap-encoding-v2",
     "initial_commit":  "214e86e289e7ebacb703491bc10a75e101881d96",
-    "final_commit":  "332d19cb9683de28bd54178a05fdf65ea66e8ca3",
+    "final_commit":  "ad119ba0e28b4853fb2fa46b5c2777196e99b07f",
     "created_at":  "2026-07-12T17:59:28-0300",
     "duration_seconds":  1.6158873999956995,
     "python_version":  "3.13.14 (tags/v3.13.14:fd17997, Jun 10 2026, 13:03:48) [MSC v.1944 64 bit (AMD64)]",
@@ -136,6 +136,12 @@
                   "pytest":  "67 passed, 2 warnings",
                   "ruff":  "not_run: ruff is not installed in .venv"
               },
-    "github_pages_url":  "https://munifgebara.github.io/PseudodynamicHandwritingMinimapSignatures/ (not verified for this branch)",
-    "publication_status":  "built_locally_not_deployed"
+    "github_pages_url":  "https://munifgebara.github.io/PseudodynamicHandwritingMinimapSignatures/",
+    "publication_status":  "published_and_verified",
+    "github_pages_workflow_run":  "https://github.com/munifgebara/PseudodynamicHandwritingMinimapSignatures/actions/runs/29208904464",
+    "github_pages_validation":  {
+                                    "status_code":  200,
+                                    "contains_minimap_v2":  true,
+                                    "contains_v1_reference":  false
+                                }
 }
