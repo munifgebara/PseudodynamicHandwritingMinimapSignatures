@@ -1,0 +1,246 @@
+"""Orchestrate Minimap Encoding V2 project rebuild."""
+
+from __future__ import annotations
+
+import argparse
+import json
+import logging
+import shutil
+import subprocess
+import sys
+import time
+from pathlib import Path
+
+PROJECT_ROOT = Path(__file__).resolve().parents[1]
+
+LOGGER = logging.getLogger("pdhms.rebuild_minimap_v2")
+
+
+def build_parser() -> argparse.ArgumentParser:
+    """Build the command-line parser."""
+
+    parser = argparse.ArgumentParser(description="Rebuild generated project artifacts for Minimap V2.")
+    parser.add_argument("--dataset-root", type=Path, default=Path("dataset/PaHaW"))
+    parser.add_argument("--output-root", type=Path, default=Path("outputs"))
+    parser.add_argument("--device", choices=("cpu", "cuda"), default="cpu")
+    parser.add_argument("--batch-size", type=int, default=64)
+    parser.add_argument("--tasks", nargs="*", type=int)
+    parser.add_argument("--clean", action="store_true")
+    parser.add_argument("--generate", action="store_true")
+    parser.add_argument("--validate", action="store_true")
+    parser.add_argument("--build-pages", action="store_true")
+    parser.add_argument("--stream-logs", action="store_true")
+    parser.add_argument("--resume", action="store_true")
+    parser.add_argument("--dry-run", action="store_true")
+    parser.add_argument("--overwrite", action="store_true")
+    return parser
+
+
+def main() -> int:
+    """CLI entry point."""
+
+    args = build_parser().parse_args()
+    configure_logging(args.output_root, stream=args.stream_logs)
+    start = time.perf_counter()
+    LOGGER.info("phase=start device=%s batch_size=%s", args.device, args.batch_size)
+    checkpoint_path = args.output_root / "manifests" / "minimap_v2" / "checkpoint.json"
+    checkpoint_path.parent.mkdir(parents=True, exist_ok=True)
+
+    if args.clean:
+        cleanup_generated_artifacts(args.dry_run)
+        write_checkpoint(checkpoint_path, "clean")
+    if args.generate:
+        run_generate(args)
+        write_checkpoint(checkpoint_path, "generate")
+    if args.validate:
+        run_validate(args)
+        write_checkpoint(checkpoint_path, "validate")
+    write_final_manifest(args, start)
+    if args.build_pages:
+        run_build_pages(args)
+        write_checkpoint(checkpoint_path, "build-pages")
+
+    LOGGER.info("phase=done elapsed=%.2fs", time.perf_counter() - start)
+    return 0
+
+
+def configure_logging(output_root: Path, *, stream: bool) -> None:
+    """Configure terminal and file logging."""
+
+    log_dir = output_root / "logs" / "minimap_v2"
+    log_dir.mkdir(parents=True, exist_ok=True)
+    handlers: list[logging.Handler] = [logging.FileHandler(log_dir / "rebuild.log", encoding="utf-8")]
+    if stream:
+        handlers.append(logging.StreamHandler(sys.stdout))
+    logging.basicConfig(
+        level=logging.INFO,
+        format="%(asctime)s %(levelname)s %(name)s %(message)s",
+        handlers=handlers,
+        force=True,
+    )
+
+
+def cleanup_generated_artifacts(dry_run: bool) -> None:
+    """Delete generated artifact roots listed in the deletion manifest."""
+
+    manifest_path = PROJECT_ROOT / "migration" / "minimap_v2" / "deletion_manifest.json"
+    if not manifest_path.exists():
+        LOGGER.warning("deletion_manifest_missing=%s", manifest_path)
+        return
+    manifest = json.loads(manifest_path.read_text(encoding="utf-8"))
+    workspace = Path(manifest["workspace_root"]).resolve()
+    protected = {workspace / item for item in manifest.get("protected_paths", [])}
+    removed: list[dict[str, object]] = []
+    for entry in manifest.get("entries", []):
+        target = Path(entry["absolute_path"]).resolve()
+        if not str(target).lower().startswith(str(workspace).lower()):
+            raise RuntimeError(f"Refusing to delete outside workspace: {target}")
+        if any(target == item or item in target.parents for item in protected):
+            raise RuntimeError(f"Refusing to delete protected path: {target}")
+        LOGGER.info("cleanup dry_run=%s target=%s", dry_run, target)
+        if not dry_run and target.exists():
+            if target.is_dir():
+                shutil.rmtree(target)
+            else:
+                target.unlink()
+            removed.append({"path": str(target), "kind": "directory" if entry["directory_count"] else "file"})
+    cleanup_report = PROJECT_ROOT / "migration" / "minimap_v2" / "cleanup_result.json"
+    cleanup_report.write_text(json.dumps({"dry_run": dry_run, "removed": removed}, indent=2), encoding="utf-8")
+
+
+def run_generate(args: argparse.Namespace) -> None:
+    """Run the V2 generator as a subprocess."""
+
+    command = [
+        sys.executable,
+        "-u",
+        "scripts/generate_minimaps.py",
+        "--dataset-root",
+        str(args.dataset_root),
+        "--output-dir",
+        "dataset/minimaps_v2",
+        "--output-root",
+        str(args.output_root),
+        "--device",
+        args.device,
+        "--batch-size",
+        str(args.batch_size),
+        "--validate-cpu-gpu-equivalence",
+        "--overwrite",
+        "--stream-logs",
+    ]
+    if args.tasks:
+        command += ["--tasks", *[str(item) for item in args.tasks]]
+    LOGGER.info("running=%s", " ".join(command))
+    subprocess.run(command, cwd=PROJECT_ROOT, check=True)
+
+
+def run_validate(args: argparse.Namespace) -> None:
+    """Run the V2 validator as a subprocess."""
+
+    command = [
+        sys.executable,
+        "-u",
+        "scripts/validate_minimaps.py",
+        "--minimaps-root",
+        "dataset/minimaps_v2",
+        "--output-root",
+        str(args.output_root),
+    ]
+    LOGGER.info("running=%s", " ".join(command))
+    subprocess.run(command, cwd=PROJECT_ROOT, check=True)
+
+
+def run_build_pages(args: argparse.Namespace) -> None:
+    """Run the GitHub Pages builder as a subprocess."""
+
+    command = [
+        sys.executable,
+        "-u",
+        "scripts/build_github_pages.py",
+        "--output-root",
+        str(args.output_root),
+        "--site-root",
+        ".",
+    ]
+    LOGGER.info("running=%s", " ".join(command))
+    subprocess.run(command, cwd=PROJECT_ROOT, check=True)
+
+
+def write_checkpoint(path: Path, phase: str) -> None:
+    """Write a rebuild checkpoint."""
+
+    path.parent.mkdir(parents=True, exist_ok=True)
+    path.write_text(json.dumps({"phase": phase, "timestamp": time.strftime("%Y-%m-%dT%H:%M:%S%z")}, indent=2), encoding="utf-8")
+    LOGGER.info("checkpoint=%s phase=%s", path, phase)
+
+
+def write_final_manifest(args: argparse.Namespace, start: float) -> None:
+    """Write the final rebuild manifest."""
+
+    manifest_dir = args.output_root / "manifests" / "minimap_v2"
+    image_manifest_path = manifest_dir / "image_manifests.json"
+    image_payload = {}
+    if image_manifest_path.exists():
+        image_payload = json.loads(image_manifest_path.read_text(encoding="utf-8"))
+
+    def git_value(*parts: str) -> str:
+        try:
+            return subprocess.check_output(["git", *parts], cwd=PROJECT_ROOT, text=True).strip()
+        except Exception:
+            return "unavailable"
+
+    cuda = detect_cuda()
+    manifest = {
+        "github_issue": "GH-16",
+        "branch": git_value("branch", "--show-current"),
+        "pre_migration_tag": "pre-minimap-encoding-v2",
+        "initial_commit": git_value("rev-list", "-n", "1", "pre-minimap-encoding-v2"),
+        "final_commit": git_value("rev-parse", "HEAD"),
+        "created_at": time.strftime("%Y-%m-%dT%H:%M:%S%z"),
+        "duration_seconds": time.perf_counter() - start,
+        "python_version": sys.version,
+        "cuda": cuda,
+        "device": args.device,
+        "encoding_version": "2.0",
+        "minimaps_generated": image_payload.get("generated", 0),
+        "failed_files": image_payload.get("failed", []),
+        "warnings": sum(int(item.get("warning_count", 0)) for item in image_payload.get("images", [])),
+        "tasks": sorted({int(item.get("task_id")) for item in image_payload.get("images", [])}) if image_payload.get("images") else [],
+        "outputs": {
+            "manifests": str(manifest_dir),
+            "reports": str(args.output_root / "reports" / "minimap_v2"),
+            "figures": str(args.output_root / "figures" / "minimap_v2"),
+            "logs": str(args.output_root / "logs" / "minimap_v2"),
+        },
+        "github_pages_url": "not_verified",
+        "publication_status": "not_verified",
+    }
+    manifest_dir.mkdir(parents=True, exist_ok=True)
+    (manifest_dir / "final_rebuild_manifest.json").write_text(json.dumps(manifest, indent=2), encoding="utf-8")
+    LOGGER.info("final_manifest=%s", manifest_dir / "final_rebuild_manifest.json")
+
+
+def detect_cuda() -> dict[str, object]:
+    """Return CUDA metadata when torch is available."""
+
+    try:
+        import torch
+
+        if not torch.cuda.is_available():
+            return {"available": False}
+        props = torch.cuda.get_device_properties(0)
+        return {
+            "available": True,
+            "torch_cuda_version": torch.version.cuda,
+            "device": torch.cuda.get_device_name(0),
+            "compute_capability": f"{props.major}.{props.minor}",
+            "total_memory_bytes": int(props.total_memory),
+            "peak_memory_bytes": int(torch.cuda.max_memory_allocated(0)),
+        }
+    except Exception as exc:
+        return {"available": False, "error": str(exc)}
+
+
+if __name__ == "__main__":
+    raise SystemExit(main())

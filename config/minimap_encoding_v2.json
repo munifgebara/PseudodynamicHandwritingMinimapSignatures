@@ -1,0 +1,19 @@
+{
+  "encoding_version": "2.0",
+  "red_channel": "pressure",
+  "green_channel": "altitude",
+  "blue_channel": "azimuth",
+  "stroke_width": "inverse_log_speed",
+  "stroke_width_min_px": 1,
+  "stroke_width_max_px": 8,
+  "speed_scaling": "task_level_log1p_robust_p05_p95",
+  "pressure_scaling": "task_level_robust_p05_p95",
+  "altitude_scaling": "task_level_robust_p05_p95",
+  "azimuth_scaling": "task_level_robust_p05_p95",
+  "background_rgb": [255, 255, 255],
+  "semantic_channel_min": 30,
+  "semantic_channel_max": 220,
+  "pen_up_style": "light_gray_dashed",
+  "pen_up_width": "inverse_log_speed",
+  "label_independent_scaling": true
+}

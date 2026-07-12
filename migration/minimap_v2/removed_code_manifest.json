@@ -1,0 +1,106 @@
+{
+  "github_issue": "GH-16",
+  "reason": "Project scope migrated to Minimap Encoding V2 and minimap-only analysis. Direct dynamic-feature, demographic-feature, V1 rendering, V1 encoding-loss, and SVC audit pipelines were removed from the active codebase.",
+  "removed_files": [
+    {
+      "path": "scripts/audit_pahaw_svc_integrity.py",
+      "reason": "Standalone SVC integrity audit is outside the active minimap-only scope.",
+      "replacement": "scripts/generate_minimaps.py generation manifests"
+    },
+    {
+      "path": "scripts/create_minimaps.py",
+      "reason": "V1 minimap generator produced _v1 PNG files.",
+      "replacement": "scripts/generate_minimaps.py"
+    },
+    {
+      "path": "scripts/run_dynamic_minimap_fusion_study.py",
+      "reason": "Dynamic-only and dynamic/minimap fusion models use direct SVC-derived features.",
+      "replacement": "None; outside current scope"
+    },
+    {
+      "path": "scripts/run_lbp_svm_experiments.py",
+      "reason": "Historical V1 experiment entrypoint referenced V1 minimap semantics.",
+      "replacement": "Future minimap-only V2 experiments"
+    },
+    {
+      "path": "scripts/run_lbp_svm_improvement_study.py",
+      "reason": "Historical V2 study included V1 encoding-fidelity audit and obsolete generated output namespace.",
+      "replacement": "Future minimap-only V2 experiments"
+    },
+    {
+      "path": "scripts/run_lbp_svm_v2_corrections.py",
+      "reason": "Correction runner included SVC integrity and sensitivity analyses outside current scope.",
+      "replacement": "Minimap V2 validation manifests"
+    },
+    {
+      "path": "scripts/run_minimap_encoding_loss_audit.py",
+      "reason": "V1 encoding-loss audit referenced old channel semantics.",
+      "replacement": "Minimap V2 validation reports"
+    },
+    {
+      "path": "scripts/run_minimap_texture_grid_search.py",
+      "reason": "Prior texture search allowed age and sex covariates, now out of scope.",
+      "replacement": "Future minimap-only V2 classifier script"
+    },
+    {
+      "path": "src/pdhms/features/dynamic_features.py",
+      "reason": "Direct handcrafted dynamic features from SVC files are outside current scope.",
+      "replacement": "Minimap image descriptors only"
+    },
+    {
+      "path": "src/pdhms/features/handwriting_features.py",
+      "reason": "Empty hook for direct handwriting features is obsolete.",
+      "replacement": "None"
+    },
+    {
+      "path": "src/pdhms/ml/correction_runner.py",
+      "reason": "Runner combined corrected V2 analyses with SVC integrity and sensitivity logic.",
+      "replacement": "Minimap V2 generation/validation pipeline"
+    },
+    {
+      "path": "src/pdhms/ml/dynamic_minimap_fusion_runner.py",
+      "reason": "Dynamic/minimap fusion uses direct SVC-derived features.",
+      "replacement": "None; outside current scope"
+    },
+    {
+      "path": "src/pdhms/ml/improvement_runner.py",
+      "reason": "Historical runner included V1 encoding fidelity and obsolete artifacts.",
+      "replacement": "Future minimap-only V2 experiments"
+    },
+    {
+      "path": "src/pdhms/ml/minimap_texture_search.py",
+      "reason": "Texture search runner included age and sex covariates.",
+      "replacement": "Future minimap-only V2 texture search"
+    },
+    {
+      "path": "src/pdhms/ml/sensitivity_analysis.py",
+      "reason": "Sensitivity analysis was based on SVC integrity status.",
+      "replacement": "Minimap manifest validation"
+    },
+    {
+      "path": "src/pdhms/pahaw/svc_integrity.py",
+      "reason": "Standalone SVC auditing is outside active scope after migration.",
+      "replacement": "Generation-time warnings in Minimap V2 manifests"
+    },
+    {
+      "path": "src/pdhms/visualization/color_mapping.py",
+      "reason": "V1 color mapping encoded velocity in red and pressure as width.",
+      "replacement": "src/pdhms/visualization/minimap_v2.py"
+    },
+    {
+      "path": "src/pdhms/visualization/encoding_fidelity.py",
+      "reason": "V1 encoding-fidelity audit referenced old semantics.",
+      "replacement": "Minimap V2 validation reports"
+    },
+    {
+      "path": "src/pdhms/visualization/minimap_encoding_loss.py",
+      "reason": "V1 encoding-loss audit referenced old semantics and SVC/minimap pairs.",
+      "replacement": "Minimap V2 validation reports"
+    },
+    {
+      "path": "src/pdhms/visualization/minimap_renderer.py",
+      "reason": "V1 renderer encoded red as velocity and width as pressure.",
+      "replacement": "src/pdhms/visualization/minimap_v2.py"
+    }
+  ]
+}
