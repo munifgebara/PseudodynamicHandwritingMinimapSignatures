@@ -1,0 +1,141 @@
+{
+    "github_issue":  "GH-16",
+    "branch":  "feature/minimap-encoding-v2",
+    "pre_migration_tag":  "pre-minimap-encoding-v2",
+    "initial_commit":  "214e86e289e7ebacb703491bc10a75e101881d96",
+    "final_commit":  "121560319700fb881c61f693a7853d658e0a9546",
+    "created_at":  "2026-07-12T17:59:28-0300",
+    "duration_seconds":  1.6158873999956995,
+    "python_version":  "3.13.14 (tags/v3.13.14:fd17997, Jun 10 2026, 13:03:48) [MSC v.1944 64 bit (AMD64)]",
+    "cuda":  {
+                 "available":  true,
+                 "torch_cuda_version":  "12.8",
+                 "device":  "NVIDIA GeForce RTX 3070",
+                 "compute_capability":  "8.6",
+                 "total_memory_bytes":  8589410304,
+                 "peak_memory_bytes":  0
+             },
+    "device":  "cuda",
+    "dataset_checksum":  "b3e6eda94095f7166e092b244e27eed2fbbda959b9e57d1199404a0344b2d8c4",
+    "metadata_checksum":  "8088d29e276213c697930081d71d285951d4b1a105fdd61b92989e0ab72ddaba",
+    "svc_file_count":  597,
+    "encoding_version":  "2.0",
+    "minimaps_generated":  597,
+    "subjects":  75,
+    "failed_files":  [
+
+                     ],
+    "warnings":  253,
+    "tasks":  [
+                  1,
+                  2,
+                  3,
+                  4,
+                  5,
+                  6,
+                  7,
+                  8
+              ],
+    "minimaps_by_task":  {
+                             "task_01":  72,
+                             "task_02":  75,
+                             "task_03":  75,
+                             "task_04":  75,
+                             "task_05":  75,
+                             "task_06":  75,
+                             "task_07":  75,
+                             "task_08":  75
+                         },
+    "observed_width_min":  1,
+    "observed_width_max":  8,
+    "pressure_profiles":  {
+                              "task_01":  {
+                                              "p05":  402.0,
+                                              "p95":  1598.0
+                                          },
+                              "task_02":  {
+                                              "p05":  210.0,
+                                              "p95":  1457.0
+                                          },
+                              "task_03":  {
+                                              "p05":  230.0,
+                                              "p95":  1487.0
+                                          },
+                              "task_04":  {
+                                              "p05":  268.0,
+                                              "p95":  1503.0
+                                          },
+                              "task_05":  {
+                                              "p05":  264.0,
+                                              "p95":  1485.0
+                                          },
+                              "task_06":  {
+                                              "p05":  264.0,
+                                              "p95":  1477.0
+                                          },
+                              "task_07":  {
+                                              "p05":  236.0,
+                                              "p95":  1453.0
+                                          },
+                              "task_08":  {
+                                              "p05":  240.0,
+                                              "p95":  1455.0
+                                          }
+                          },
+    "outputs":  {
+                    "manifests":  "outputs\\manifests\\minimap_v2",
+                    "reports":  "outputs\\reports\\minimap_v2",
+                    "figures":  "outputs\\figures\\minimap_v2",
+                    "logs":  "outputs\\logs\\minimap_v2"
+                },
+    "generated_files":  {
+                            "reports":  [
+                                            "outputs/reports/minimap_v2/cpu_cuda_equivalence.md",
+                                            "outputs/reports/minimap_v2/README.md",
+                                            "outputs/reports/minimap_v2/validation_report.md"
+                                        ],
+                            "figures":  [
+                                            "outputs/figures/minimap_v2/encoding_legend.png",
+                                            "outputs/figures/minimap_v2/minimap_v2_examples.png",
+                                            "outputs/figures/minimap_v2/stroke_width_scale.png"
+                                        ],
+                            "metrics":  [
+                                            "outputs/metrics/minimap_v2/cpu_cuda_equivalence.csv",
+                                            "outputs/metrics/minimap_v2/validation_summary.json"
+                                        ],
+                            "pages":  [
+                                          "index.html",
+                                          "web/assets/minimap_v2/encoding_legend.png",
+                                          "web/assets/minimap_v2/minimap_v2_examples.png",
+                                          "web/assets/minimap_v2/stroke_width_scale.png"
+                                      ]
+                        },
+    "removed_code_manifest":  "C:\\Users\\munif\\PycharmProjects\\PseudodynamicHandwritingMinimapSignatures\\migration\\minimap_v2\\removed_code_manifest.json",
+    "cleanup_result":  {
+                           "dry_run":  false,
+                           "removed":  [
+                                           {
+                                               "path":  "C:\\Users\\munif\\PycharmProjects\\PseudodynamicHandwritingMinimapSignatures\\outputs\\logs\\minimap_texture_search",
+                                               "kind":  "directory"
+                                           },
+                                           {
+                                               "path":  "C:\\Users\\munif\\PycharmProjects\\PseudodynamicHandwritingMinimapSignatures\\outputs\\logs\\dynamic_minimap_fusion",
+                                               "kind":  "directory"
+                                           },
+                                           {
+                                               "path":  "C:\\Users\\munif\\PycharmProjects\\PseudodynamicHandwritingMinimapSignatures\\outputs\\logs\\.gitkeep",
+                                               "kind":  "file"
+                                           },
+                                           {
+                                               "path":  "C:\\Users\\munif\\PycharmProjects\\PseudodynamicHandwritingMinimapSignatures\\outputs\\cache",
+                                               "kind":  "directory"
+                                           }
+                                       ]
+                       },
+    "tests":  {
+                  "pytest":  "67 passed, 2 warnings",
+                  "ruff":  "not_run: ruff is not installed in .venv"
+              },
+    "github_pages_url":  "https://munifgebara.github.io/PseudodynamicHandwritingMinimapSignatures/ (not verified for this branch)",
+    "publication_status":  "built_locally_not_deployed"
+}

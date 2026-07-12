@@ -41,6 +41,7 @@ def main() -> int:
     metrics_root.mkdir(parents=True, exist_ok=True)
     (metrics_root / "validation_summary.json").write_text(json.dumps(validation, indent=2), encoding="utf-8")
     (report_root / "validation_report.md").write_text(build_validation_report(validation), encoding="utf-8")
+    (report_root / "README.md").write_text(build_readme_report(validation), encoding="utf-8")
     create_legend(figure_root / "encoding_legend.png")
     create_width_scale(figure_root / "stroke_width_scale.png")
     create_examples(images, figure_root / "minimap_v2_examples.png")
@@ -107,6 +108,43 @@ def build_validation_report(validation: dict[str, object]) -> str:
             f"Broken files: {len(validation['broken_files'])}",
             f"V1 references: {len(validation['v1_references'])}",
             f"Status: {validation['status']}",
+            "",
+        ]
+    )
+
+
+def build_readme_report(validation: dict[str, object]) -> str:
+    """Build the Minimap V2 reports README."""
+
+    return "\n".join(
+        [
+            "# Minimap Encoding V2 Reports",
+            "",
+            "The central focus of this project is the design, generation, validation, and analysis of pseudo-dynamic handwriting minimaps. Direct handcrafted dynamic features extracted from the original signals are outside the current project scope.",
+            "",
+            "## Encoding",
+            "",
+            "- Red: pressure",
+            "- Green: altitude",
+            "- Blue: azimuth",
+            "- Stroke width: inverse writing speed",
+            "- Width range: 1-8 px",
+            "- Background: white",
+            "",
+            "## Validation Summary",
+            "",
+            f"- Images validated: {validation['image_count']}",
+            f"- Broken files: {len(validation['broken_files'])}",
+            f"- V1 references: {len(validation['v1_references'])}",
+            f"- Status: {validation['status']}",
+            "",
+            "## Files",
+            "",
+            "- `validation_report.md`",
+            "- `cpu_cuda_equivalence.md`",
+            "- `outputs/figures/minimap_v2/minimap_v2_examples.png`",
+            "- `outputs/figures/minimap_v2/encoding_legend.png`",
+            "- `outputs/figures/minimap_v2/stroke_width_scale.png`",
             "",
         ]
     )

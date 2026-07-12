@@ -3,6 +3,7 @@
 from __future__ import annotations
 
 import argparse
+import hashlib
 import json
 import logging
 import shutil
@@ -228,16 +229,36 @@ def write_final_manifest(args: argparse.Namespace, start: float) -> None:
         "python_version": sys.version,
         "cuda": cuda,
         "device": args.device,
+        "dataset_checksum": checksum_tree(args.dataset_root, "*.svc"),
+        "metadata_checksum": checksum_file(args.dataset_root / "PaHaW_files" / "corpus_PaHaW.xlsx"),
+        "svc_file_count": count_files(args.dataset_root, "*.svc"),
         "encoding_version": "2.0",
         "minimaps_generated": image_payload.get("generated", 0),
+        "subjects": len({str(item.get("subject_id")) for item in image_payload.get("images", [])}),
         "failed_files": image_payload.get("failed", []),
         "warnings": sum(int(item.get("warning_count", 0)) for item in image_payload.get("images", [])),
         "tasks": sorted({int(item.get("task_id")) for item in image_payload.get("images", [])}) if image_payload.get("images") else [],
+        "minimaps_by_task": minimaps_by_task(image_payload),
+        "observed_width_min": observed_value(image_payload, "minimum_stroke_width", minimum=True),
+        "observed_width_max": observed_value(image_payload, "maximum_stroke_width", minimum=False),
+        "pressure_profiles": pressure_profiles(manifest_dir / "task_scaling_profiles.json"),
         "outputs": {
             "manifests": str(manifest_dir),
             "reports": str(args.output_root / "reports" / "minimap_v2"),
             "figures": str(args.output_root / "figures" / "minimap_v2"),
             "logs": str(args.output_root / "logs" / "minimap_v2"),
+        },
+        "generated_files": {
+            "reports": list_relative_files(args.output_root / "reports" / "minimap_v2"),
+            "figures": list_relative_files(args.output_root / "figures" / "minimap_v2"),
+            "metrics": list_relative_files(args.output_root / "metrics" / "minimap_v2"),
+            "pages": ["index.html", *list_relative_files(PROJECT_ROOT / "web" / "assets" / "minimap_v2")],
+        },
+        "removed_code_manifest": str(PROJECT_ROOT / "migration" / "minimap_v2" / "removed_code_manifest.json"),
+        "cleanup_result": load_json_if_exists(PROJECT_ROOT / "migration" / "minimap_v2" / "cleanup_result.json"),
+        "tests": {
+            "pytest": "recorded_after_final_test_run",
+            "ruff": "recorded_after_final_lint_run",
         },
         "github_pages_url": "not_verified",
         "publication_status": "not_verified",
@@ -266,6 +287,92 @@ def detect_cuda() -> dict[str, object]:
         }
     except Exception as exc:
         return {"available": False, "error": str(exc)}
+
+
+def checksum_file(path: Path) -> str | None:
+    """Return SHA-256 for a file, or None when it is unavailable."""
+
+    if not path.exists():
+        return None
+    digest = hashlib.sha256()
+    with path.open("rb") as file:
+        for chunk in iter(lambda: file.read(1024 * 1024), b""):
+            digest.update(chunk)
+    return digest.hexdigest()
+
+
+def checksum_tree(root: Path, pattern: str) -> str | None:
+    """Return a deterministic checksum for a tree of files."""
+
+    if not root.exists():
+        return None
+    digest = hashlib.sha256()
+    for path in sorted(root.rglob(pattern)):
+        if path.is_file():
+            digest.update(str(path.relative_to(root)).replace("\\", "/").encode("utf-8"))
+            with path.open("rb") as file:
+                for chunk in iter(lambda: file.read(1024 * 1024), b""):
+                    digest.update(chunk)
+    return digest.hexdigest()
+
+
+def count_files(root: Path, pattern: str) -> int:
+    """Count files matching a pattern under a root."""
+
+    if not root.exists():
+        return 0
+    return sum(1 for path in root.rglob(pattern) if path.is_file())
+
+
+def minimaps_by_task(image_payload: dict[str, object]) -> dict[str, int]:
+    """Count generated minimaps by task."""
+
+    counts: dict[str, int] = {}
+    for item in image_payload.get("images", []):
+        task = f"task_{int(item.get('task_id')):02d}"
+        counts[task] = counts.get(task, 0) + 1
+    return dict(sorted(counts.items()))
+
+
+def observed_value(image_payload: dict[str, object], key: str, *, minimum: bool) -> int | None:
+    """Return min or max observed manifest value."""
+
+    values = [int(item[key]) for item in image_payload.get("images", []) if item.get(key) is not None]
+    if not values:
+        return None
+    return min(values) if minimum else max(values)
+
+
+def pressure_profiles(path: Path) -> dict[str, dict[str, float]]:
+    """Load pressure p05/p95 profiles from the scaling profile JSON."""
+
+    payload = load_json_if_exists(path)
+    result: dict[str, dict[str, float]] = {}
+    for task, item in payload.items():
+        if isinstance(item, dict) and "pressure" in item:
+            pressure = item["pressure"]
+            result[task] = {"p05": float(pressure["p05"]), "p95": float(pressure["p95"])}
+    return result
+
+
+def list_relative_files(root: Path) -> list[str]:
+    """List files relative to the project root."""
+
+    if not root.exists():
+        return []
+    return [
+        str(path.resolve().relative_to(PROJECT_ROOT)).replace("\\", "/")
+        for path in sorted(root.rglob("*"))
+        if path.is_file()
+    ]
+
+
+def load_json_if_exists(path: Path) -> dict[str, object]:
+    """Load JSON or return an empty dict."""
+
+    if not path.exists():
+        return {}
+    return json.loads(path.read_text(encoding="utf-8"))
 
 
 if __name__ == "__main__":
