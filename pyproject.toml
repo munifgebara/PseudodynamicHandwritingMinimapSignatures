@@ -13,6 +13,7 @@ dependencies = [
     "matplotlib",
     "openpyxl",
     "pillow",
+    "PyWavelets",
     "scikit-image",
     "scikit-learn",
 ]

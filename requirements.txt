@@ -2,6 +2,7 @@ numpy
 pandas
 openpyxl
 pillow
+PyWavelets
 matplotlib
 scikit-image
 scikit-learn

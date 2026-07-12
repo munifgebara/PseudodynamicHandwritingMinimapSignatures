@@ -32,6 +32,8 @@ dataset/viewer_data/**
 !dataset/viewer_data/.gitkeep
 outputs/figures/**
 !outputs/figures/.gitkeep
+outputs/cache/**
+!outputs/cache/.gitkeep
 outputs/logs/**
 !outputs/logs/.gitkeep
 outputs/metrics/**
