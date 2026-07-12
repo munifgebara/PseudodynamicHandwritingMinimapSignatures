@@ -19,8 +19,8 @@ from pdhms.ml.minimap_texture_search import (  # noqa: E402
 )
 from pdhms.utils.search_logging import configure_search_logging  # noqa: E402
 
-ISSUE_ID = "GH-13"
-ISSUE_URL = "https://github.com/munifgebara/PseudodynamicHandwritingMinimapSignatures/issues/13"
+ISSUE_ID = "GH-14"
+ISSUE_URL = "https://github.com/munifgebara/PseudodynamicHandwritingMinimapSignatures/issues/14"
 
 
 def build_parser() -> argparse.ArgumentParser:
@@ -39,6 +39,12 @@ def build_parser() -> argparse.ArgumentParser:
     parser.add_argument("--random-seed", type=int, default=42)
     parser.add_argument("--mode", choices=("quick", "moderate", "full"), default="moderate")
     parser.add_argument("--n-jobs", type=int, default=1)
+    parser.add_argument(
+        "--device",
+        choices=("auto", "cpu", "cuda"),
+        default="auto",
+        help="Optional descriptor-extraction device. CUDA currently accelerates Gabor blocks when PyTorch CUDA is available.",
+    )
     parser.add_argument("--stream-logs", action="store_true")
     parser.add_argument("--resume", action="store_true")
     parser.add_argument("--overwrite", action="store_true")
@@ -73,6 +79,7 @@ def main() -> int:
         random_seed=args.random_seed,
         mode=args.mode,
         n_jobs=args.n_jobs,
+        device=args.device,
         stream_logs=args.stream_logs,
         resume=args.resume,
         overwrite=args.overwrite,

@@ -56,6 +56,7 @@ from pdhms.utils.experiment_io import (
     save_json,
     save_markdown,
 )
+from pdhms.utils.gpu import ComputeDevice, resolve_compute_device
 from pdhms.utils.io import ensure_directory
 from pdhms.utils.search_logging import log_search_event
 
@@ -79,6 +80,7 @@ class MinimapTextureSearchConfig:
     random_seed: int = 42
     mode: str = "moderate"
     n_jobs: int = 1
+    device: str = "auto"
     stream_logs: bool = True
     resume: bool = False
     overwrite: bool = False
@@ -124,7 +126,16 @@ def run_minimap_texture_search(
     started = time.time()
     started_at = datetime.now().astimezone().isoformat(timespec="seconds")
     output_dirs = _prepare_output_dirs(config)
-    LOGGER.info("GH-13 minimap texture search started outputs=%s", output_dirs["metrics"])
+    LOGGER.info("%s minimap texture search started outputs=%s", config.issue_id, output_dirs["metrics"])
+    device_info = resolve_compute_device(config.device)
+    LOGGER.info(
+        "device_requested=%s selected=%s backend=%s gpu=%s reason=%s",
+        device_info.requested,
+        device_info.selected,
+        device_info.backend,
+        device_info.gpu_name,
+        device_info.reason,
+    )
 
     metadata, metadata_audit = load_allowed_metadata(config.metadata_path)
     samples, warnings = load_texture_samples(config.minimaps_root, config.tasks, metadata)
@@ -148,7 +159,7 @@ def run_minimap_texture_search(
     descriptor_sets = descriptor_sets_for_mode(config.mode)
     descriptor_blocks = sorted({block for blocks in descriptor_sets.values() for block in blocks})
     descriptor_cache = {
-        block: _load_or_create_descriptor_cache(block, samples, image_config, output_dirs["cache"])
+        block: _load_or_create_descriptor_cache(block, samples, image_config, output_dirs["cache"], device_info)
         for block in descriptor_blocks
     }
     descriptor_cache_manifest = {
@@ -220,6 +231,7 @@ def run_minimap_texture_search(
             completed_keys=completed_keys,
             split_records=split_records,
             command=command,
+            device_info=device_info,
         )
 
     summary_payload = _save_final_outputs(
@@ -237,6 +249,7 @@ def run_minimap_texture_search(
         started_at=started_at,
         started=started,
         command=command,
+        device_info=device_info,
     )
     end_time = summary_payload["run_manifest"]["end_time"]
     duration = float(summary_payload["run_manifest"]["duration_seconds"])
@@ -962,10 +975,18 @@ def _load_or_create_descriptor_cache(
     samples: Sequence[TextureSearchSample],
     image_config: Any,
     cache_dir: Path,
+    device_info: ComputeDevice | None = None,
 ) -> dict[str, Any]:
     ensure_directory(cache_dir)
-    checksum = _input_checksum([sample.path for sample in samples], extra={"block": block, **image_config.__dict__})
-    stem = f"{block}_size{image_config.image_size}_{image_config.crop_mode}"
+    if device_info is None:
+        device_info = resolve_compute_device("cpu")
+    block_device = _descriptor_device(block, device_info)
+    checksum_extra = {"block": block, **image_config.__dict__}
+    if block_device.selected == "cuda":
+        checksum_extra.update({"device": block_device.selected, "backend": block_device.backend})
+    checksum = _input_checksum([sample.path for sample in samples], extra=checksum_extra)
+    device_suffix = f"_{block_device.backend}_{block_device.selected}" if block_device.selected == "cuda" else ""
+    stem = f"{block}_size{image_config.image_size}_{image_config.crop_mode}{device_suffix}"
     npz_path = cache_dir / f"{stem}.npz"
     manifest_path = cache_dir / f"{stem}.json"
     if npz_path.exists() and manifest_path.exists():
@@ -978,7 +999,13 @@ def _load_or_create_descriptor_cache(
                 "feature_names": list(payload["feature_names"]),
                 "manifest": manifest,
             }
-    LOGGER.info("descriptor_cache_build block=%s samples=%s", block, len(samples))
+    LOGGER.info(
+        "descriptor_cache_build block=%s samples=%s device=%s backend=%s",
+        block,
+        len(samples),
+        block_device.selected,
+        block_device.backend,
+    )
     rows = []
     feature_names: tuple[str, ...] | None = None
     statuses = []
@@ -986,7 +1013,7 @@ def _load_or_create_descriptor_cache(
     cache_started = time.time()
     for sample_index, sample in enumerate(samples, start=1):
         rgb = load_minimap_texture_image(sample.path, image_config)
-        result = extract_descriptor_block(rgb, block)
+        result = extract_descriptor_block(rgb, block, device=block_device.selected)
         statuses.append(result.status)
         notes.append(result.note)
         if result.status != "completed":
@@ -1014,10 +1041,27 @@ def _load_or_create_descriptor_cache(
         "created_at": datetime.now().astimezone().isoformat(timespec="seconds"),
         "status_counts": dict(Counter(statuses)),
         "notes": sorted({note for note in notes if note}),
+        "compute_device": block_device.to_dict(),
+        "accelerated": block_device.selected == "cuda",
     }
     np.savez_compressed(npz_path, matrix=matrix, feature_names=np.asarray(names, dtype=object))
     save_json(manifest, manifest_path)
     return {"matrix": matrix, "feature_names": names, "manifest": manifest}
+
+
+def _descriptor_device(block: str, device_info: ComputeDevice) -> ComputeDevice:
+    if block in {"gabor_grayscale", "gabor_rgb"} and device_info.selected == "cuda":
+        return device_info
+    if block in {"gabor_grayscale", "gabor_rgb"}:
+        return device_info
+    return ComputeDevice(
+        requested=device_info.requested,
+        selected="cpu",
+        backend="numpy",
+        cuda_available=device_info.cuda_available,
+        gpu_name=device_info.gpu_name,
+        reason="Descriptor block has no GPU implementation; using CPU.",
+    )
 
 
 def _descriptor_set_matrix(descriptor_cache: dict[str, dict[str, Any]], blocks: Sequence[str]) -> np.ndarray:
@@ -1052,6 +1096,7 @@ def _save_final_outputs(
     started_at: str,
     started: float,
     command: str,
+    device_info: ComputeDevice,
 ) -> dict[str, Any]:
     per_task = _group_metrics(task_rows, keys=("scenario", "descriptor_set", "classifier", "modeling", "task_id"))
     subject_level = _group_metrics(subject_rows, keys=("scenario", "descriptor_set", "classifier", "modeling", "fusion", "selected_threshold"))
@@ -1099,6 +1144,7 @@ def _save_final_outputs(
         "n_samples": len(samples),
         "n_subjects": len({sample.subject_id for sample in samples}),
         "split_checksum": _hash_json(split_records),
+        "compute_device": device_info.to_dict(),
         "descriptor_sets": descriptor_sets,
         "warnings": list(warnings),
         "generated_files": _list_generated_files(output_dirs),
@@ -1151,6 +1197,7 @@ def _save_checkpoint(
     completed_keys: set[str],
     split_records: Sequence[dict[str, Any]],
     command: str,
+    device_info: ComputeDevice | None = None,
 ) -> None:
     save_json(
         {
@@ -1159,6 +1206,7 @@ def _save_checkpoint(
             "updated_at": datetime.now().astimezone().isoformat(timespec="seconds"),
             "mode": config.mode,
             "command": command,
+            "device": device_info.to_dict() if device_info else None,
             "completed_config_keys": sorted(completed_keys),
             "split_checksum": _hash_json(split_records),
         },
@@ -1696,6 +1744,11 @@ This namespace contains exploratory classification experiments using only
 minimap image descriptors and the allowed demographic covariates Age and Sex.
 No `.svc` dynamic-signal features are used.
 
+Optional GPU support is controlled with `--device auto|cpu|cuda`. CUDA is used
+only for descriptor blocks with a GPU implementation, currently Gabor, and only
+when a CUDA-enabled PyTorch installation is available. The nested scikit-learn
+grid search and shallow classifiers remain CPU-based.
+
 Best texture-only:
 
 {_markdown_table([best_texture_only] if best_texture_only else [])}
@@ -1778,6 +1831,10 @@ separately to quantify demographic-only classification performance.
 The search includes LBP, semantic RGB LBP, opponent LBP, GLCM, Gabor, HOG, LPQ,
 wavelet texture descriptors, and semantic color statistics.
 
+Gabor descriptor extraction can use optional PyTorch CUDA acceleration when
+`--device auto` resolves to CUDA or when `--device cuda` is explicitly selected.
+Other descriptor blocks and scikit-learn model selection run on CPU.
+
 ## Grid Search
 
 Nested grouped grid search is used with Macro F1 as the refit metric.
@@ -1833,6 +1890,7 @@ def _execution_summary_markdown(
 - started_at: {manifest["started_at"]}
 - end_time: {manifest["end_time"]}
 - duration_seconds: {manifest["duration_seconds"]}
+- compute_device: {manifest.get("compute_device")}
 - command: `{manifest["command"]}`
 
 ## Best Texture-Only

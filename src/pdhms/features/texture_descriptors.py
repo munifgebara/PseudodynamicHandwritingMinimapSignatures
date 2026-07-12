@@ -11,7 +11,7 @@ from numpy.typing import NDArray
 from PIL import Image
 from scipy import ndimage
 from skimage.feature import graycomatrix, graycoprops, hog, local_binary_pattern
-from skimage.filters import gabor
+from skimage.filters import gabor, gabor_kernel
 
 try:
     import pywt
@@ -134,9 +134,18 @@ def descriptor_inventory() -> list[dict[str, str]]:
     ]
 
 
-def extract_descriptor_block(rgb: NDArray[np.uint8], descriptor: str) -> DescriptorBlockResult:
+def extract_descriptor_block(
+    rgb: NDArray[np.uint8],
+    descriptor: str,
+    *,
+    device: str = "cpu",
+) -> DescriptorBlockResult:
     """Extract a named descriptor block from an RGB minimap."""
 
+    if descriptor == "gabor_grayscale":
+        return _finite_result(extract_gabor_grayscale_block(rgb, device=device))
+    if descriptor == "gabor_rgb":
+        return _finite_result(extract_gabor_rgb_block(rgb, device=device))
     by_name = {definition.name: definition for definition in descriptor_definitions()}
     if descriptor not in by_name:
         raise KeyError(f"Unknown descriptor block: {descriptor}")
@@ -209,17 +218,25 @@ def extract_glcm_rgb_block(rgb: NDArray[np.uint8]) -> DescriptorBlockResult:
     return _glcm_block(channels, name="glcm_rgb")
 
 
-def extract_gabor_grayscale_block(rgb: NDArray[np.uint8]) -> DescriptorBlockResult:
+def extract_gabor_grayscale_block(
+    rgb: NDArray[np.uint8],
+    *,
+    device: str = "cpu",
+) -> DescriptorBlockResult:
     """Extract grayscale Gabor filter-bank statistics."""
 
-    return _gabor_block([("gray", rgb_to_gray(rgb))], name="gabor_grayscale")
+    return _gabor_block([("gray", rgb_to_gray(rgb))], name="gabor_grayscale", device=device)
 
 
-def extract_gabor_rgb_block(rgb: NDArray[np.uint8]) -> DescriptorBlockResult:
+def extract_gabor_rgb_block(
+    rgb: NDArray[np.uint8],
+    *,
+    device: str = "cpu",
+) -> DescriptorBlockResult:
     """Extract Gabor filter-bank statistics for semantic RGB channels."""
 
     channels = [(RGB_CHANNELS[index], rgb[:, :, index]) for index in range(3)]
-    return _gabor_block(channels, name="gabor_rgb")
+    return _gabor_block(channels, name="gabor_rgb", device=device)
 
 
 def extract_hog_block(rgb: NDArray[np.uint8]) -> DescriptorBlockResult:
@@ -389,17 +406,26 @@ def _glcm_block(channels: Sequence[tuple[str, NDArray[np.uint8]]], *, name: str)
     return _block(name, [np.asarray(parts, dtype=np.float64)], names)
 
 
-def _gabor_block(channels: Sequence[tuple[str, NDArray[np.uint8]]], *, name: str) -> DescriptorBlockResult:
+def _gabor_block(
+    channels: Sequence[tuple[str, NDArray[np.uint8]]],
+    *,
+    name: str,
+    device: str = "cpu",
+) -> DescriptorBlockResult:
     frequencies = (0.05, 0.1, 0.2, 0.3)
     orientations = (0.0, np.pi / 4.0, np.pi / 2.0, 3.0 * np.pi / 4.0)
     parts: list[float] = []
     names: list[str] = []
+    backends: set[str] = set()
+    notes: set[str] = set()
     for channel_name, channel in channels:
         image = channel.astype(np.float64) / 255.0
         for frequency in frequencies:
             for theta in orientations:
-                real, imag = gabor(image, frequency=frequency, theta=theta)
-                magnitude = np.sqrt((real * real) + (imag * imag))
+                magnitude, backend, note = _gabor_magnitude(image, frequency=frequency, theta=theta, device=device)
+                backends.add(backend)
+                if note:
+                    notes.add(note)
                 entropy = _histogram_entropy(magnitude)
                 stats = {
                     "mean": float(np.mean(magnitude)),
@@ -411,7 +437,63 @@ def _gabor_block(channels: Sequence[tuple[str, NDArray[np.uint8]]], *, name: str
                 for key, value in stats.items():
                     names.append(f"{name}_{suffix}_{key}")
                     parts.append(value)
-    return _block(name, [np.asarray(parts, dtype=np.float64)], names)
+    result = _block(name, [np.asarray(parts, dtype=np.float64)], names)
+    note_parts = [f"backend={'+'.join(sorted(backends))}"] if backends else []
+    note_parts.extend(sorted(notes))
+    return DescriptorBlockResult(
+        name=result.name,
+        values=result.values,
+        feature_names=result.feature_names,
+        status=result.status,
+        note="; ".join(note_parts),
+    )
+
+
+def _gabor_magnitude(
+    image: NDArray[np.float64],
+    *,
+    frequency: float,
+    theta: float,
+    device: str,
+) -> tuple[NDArray[np.float64], str, str]:
+    if device == "cuda":
+        try:
+            return _torch_gabor_magnitude(image, frequency=frequency, theta=theta), "torch_cuda", ""
+        except Exception as exc:  # pragma: no cover - depends on optional CUDA backend
+            real, imag = gabor(image, frequency=frequency, theta=theta)
+            return (
+                np.sqrt((real * real) + (imag * imag)),
+                "numpy_cpu",
+                f"cuda_fallback={type(exc).__name__}",
+            )
+    real, imag = gabor(image, frequency=frequency, theta=theta)
+    return np.sqrt((real * real) + (imag * imag)), "numpy_cpu", ""
+
+
+def _torch_gabor_magnitude(
+    image: NDArray[np.float64],
+    *,
+    frequency: float,
+    theta: float,
+) -> NDArray[np.float64]:
+    import torch  # type: ignore[import-not-found]
+    import torch.nn.functional as functional  # type: ignore[import-not-found]
+
+    if not torch.cuda.is_available():
+        raise RuntimeError("torch CUDA is not available")
+    kernel = np.asarray(gabor_kernel(frequency, theta=theta), dtype=np.complex128)
+    real_kernel = np.flip(np.real(kernel), axis=(0, 1)).copy()
+    imag_kernel = np.flip(np.imag(kernel), axis=(0, 1)).copy()
+    pad_y = kernel.shape[0] // 2
+    pad_x = kernel.shape[1] // 2
+    tensor = torch.as_tensor(image, dtype=torch.float32, device="cuda").unsqueeze(0).unsqueeze(0)
+    real_weight = torch.as_tensor(real_kernel, dtype=torch.float32, device="cuda").unsqueeze(0).unsqueeze(0)
+    imag_weight = torch.as_tensor(imag_kernel, dtype=torch.float32, device="cuda").unsqueeze(0).unsqueeze(0)
+    padded = functional.pad(tensor, (pad_x, pad_x, pad_y, pad_y), mode="reflect")
+    real = functional.conv2d(padded, real_weight)
+    imag = functional.conv2d(padded, imag_weight)
+    magnitude = torch.sqrt((real * real) + (imag * imag)).squeeze()
+    return magnitude.detach().cpu().numpy().astype(np.float64, copy=False)
 
 
 def _lpq_histogram(image: NDArray[np.float64], *, window_size: int) -> NDArray[np.float64]:
