@@ -1,0 +1,21 @@
+{
+  "dry_run": false,
+  "removed": [
+    {
+      "path": "C:\\Users\\munif\\PycharmProjects\\PseudodynamicHandwritingMinimapSignatures\\outputs\\logs\\minimap_texture_search",
+      "kind": "directory"
+    },
+    {
+      "path": "C:\\Users\\munif\\PycharmProjects\\PseudodynamicHandwritingMinimapSignatures\\outputs\\logs\\dynamic_minimap_fusion",
+      "kind": "directory"
+    },
+    {
+      "path": "C:\\Users\\munif\\PycharmProjects\\PseudodynamicHandwritingMinimapSignatures\\outputs\\logs\\.gitkeep",
+      "kind": "file"
+    },
+    {
+      "path": "C:\\Users\\munif\\PycharmProjects\\PseudodynamicHandwritingMinimapSignatures\\outputs\\cache",
+      "kind": "directory"
+    }
+  ]
+}

@@ -91,6 +91,7 @@ def cleanup_generated_artifacts(dry_run: bool) -> None:
     workspace = Path(manifest["workspace_root"]).resolve()
     protected = {workspace / item for item in manifest.get("protected_paths", [])}
     removed: list[dict[str, object]] = []
+    active_log = (PROJECT_ROOT / "outputs" / "logs" / "minimap_v2" / "rebuild.log").resolve()
     for entry in manifest.get("entries", []):
         target = Path(entry["absolute_path"]).resolve()
         if not str(target).lower().startswith(str(workspace).lower()):
@@ -99,13 +100,38 @@ def cleanup_generated_artifacts(dry_run: bool) -> None:
             raise RuntimeError(f"Refusing to delete protected path: {target}")
         LOGGER.info("cleanup dry_run=%s target=%s", dry_run, target)
         if not dry_run and target.exists():
-            if target.is_dir():
+            if target == active_log or target in active_log.parents:
+                removed.extend(_clean_directory_preserving_file(target, active_log))
+            elif target.is_dir():
                 shutil.rmtree(target)
+                removed.append({"path": str(target), "kind": "directory"})
             else:
                 target.unlink()
-            removed.append({"path": str(target), "kind": "directory" if entry["directory_count"] else "file"})
+                removed.append({"path": str(target), "kind": "file"})
     cleanup_report = PROJECT_ROOT / "migration" / "minimap_v2" / "cleanup_result.json"
     cleanup_report.write_text(json.dumps({"dry_run": dry_run, "removed": removed}, indent=2), encoding="utf-8")
+
+
+def _clean_directory_preserving_file(root: Path, preserved_file: Path) -> list[dict[str, object]]:
+    """Clean a directory while preserving one open log file."""
+
+    removed: list[dict[str, object]] = []
+    if not root.exists():
+        return removed
+    for file_path in sorted(root.rglob("*"), reverse=True):
+        resolved = file_path.resolve()
+        if resolved == preserved_file:
+            continue
+        if file_path.is_file():
+            file_path.unlink()
+            removed.append({"path": str(file_path), "kind": "file"})
+        elif file_path.is_dir():
+            try:
+                file_path.rmdir()
+                removed.append({"path": str(file_path), "kind": "directory"})
+            except OSError:
+                pass
+    return removed
 
 
 def run_generate(args: argparse.Namespace) -> None:
