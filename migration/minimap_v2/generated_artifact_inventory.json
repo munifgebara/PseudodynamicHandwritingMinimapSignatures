@@ -1,0 +1,144 @@
+﻿{
+    "github_issue":  "GH-16",
+    "branch":  "feature/minimap-encoding-v2",
+    "pre_migration_tag":  "pre-minimap-encoding-v2",
+    "commit":  "214e86e289e7ebacb703491bc10a75e101881d96",
+    "created_at":  "2026-07-12T17:42:37.6884962-03:00",
+    "generated_roots":  [
+                            {
+                                "path":  "dataset/minimaps",
+                                "absolute_path":  "C:\\Users\\munif\\PycharmProjects\\PseudodynamicHandwritingMinimapSignatures\\dataset\\minimaps",
+                                "exists":  true,
+                                "file_count":  598,
+                                "directory_count":  8,
+                                "size_bytes":  19404058,
+                                "category":  "generated_artifact_root"
+                            },
+                            {
+                                "path":  "dataset/minimaps_v2",
+                                "absolute_path":  "C:\\Users\\munif\\PycharmProjects\\PseudodynamicHandwritingMinimapSignatures\\dataset\\minimaps_v2",
+                                "exists":  false,
+                                "file_count":  0,
+                                "directory_count":  0,
+                                "size_bytes":  0,
+                                "category":  "generated_artifact_root"
+                            },
+                            {
+                                "path":  "dataset/processed",
+                                "absolute_path":  "C:\\Users\\munif\\PycharmProjects\\PseudodynamicHandwritingMinimapSignatures\\dataset\\processed",
+                                "exists":  true,
+                                "file_count":  1,
+                                "directory_count":  0,
+                                "size_bytes":  1,
+                                "category":  "generated_artifact_root"
+                            },
+                            {
+                                "path":  "dataset/viewer_data",
+                                "absolute_path":  "C:\\Users\\munif\\PycharmProjects\\PseudodynamicHandwritingMinimapSignatures\\dataset\\viewer_data",
+                                "exists":  true,
+                                "file_count":  77,
+                                "directory_count":  1,
+                                "size_bytes":  135061750,
+                                "category":  "generated_artifact_root"
+                            },
+                            {
+                                "path":  "outputs/figures",
+                                "absolute_path":  "C:\\Users\\munif\\PycharmProjects\\PseudodynamicHandwritingMinimapSignatures\\outputs\\figures",
+                                "exists":  true,
+                                "file_count":  119,
+                                "directory_count":  6,
+                                "size_bytes":  4780518,
+                                "category":  "generated_artifact_root"
+                            },
+                            {
+                                "path":  "outputs/metrics",
+                                "absolute_path":  "C:\\Users\\munif\\PycharmProjects\\PseudodynamicHandwritingMinimapSignatures\\outputs\\metrics",
+                                "exists":  true,
+                                "file_count":  80,
+                                "directory_count":  6,
+                                "size_bytes":  81935832,
+                                "category":  "generated_artifact_root"
+                            },
+                            {
+                                "path":  "outputs/models",
+                                "absolute_path":  "C:\\Users\\munif\\PycharmProjects\\PseudodynamicHandwritingMinimapSignatures\\outputs\\models",
+                                "exists":  true,
+                                "file_count":  18,
+                                "directory_count":  5,
+                                "size_bytes":  6190357,
+                                "category":  "generated_artifact_root"
+                            },
+                            {
+                                "path":  "outputs/reports",
+                                "absolute_path":  "C:\\Users\\munif\\PycharmProjects\\PseudodynamicHandwritingMinimapSignatures\\outputs\\reports",
+                                "exists":  true,
+                                "file_count":  49,
+                                "directory_count":  6,
+                                "size_bytes":  198855,
+                                "category":  "generated_artifact_root"
+                            },
+                            {
+                                "path":  "outputs/logs",
+                                "absolute_path":  "C:\\Users\\munif\\PycharmProjects\\PseudodynamicHandwritingMinimapSignatures\\outputs\\logs",
+                                "exists":  true,
+                                "file_count":  7,
+                                "directory_count":  2,
+                                "size_bytes":  45870481,
+                                "category":  "generated_artifact_root"
+                            },
+                            {
+                                "path":  "outputs/cache",
+                                "absolute_path":  "C:\\Users\\munif\\PycharmProjects\\PseudodynamicHandwritingMinimapSignatures\\outputs\\cache",
+                                "exists":  true,
+                                "file_count":  57,
+                                "directory_count":  1,
+                                "size_bytes":  17493660,
+                                "category":  "generated_artifact_root"
+                            },
+                            {
+                                "path":  "outputs/manifests",
+                                "absolute_path":  "C:\\Users\\munif\\PycharmProjects\\PseudodynamicHandwritingMinimapSignatures\\outputs\\manifests",
+                                "exists":  false,
+                                "file_count":  0,
+                                "directory_count":  0,
+                                "size_bytes":  0,
+                                "category":  "generated_artifact_root"
+                            },
+                            {
+                                "path":  "web/generated",
+                                "absolute_path":  "C:\\Users\\munif\\PycharmProjects\\PseudodynamicHandwritingMinimapSignatures\\web\\generated",
+                                "exists":  false,
+                                "file_count":  0,
+                                "directory_count":  0,
+                                "size_bytes":  0,
+                                "category":  "generated_artifact_root"
+                            },
+                            {
+                                "path":  "site",
+                                "absolute_path":  "C:\\Users\\munif\\PycharmProjects\\PseudodynamicHandwritingMinimapSignatures\\site",
+                                "exists":  false,
+                                "file_count":  0,
+                                "directory_count":  0,
+                                "size_bytes":  0,
+                                "category":  "generated_artifact_root"
+                            },
+                            {
+                                "path":  "dist",
+                                "absolute_path":  "C:\\Users\\munif\\PycharmProjects\\PseudodynamicHandwritingMinimapSignatures\\dist",
+                                "exists":  false,
+                                "file_count":  0,
+                                "directory_count":  0,
+                                "size_bytes":  0,
+                                "category":  "generated_artifact_root"
+                            },
+                            {
+                                "path":  "build",
+                                "absolute_path":  "C:\\Users\\munif\\PycharmProjects\\PseudodynamicHandwritingMinimapSignatures\\build",
+                                "exists":  false,
+                                "file_count":  0,
+                                "directory_count":  0,
+                                "size_bytes":  0,
+                                "category":  "generated_artifact_root"
+                            }
+                        ]
+}
