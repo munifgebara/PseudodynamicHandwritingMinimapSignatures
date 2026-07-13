@@ -1,0 +1,7 @@
+{
+  "checkpoint": "outputs\\models\\minimap_v2_resnet18\\resnet18_repeat_1_fold_4_task_7.pt",
+  "checksum": "31f0609d17f47caeddba2774e67bd64862cb7306c2714f8e70ebd894909c8b6c",
+  "outer_fold": 4,
+  "repeat": 1,
+  "task_id": 7
+}

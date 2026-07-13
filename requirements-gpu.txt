@@ -3,3 +3,4 @@
 #   python -m pip install -r requirements-gpu.txt
 --index-url https://download.pytorch.org/whl/cu128
 torch
+torchvision

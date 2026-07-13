@@ -1,0 +1,1328 @@
+{
+  "amp": false,
+  "architecture": "resnet18",
+  "batch_size": 32,
+  "branch": "feature/minimap-v2-resnet18-direct",
+  "class_weights_by_fold": [
+    {
+      "h_weight": 1.0,
+      "outer_fold": 1,
+      "pd_weight": 1.0,
+      "phase": "outer_final",
+      "repeat": 1,
+      "task_id": 1
+    },
+    {
+      "h_weight": 0.9677419066429138,
+      "outer_fold": 1,
+      "pd_weight": 1.034482717514038,
+      "phase": "outer_final",
+      "repeat": 1,
+      "task_id": 3
+    },
+    {
+      "h_weight": 0.9677419066429138,
+      "outer_fold": 1,
+      "pd_weight": 1.034482717514038,
+      "phase": "outer_final",
+      "repeat": 1,
+      "task_id": 7
+    },
+    {
+      "h_weight": 1.0178571939468384,
+      "outer_fold": 2,
+      "pd_weight": 0.982758641242981,
+      "phase": "outer_final",
+      "repeat": 1,
+      "task_id": 1
+    },
+    {
+      "h_weight": 1.0,
+      "outer_fold": 2,
+      "pd_weight": 1.0,
+      "phase": "outer_final",
+      "repeat": 1,
+      "task_id": 3
+    },
+    {
+      "h_weight": 1.0,
+      "outer_fold": 2,
+      "pd_weight": 1.0,
+      "phase": "outer_final",
+      "repeat": 1,
+      "task_id": 7
+    },
+    {
+      "h_weight": 0.982758641242981,
+      "outer_fold": 3,
+      "pd_weight": 1.0178571939468384,
+      "phase": "outer_final",
+      "repeat": 1,
+      "task_id": 1
+    },
+    {
+      "h_weight": 0.9677419066429138,
+      "outer_fold": 3,
+      "pd_weight": 1.034482717514038,
+      "phase": "outer_final",
+      "repeat": 1,
+      "task_id": 3
+    },
+    {
+      "h_weight": 0.9677419066429138,
+      "outer_fold": 3,
+      "pd_weight": 1.034482717514038,
+      "phase": "outer_final",
+      "repeat": 1,
+      "task_id": 7
+    },
+    {
+      "h_weight": 1.0,
+      "outer_fold": 4,
+      "pd_weight": 1.0,
+      "phase": "outer_final",
+      "repeat": 1,
+      "task_id": 1
+    },
+    {
+      "h_weight": 1.0,
+      "outer_fold": 4,
+      "pd_weight": 1.0,
+      "phase": "outer_final",
+      "repeat": 1,
+      "task_id": 3
+    },
+    {
+      "h_weight": 1.0,
+      "outer_fold": 4,
+      "pd_weight": 1.0,
+      "phase": "outer_final",
+      "repeat": 1,
+      "task_id": 7
+    },
+    {
+      "h_weight": 1.0,
+      "outer_fold": 5,
+      "pd_weight": 1.0,
+      "phase": "outer_final",
+      "repeat": 1,
+      "task_id": 1
+    },
+    {
+      "h_weight": 1.0,
+      "outer_fold": 5,
+      "pd_weight": 1.0,
+      "phase": "outer_final",
+      "repeat": 1,
+      "task_id": 3
+    },
+    {
+      "h_weight": 1.0,
+      "outer_fold": 5,
+      "pd_weight": 1.0,
+      "phase": "outer_final",
+      "repeat": 1,
+      "task_id": 7
+    },
+    {
+      "h_weight": 0.9833333492279053,
+      "outer_fold": 1,
+      "pd_weight": 1.017241358757019,
+      "phase": "outer_final",
+      "repeat": 2,
+      "task_id": 1
+    },
+    {
+      "h_weight": 0.9677419066429138,
+      "outer_fold": 1,
+      "pd_weight": 1.034482717514038,
+      "phase": "outer_final",
+      "repeat": 2,
+      "task_id": 3
+    },
+    {
+      "h_weight": 0.9677419066429138,
+      "outer_fold": 1,
+      "pd_weight": 1.034482717514038,
+      "phase": "outer_final",
+      "repeat": 2,
+      "task_id": 7
+    },
+    {
+      "h_weight": 0.982758641242981,
+      "outer_fold": 2,
+      "pd_weight": 1.0178571939468384,
+      "phase": "outer_final",
+      "repeat": 2,
+      "task_id": 1
+    },
+    {
+      "h_weight": 0.9677419066429138,
+      "outer_fold": 2,
+      "pd_weight": 1.034482717514038,
+      "phase": "outer_final",
+      "repeat": 2,
+      "task_id": 3
+    },
+    {
+      "h_weight": 0.9677419066429138,
+      "outer_fold": 2,
+      "pd_weight": 1.034482717514038,
+      "phase": "outer_final",
+      "repeat": 2,
+      "task_id": 7
+    },
+    {
+      "h_weight": 1.0,
+      "outer_fold": 3,
+      "pd_weight": 1.0,
+      "phase": "outer_final",
+      "repeat": 2,
+      "task_id": 1
+    },
+    {
+      "h_weight": 1.0,
+      "outer_fold": 3,
+      "pd_weight": 1.0,
+      "phase": "outer_final",
+      "repeat": 2,
+      "task_id": 3
+    },
+    {
+      "h_weight": 1.0,
+      "outer_fold": 3,
+      "pd_weight": 1.0,
+      "phase": "outer_final",
+      "repeat": 2,
+      "task_id": 7
+    },
+    {
+      "h_weight": 1.0178571939468384,
+      "outer_fold": 4,
+      "pd_weight": 0.982758641242981,
+      "phase": "outer_final",
+      "repeat": 2,
+      "task_id": 1
+    },
+    {
+      "h_weight": 1.0,
+      "outer_fold": 4,
+      "pd_weight": 1.0,
+      "phase": "outer_final",
+      "repeat": 2,
+      "task_id": 3
+    },
+    {
+      "h_weight": 1.0,
+      "outer_fold": 4,
+      "pd_weight": 1.0,
+      "phase": "outer_final",
+      "repeat": 2,
+      "task_id": 7
+    },
+    {
+      "h_weight": 1.0178571939468384,
+      "outer_fold": 5,
+      "pd_weight": 0.982758641242981,
+      "phase": "outer_final",
+      "repeat": 2,
+      "task_id": 1
+    },
+    {
+      "h_weight": 1.0,
+      "outer_fold": 5,
+      "pd_weight": 1.0,
+      "phase": "outer_final",
+      "repeat": 2,
+      "task_id": 3
+    },
+    {
+      "h_weight": 1.0,
+      "outer_fold": 5,
+      "pd_weight": 1.0,
+      "phase": "outer_final",
+      "repeat": 2,
+      "task_id": 7
+    },
+    {
+      "h_weight": 1.0178571939468384,
+      "outer_fold": 1,
+      "pd_weight": 0.982758641242981,
+      "phase": "outer_final",
+      "repeat": 3,
+      "task_id": 1
+    },
+    {
+      "h_weight": 1.0,
+      "outer_fold": 1,
+      "pd_weight": 1.0,
+      "phase": "outer_final",
+      "repeat": 3,
+      "task_id": 3
+    },
+    {
+      "h_weight": 1.0,
+      "outer_fold": 1,
+      "pd_weight": 1.0,
+      "phase": "outer_final",
+      "repeat": 3,
+      "task_id": 7
+    },
+    {
+      "h_weight": 1.0,
+      "outer_fold": 2,
+      "pd_weight": 1.0,
+      "phase": "outer_final",
+      "repeat": 3,
+      "task_id": 1
+    },
+    {
+      "h_weight": 1.0,
+      "outer_fold": 2,
+      "pd_weight": 1.0,
+      "phase": "outer_final",
+      "repeat": 3,
+      "task_id": 3
+    },
+    {
+      "h_weight": 1.0,
+      "outer_fold": 2,
+      "pd_weight": 1.0,
+      "phase": "outer_final",
+      "repeat": 3,
+      "task_id": 7
+    },
+    {
+      "h_weight": 0.9833333492279053,
+      "outer_fold": 3,
+      "pd_weight": 1.017241358757019,
+      "phase": "outer_final",
+      "repeat": 3,
+      "task_id": 1
+    },
+    {
+      "h_weight": 0.9677419066429138,
+      "outer_fold": 3,
+      "pd_weight": 1.034482717514038,
+      "phase": "outer_final",
+      "repeat": 3,
+      "task_id": 3
+    },
+    {
+      "h_weight": 0.9677419066429138,
+      "outer_fold": 3,
+      "pd_weight": 1.034482717514038,
+      "phase": "outer_final",
+      "repeat": 3,
+      "task_id": 7
+    },
+    {
+      "h_weight": 0.982758641242981,
+      "outer_fold": 4,
+      "pd_weight": 1.0178571939468384,
+      "phase": "outer_final",
+      "repeat": 3,
+      "task_id": 1
+    },
+    {
+      "h_weight": 0.9677419066429138,
+      "outer_fold": 4,
+      "pd_weight": 1.034482717514038,
+      "phase": "outer_final",
+      "repeat": 3,
+      "task_id": 3
+    },
+    {
+      "h_weight": 0.9677419066429138,
+      "outer_fold": 4,
+      "pd_weight": 1.034482717514038,
+      "phase": "outer_final",
+      "repeat": 3,
+      "task_id": 7
+    },
+    {
+      "h_weight": 1.0178571939468384,
+      "outer_fold": 5,
+      "pd_weight": 0.982758641242981,
+      "phase": "outer_final",
+      "repeat": 3,
+      "task_id": 1
+    },
+    {
+      "h_weight": 1.0,
+      "outer_fold": 5,
+      "pd_weight": 1.0,
+      "phase": "outer_final",
+      "repeat": 3,
+      "task_id": 3
+    },
+    {
+      "h_weight": 1.0,
+      "outer_fold": 5,
+      "pd_weight": 1.0,
+      "phase": "outer_final",
+      "repeat": 3,
+      "task_id": 7
+    },
+    {
+      "h_weight": 1.0178571939468384,
+      "outer_fold": 1,
+      "pd_weight": 0.982758641242981,
+      "phase": "outer_final",
+      "repeat": 4,
+      "task_id": 1
+    },
+    {
+      "h_weight": 1.0,
+      "outer_fold": 1,
+      "pd_weight": 1.0,
+      "phase": "outer_final",
+      "repeat": 4,
+      "task_id": 3
+    },
+    {
+      "h_weight": 1.0,
+      "outer_fold": 1,
+      "pd_weight": 1.0,
+      "phase": "outer_final",
+      "repeat": 4,
+      "task_id": 7
+    },
+    {
+      "h_weight": 1.017241358757019,
+      "outer_fold": 2,
+      "pd_weight": 0.9833333492279053,
+      "phase": "outer_final",
+      "repeat": 4,
+      "task_id": 1
+    },
+    {
+      "h_weight": 1.0,
+      "outer_fold": 2,
+      "pd_weight": 1.0,
+      "phase": "outer_final",
+      "repeat": 4,
+      "task_id": 3
+    },
+    {
+      "h_weight": 1.0,
+      "outer_fold": 2,
+      "pd_weight": 1.0,
+      "phase": "outer_final",
+      "repeat": 4,
+      "task_id": 7
+    },
+    {
+      "h_weight": 0.9666666388511658,
+      "outer_fold": 3,
+      "pd_weight": 1.0357142686843872,
+      "phase": "outer_final",
+      "repeat": 4,
+      "task_id": 1
+    },
+    {
+      "h_weight": 0.9677419066429138,
+      "outer_fold": 3,
+      "pd_weight": 1.034482717514038,
+      "phase": "outer_final",
+      "repeat": 4,
+      "task_id": 3
+    },
+    {
+      "h_weight": 0.9677419066429138,
+      "outer_fold": 3,
+      "pd_weight": 1.034482717514038,
+      "phase": "outer_final",
+      "repeat": 4,
+      "task_id": 7
+    },
+    {
+      "h_weight": 0.982758641242981,
+      "outer_fold": 4,
+      "pd_weight": 1.0178571939468384,
+      "phase": "outer_final",
+      "repeat": 4,
+      "task_id": 1
+    },
+    {
+      "h_weight": 0.9677419066429138,
+      "outer_fold": 4,
+      "pd_weight": 1.034482717514038,
+      "phase": "outer_final",
+      "repeat": 4,
+      "task_id": 3
+    },
+    {
+      "h_weight": 0.9677419066429138,
+      "outer_fold": 4,
+      "pd_weight": 1.034482717514038,
+      "phase": "outer_final",
+      "repeat": 4,
+      "task_id": 7
+    },
+    {
+      "h_weight": 1.0178571939468384,
+      "outer_fold": 5,
+      "pd_weight": 0.982758641242981,
+      "phase": "outer_final",
+      "repeat": 4,
+      "task_id": 1
+    },
+    {
+      "h_weight": 1.0,
+      "outer_fold": 5,
+      "pd_weight": 1.0,
+      "phase": "outer_final",
+      "repeat": 4,
+      "task_id": 3
+    },
+    {
+      "h_weight": 1.0,
+      "outer_fold": 5,
+      "pd_weight": 1.0,
+      "phase": "outer_final",
+      "repeat": 4,
+      "task_id": 7
+    },
+    {
+      "h_weight": 0.9666666388511658,
+      "outer_fold": 1,
+      "pd_weight": 1.0357142686843872,
+      "phase": "outer_final",
+      "repeat": 5,
+      "task_id": 1
+    },
+    {
+      "h_weight": 0.9677419066429138,
+      "outer_fold": 1,
+      "pd_weight": 1.034482717514038,
+      "phase": "outer_final",
+      "repeat": 5,
+      "task_id": 3
+    },
+    {
+      "h_weight": 0.9677419066429138,
+      "outer_fold": 1,
+      "pd_weight": 1.034482717514038,
+      "phase": "outer_final",
+      "repeat": 5,
+      "task_id": 7
+    },
+    {
+      "h_weight": 1.0,
+      "outer_fold": 2,
+      "pd_weight": 1.0,
+      "phase": "outer_final",
+      "repeat": 5,
+      "task_id": 1
+    },
+    {
+      "h_weight": 0.9677419066429138,
+      "outer_fold": 2,
+      "pd_weight": 1.034482717514038,
+      "phase": "outer_final",
+      "repeat": 5,
+      "task_id": 3
+    },
+    {
+      "h_weight": 0.9677419066429138,
+      "outer_fold": 2,
+      "pd_weight": 1.034482717514038,
+      "phase": "outer_final",
+      "repeat": 5,
+      "task_id": 7
+    },
+    {
+      "h_weight": 1.0178571939468384,
+      "outer_fold": 3,
+      "pd_weight": 0.982758641242981,
+      "phase": "outer_final",
+      "repeat": 5,
+      "task_id": 1
+    },
+    {
+      "h_weight": 1.0,
+      "outer_fold": 3,
+      "pd_weight": 1.0,
+      "phase": "outer_final",
+      "repeat": 5,
+      "task_id": 3
+    },
+    {
+      "h_weight": 1.0,
+      "outer_fold": 3,
+      "pd_weight": 1.0,
+      "phase": "outer_final",
+      "repeat": 5,
+      "task_id": 7
+    },
+    {
+      "h_weight": 1.0178571939468384,
+      "outer_fold": 4,
+      "pd_weight": 0.982758641242981,
+      "phase": "outer_final",
+      "repeat": 5,
+      "task_id": 1
+    },
+    {
+      "h_weight": 1.0,
+      "outer_fold": 4,
+      "pd_weight": 1.0,
+      "phase": "outer_final",
+      "repeat": 5,
+      "task_id": 3
+    },
+    {
+      "h_weight": 1.0,
+      "outer_fold": 4,
+      "pd_weight": 1.0,
+      "phase": "outer_final",
+      "repeat": 5,
+      "task_id": 7
+    },
+    {
+      "h_weight": 1.0,
+      "outer_fold": 5,
+      "pd_weight": 1.0,
+      "phase": "outer_final",
+      "repeat": 5,
+      "task_id": 1
+    },
+    {
+      "h_weight": 1.0,
+      "outer_fold": 5,
+      "pd_weight": 1.0,
+      "phase": "outer_final",
+      "repeat": 5,
+      "task_id": 3
+    },
+    {
+      "h_weight": 1.0,
+      "outer_fold": 5,
+      "pd_weight": 1.0,
+      "phase": "outer_final",
+      "repeat": 5,
+      "task_id": 7
+    }
+  ],
+  "command": "scripts/run_minimap_v2_resnet18.py --minimaps-root dataset/minimaps_v2 --metadata dataset/PaHaW/PaHaW_files/corpus_PaHaW.xlsx --splits outputs/metrics/minimap_v2_best_ensemble/cv_splits.json --output-root outputs --tasks 1 3 7 --repeats 5 --outer-folds 5 --inner-folds 3 --head-epochs 10 --finetune-epochs 20 --early-stopping-patience 5 --batch-size 32 --device cuda --random-seed 42 --mode moderate --no-augmentation --no-amp --stream-logs --resume",
+  "commit": "07aeab59ea5ef6342f7f627cb496d43a4f57fb3a",
+  "created_at": "2026-07-13T19:28:46-03:00",
+  "cuda": {
+    "compute_capability": "8.6",
+    "cuda_available": true,
+    "gpu": "NVIDIA GeForce RTX 3070",
+    "peak_memory_bytes": 0,
+    "torch_cuda_version": "12.8",
+    "torch_version": "2.11.0+cu128",
+    "torchvision_version": "0.26.0+cpu",
+    "total_memory_bytes": 8589410304
+  },
+  "demographic_attributes": false,
+  "deterministic_algorithms": true,
+  "dropout": 0.3,
+  "duration_seconds": 747.8972116000077,
+  "dynamic_attributes": false,
+  "encoding_version": "2.0",
+  "final_metrics": {
+    "resnet18_task_1": {
+      "accuracy": 0.5972222222222222,
+      "balanced_accuracy": 0.5972222222222222,
+      "brier_score": 0.25299099446763246,
+      "confusion_matrix": [
+        [
+          32,
+          4
+        ],
+        [
+          25,
+          11
+        ]
+      ],
+      "h_recall": 0.8888888888888888,
+      "log_loss": 0.7102230529838964,
+      "macro_f1": 0.5597722960151803,
+      "macro_precision": 0.6473684210526316,
+      "macro_recall": 0.5972222222222222,
+      "mcc": 0.2393949488198693,
+      "pd_recall": 0.3055555555555556,
+      "pr_auc": 0.6238352724070106,
+      "roc_auc": 0.6165123456790124,
+      "specificity": 0.8888888888888888,
+      "weighted_f1": 0.5597722960151804
+    },
+    "resnet18_task_3": {
+      "accuracy": 0.52,
+      "balanced_accuracy": 0.5163584637268848,
+      "brier_score": 0.2539476940039734,
+      "confusion_matrix": [
+        [
+          30,
+          8
+        ],
+        [
+          28,
+          9
+        ]
+      ],
+      "h_recall": 0.7894736842105263,
+      "log_loss": 0.7020046123668684,
+      "macro_f1": 0.47916666666666663,
+      "macro_precision": 0.5233265720081136,
+      "macro_recall": 0.5163584637268848,
+      "mcc": 0.03906849790136765,
+      "pd_recall": 0.24324324324324326,
+      "pr_auc": 0.5576302482279862,
+      "roc_auc": 0.5903271692745378,
+      "specificity": 0.7894736842105263,
+      "weighted_f1": 0.48111111111111104
+    },
+    "resnet18_task_7": {
+      "accuracy": 0.5466666666666666,
+      "balanced_accuracy": 0.5483641536273115,
+      "brier_score": 0.2594031607059286,
+      "confusion_matrix": [
+        [
+          16,
+          22
+        ],
+        [
+          12,
+          25
+        ]
+      ],
+      "h_recall": 0.42105263157894735,
+      "log_loss": 0.7158623757995128,
+      "macro_f1": 0.5400432900432901,
+      "macro_precision": 0.5516717325227963,
+      "macro_recall": 0.5483641536273115,
+      "mcc": 0.09998119042943772,
+      "pd_recall": 0.6756756756756757,
+      "pr_auc": 0.5183666043782134,
+      "roc_auc": 0.5334281650071124,
+      "specificity": 0.42105263157894735,
+      "weighted_f1": 0.5393073593073593
+    },
+    "resnet18_weighted_ensemble": {
+      "accuracy": 0.5866666666666667,
+      "balanced_accuracy": 0.583570412517781,
+      "brier_score": 0.2435003375108732,
+      "confusion_matrix": [
+        [
+          31,
+          7
+        ],
+        [
+          24,
+          13
+        ]
+      ],
+      "h_recall": 0.8157894736842105,
+      "log_loss": 0.6802422224356778,
+      "macro_f1": 0.5614035087719298,
+      "macro_precision": 0.6068181818181818,
+      "macro_recall": 0.583570412517781,
+      "mcc": 0.18896390680703848,
+      "pd_recall": 0.35135135135135137,
+      "pr_auc": 0.6202739997196534,
+      "roc_auc": 0.6031294452347084,
+      "specificity": 0.8157894736842105,
+      "weighted_f1": 0.5628070175438596
+    }
+  },
+  "folds": 5,
+  "github_issue": "GH-21",
+  "images": 222,
+  "inner_folds": 3,
+  "issue_url": "https://github.com/munifgebara/PseudodynamicHandwritingMinimapSignatures/issues/21",
+  "learning_rates": {
+    "phase1_fc": 0.001,
+    "phase2_fc": 0.0005,
+    "phase2_layer4": 0.0001
+  },
+  "loss": "weighted CrossEntropyLoss",
+  "manual_descriptors": false,
+  "no_augmentation": true,
+  "optimizer": "AdamW",
+  "outer_split_checksum": "ca8d48f4647da949a4fe73dabc79e68d91e44f618ba1050bac52b147a6bf5dcf",
+  "outer_split_path": "outputs\\metrics\\minimap_v2_best_ensemble\\cv_splits.json",
+  "outer_split_raw_sha256": "fd5f5466575017d5f111d15cf49394e1e883dca57b03a5c6290b66277cb2f76f",
+  "outputs": {
+    "cache": "outputs\\cache\\minimap_v2_resnet18",
+    "figures": "outputs\\figures\\minimap_v2_resnet18",
+    "logs": "outputs\\logs\\minimap_v2_resnet18",
+    "manifests": "outputs\\manifests\\minimap_v2_resnet18",
+    "metrics": "outputs\\metrics\\minimap_v2_resnet18",
+    "models": "outputs\\models\\minimap_v2_resnet18",
+    "reports": "outputs\\reports\\minimap_v2_resnet18"
+  },
+  "peak_memory_bytes": 567147008,
+  "pretrained_weights_checksum": "f37072fd47e89c5e827621c5baffa7500819f7896bbacec160b1a16c560e07ec",
+  "pretrained_weights_enum": "ResNet18_Weights.IMAGENET1K_V1",
+  "repeats": 5,
+  "scientific_name": "Pretrained ResNet-18 Direct Minimap V2",
+  "seeds": [
+    {
+      "outer_fold": 1,
+      "phase": "outer_final",
+      "repeat": 1,
+      "seed": 11241,
+      "task_id": 1
+    },
+    {
+      "outer_fold": 1,
+      "phase": "outer_final",
+      "repeat": 1,
+      "seed": 11441,
+      "task_id": 3
+    },
+    {
+      "outer_fold": 1,
+      "phase": "outer_final",
+      "repeat": 1,
+      "seed": 11841,
+      "task_id": 7
+    },
+    {
+      "outer_fold": 2,
+      "phase": "outer_final",
+      "repeat": 1,
+      "seed": 12241,
+      "task_id": 1
+    },
+    {
+      "outer_fold": 2,
+      "phase": "outer_final",
+      "repeat": 1,
+      "seed": 12441,
+      "task_id": 3
+    },
+    {
+      "outer_fold": 2,
+      "phase": "outer_final",
+      "repeat": 1,
+      "seed": 12841,
+      "task_id": 7
+    },
+    {
+      "outer_fold": 3,
+      "phase": "outer_final",
+      "repeat": 1,
+      "seed": 13241,
+      "task_id": 1
+    },
+    {
+      "outer_fold": 3,
+      "phase": "outer_final",
+      "repeat": 1,
+      "seed": 13441,
+      "task_id": 3
+    },
+    {
+      "outer_fold": 3,
+      "phase": "outer_final",
+      "repeat": 1,
+      "seed": 13841,
+      "task_id": 7
+    },
+    {
+      "outer_fold": 4,
+      "phase": "outer_final",
+      "repeat": 1,
+      "seed": 14241,
+      "task_id": 1
+    },
+    {
+      "outer_fold": 4,
+      "phase": "outer_final",
+      "repeat": 1,
+      "seed": 14441,
+      "task_id": 3
+    },
+    {
+      "outer_fold": 4,
+      "phase": "outer_final",
+      "repeat": 1,
+      "seed": 14841,
+      "task_id": 7
+    },
+    {
+      "outer_fold": 5,
+      "phase": "outer_final",
+      "repeat": 1,
+      "seed": 15241,
+      "task_id": 1
+    },
+    {
+      "outer_fold": 5,
+      "phase": "outer_final",
+      "repeat": 1,
+      "seed": 15441,
+      "task_id": 3
+    },
+    {
+      "outer_fold": 5,
+      "phase": "outer_final",
+      "repeat": 1,
+      "seed": 15841,
+      "task_id": 7
+    },
+    {
+      "outer_fold": 1,
+      "phase": "outer_final",
+      "repeat": 2,
+      "seed": 21241,
+      "task_id": 1
+    },
+    {
+      "outer_fold": 1,
+      "phase": "outer_final",
+      "repeat": 2,
+      "seed": 21441,
+      "task_id": 3
+    },
+    {
+      "outer_fold": 1,
+      "phase": "outer_final",
+      "repeat": 2,
+      "seed": 21841,
+      "task_id": 7
+    },
+    {
+      "outer_fold": 2,
+      "phase": "outer_final",
+      "repeat": 2,
+      "seed": 22241,
+      "task_id": 1
+    },
+    {
+      "outer_fold": 2,
+      "phase": "outer_final",
+      "repeat": 2,
+      "seed": 22441,
+      "task_id": 3
+    },
+    {
+      "outer_fold": 2,
+      "phase": "outer_final",
+      "repeat": 2,
+      "seed": 22841,
+      "task_id": 7
+    },
+    {
+      "outer_fold": 3,
+      "phase": "outer_final",
+      "repeat": 2,
+      "seed": 23241,
+      "task_id": 1
+    },
+    {
+      "outer_fold": 3,
+      "phase": "outer_final",
+      "repeat": 2,
+      "seed": 23441,
+      "task_id": 3
+    },
+    {
+      "outer_fold": 3,
+      "phase": "outer_final",
+      "repeat": 2,
+      "seed": 23841,
+      "task_id": 7
+    },
+    {
+      "outer_fold": 4,
+      "phase": "outer_final",
+      "repeat": 2,
+      "seed": 24241,
+      "task_id": 1
+    },
+    {
+      "outer_fold": 4,
+      "phase": "outer_final",
+      "repeat": 2,
+      "seed": 24441,
+      "task_id": 3
+    },
+    {
+      "outer_fold": 4,
+      "phase": "outer_final",
+      "repeat": 2,
+      "seed": 24841,
+      "task_id": 7
+    },
+    {
+      "outer_fold": 5,
+      "phase": "outer_final",
+      "repeat": 2,
+      "seed": 25241,
+      "task_id": 1
+    },
+    {
+      "outer_fold": 5,
+      "phase": "outer_final",
+      "repeat": 2,
+      "seed": 25441,
+      "task_id": 3
+    },
+    {
+      "outer_fold": 5,
+      "phase": "outer_final",
+      "repeat": 2,
+      "seed": 25841,
+      "task_id": 7
+    },
+    {
+      "outer_fold": 1,
+      "phase": "outer_final",
+      "repeat": 3,
+      "seed": 31241,
+      "task_id": 1
+    },
+    {
+      "outer_fold": 1,
+      "phase": "outer_final",
+      "repeat": 3,
+      "seed": 31441,
+      "task_id": 3
+    },
+    {
+      "outer_fold": 1,
+      "phase": "outer_final",
+      "repeat": 3,
+      "seed": 31841,
+      "task_id": 7
+    },
+    {
+      "outer_fold": 2,
+      "phase": "outer_final",
+      "repeat": 3,
+      "seed": 32241,
+      "task_id": 1
+    },
+    {
+      "outer_fold": 2,
+      "phase": "outer_final",
+      "repeat": 3,
+      "seed": 32441,
+      "task_id": 3
+    },
+    {
+      "outer_fold": 2,
+      "phase": "outer_final",
+      "repeat": 3,
+      "seed": 32841,
+      "task_id": 7
+    },
+    {
+      "outer_fold": 3,
+      "phase": "outer_final",
+      "repeat": 3,
+      "seed": 33241,
+      "task_id": 1
+    },
+    {
+      "outer_fold": 3,
+      "phase": "outer_final",
+      "repeat": 3,
+      "seed": 33441,
+      "task_id": 3
+    },
+    {
+      "outer_fold": 3,
+      "phase": "outer_final",
+      "repeat": 3,
+      "seed": 33841,
+      "task_id": 7
+    },
+    {
+      "outer_fold": 4,
+      "phase": "outer_final",
+      "repeat": 3,
+      "seed": 34241,
+      "task_id": 1
+    },
+    {
+      "outer_fold": 4,
+      "phase": "outer_final",
+      "repeat": 3,
+      "seed": 34441,
+      "task_id": 3
+    },
+    {
+      "outer_fold": 4,
+      "phase": "outer_final",
+      "repeat": 3,
+      "seed": 34841,
+      "task_id": 7
+    },
+    {
+      "outer_fold": 5,
+      "phase": "outer_final",
+      "repeat": 3,
+      "seed": 35241,
+      "task_id": 1
+    },
+    {
+      "outer_fold": 5,
+      "phase": "outer_final",
+      "repeat": 3,
+      "seed": 35441,
+      "task_id": 3
+    },
+    {
+      "outer_fold": 5,
+      "phase": "outer_final",
+      "repeat": 3,
+      "seed": 35841,
+      "task_id": 7
+    },
+    {
+      "outer_fold": 1,
+      "phase": "outer_final",
+      "repeat": 4,
+      "seed": 41241,
+      "task_id": 1
+    },
+    {
+      "outer_fold": 1,
+      "phase": "outer_final",
+      "repeat": 4,
+      "seed": 41441,
+      "task_id": 3
+    },
+    {
+      "outer_fold": 1,
+      "phase": "outer_final",
+      "repeat": 4,
+      "seed": 41841,
+      "task_id": 7
+    },
+    {
+      "outer_fold": 2,
+      "phase": "outer_final",
+      "repeat": 4,
+      "seed": 42241,
+      "task_id": 1
+    },
+    {
+      "outer_fold": 2,
+      "phase": "outer_final",
+      "repeat": 4,
+      "seed": 42441,
+      "task_id": 3
+    },
+    {
+      "outer_fold": 2,
+      "phase": "outer_final",
+      "repeat": 4,
+      "seed": 42841,
+      "task_id": 7
+    },
+    {
+      "outer_fold": 3,
+      "phase": "outer_final",
+      "repeat": 4,
+      "seed": 43241,
+      "task_id": 1
+    },
+    {
+      "outer_fold": 3,
+      "phase": "outer_final",
+      "repeat": 4,
+      "seed": 43441,
+      "task_id": 3
+    },
+    {
+      "outer_fold": 3,
+      "phase": "outer_final",
+      "repeat": 4,
+      "seed": 43841,
+      "task_id": 7
+    },
+    {
+      "outer_fold": 4,
+      "phase": "outer_final",
+      "repeat": 4,
+      "seed": 44241,
+      "task_id": 1
+    },
+    {
+      "outer_fold": 4,
+      "phase": "outer_final",
+      "repeat": 4,
+      "seed": 44441,
+      "task_id": 3
+    },
+    {
+      "outer_fold": 4,
+      "phase": "outer_final",
+      "repeat": 4,
+      "seed": 44841,
+      "task_id": 7
+    },
+    {
+      "outer_fold": 5,
+      "phase": "outer_final",
+      "repeat": 4,
+      "seed": 45241,
+      "task_id": 1
+    },
+    {
+      "outer_fold": 5,
+      "phase": "outer_final",
+      "repeat": 4,
+      "seed": 45441,
+      "task_id": 3
+    },
+    {
+      "outer_fold": 5,
+      "phase": "outer_final",
+      "repeat": 4,
+      "seed": 45841,
+      "task_id": 7
+    },
+    {
+      "outer_fold": 1,
+      "phase": "outer_final",
+      "repeat": 5,
+      "seed": 51241,
+      "task_id": 1
+    },
+    {
+      "outer_fold": 1,
+      "phase": "outer_final",
+      "repeat": 5,
+      "seed": 51441,
+      "task_id": 3
+    },
+    {
+      "outer_fold": 1,
+      "phase": "outer_final",
+      "repeat": 5,
+      "seed": 51841,
+      "task_id": 7
+    },
+    {
+      "outer_fold": 2,
+      "phase": "outer_final",
+      "repeat": 5,
+      "seed": 52241,
+      "task_id": 1
+    },
+    {
+      "outer_fold": 2,
+      "phase": "outer_final",
+      "repeat": 5,
+      "seed": 52441,
+      "task_id": 3
+    },
+    {
+      "outer_fold": 2,
+      "phase": "outer_final",
+      "repeat": 5,
+      "seed": 52841,
+      "task_id": 7
+    },
+    {
+      "outer_fold": 3,
+      "phase": "outer_final",
+      "repeat": 5,
+      "seed": 53241,
+      "task_id": 1
+    },
+    {
+      "outer_fold": 3,
+      "phase": "outer_final",
+      "repeat": 5,
+      "seed": 53441,
+      "task_id": 3
+    },
+    {
+      "outer_fold": 3,
+      "phase": "outer_final",
+      "repeat": 5,
+      "seed": 53841,
+      "task_id": 7
+    },
+    {
+      "outer_fold": 4,
+      "phase": "outer_final",
+      "repeat": 5,
+      "seed": 54241,
+      "task_id": 1
+    },
+    {
+      "outer_fold": 4,
+      "phase": "outer_final",
+      "repeat": 5,
+      "seed": 54441,
+      "task_id": 3
+    },
+    {
+      "outer_fold": 4,
+      "phase": "outer_final",
+      "repeat": 5,
+      "seed": 54841,
+      "task_id": 7
+    },
+    {
+      "outer_fold": 5,
+      "phase": "outer_final",
+      "repeat": 5,
+      "seed": 55241,
+      "task_id": 1
+    },
+    {
+      "outer_fold": 5,
+      "phase": "outer_final",
+      "repeat": 5,
+      "seed": 55441,
+      "task_id": 3
+    },
+    {
+      "outer_fold": 5,
+      "phase": "outer_final",
+      "repeat": 5,
+      "seed": 55841,
+      "task_id": 7
+    }
+  ],
+  "subjects": 75,
+  "tasks": [
+    1,
+    3,
+    7
+  ],
+  "test_status": "pytest and ruff executed after run",
+  "torch": "2.11.0+cu128",
+  "torchvision": "0.26.0+cpu",
+  "transform_specification": {
+    "antialiasing": true,
+    "interpolation": "bilinear",
+    "mean": [
+      0.485,
+      0.456,
+      0.406
+    ],
+    "no_augmentation": true,
+    "open": "RGB",
+    "random_transforms": [],
+    "resize": [
+      224,
+      224
+    ],
+    "source_size": [
+      512,
+      512
+    ],
+    "std": [
+      0.229,
+      0.224,
+      0.225
+    ],
+    "tensor_dtype": "float32",
+    "weights_enum": "ResNet18_Weights.IMAGENET1K_V1"
+  },
+  "weight_decay": 0.0001
+}
