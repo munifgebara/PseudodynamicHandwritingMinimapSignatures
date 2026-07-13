@@ -9,8 +9,8 @@
   ],
   "code_checksum": "52c60f9c66b81c8ec7868e07d488b8feafafae51f04a59bdbf290cf5ffe9b053",
   "command": "scripts\\run_minimap_v2_texture_baseline.py --minimaps-root dataset/minimaps --output-root outputs --tasks 1 2 3 4 5 6 7 8 --outer-folds 5 --inner-folds 3 --repeats 5 --random-seed 42 --device cuda --batch-size 64 --mode moderate --n-jobs -1 --stream-logs --resume --finalize-existing",
-  "commit": "1045498c787b6ce1a98f22f0c11ac6fe2e5f04df",
-  "created_at": "2026-07-13T00:59:31.689120",
+  "commit": "de4e383d55b47482d878af479f3c27823d4f8455",
+  "created_at": "2026-07-13T01:09:17.176624",
   "cuda": {
     "available": true,
     "compute_capability": "8.6",
@@ -41,7 +41,7 @@
     "C9_best_local_best_global_candidate",
     "C10_compact_complete"
   ],
-  "duration_seconds": 1.9302820000157226,
+  "duration_seconds": 224.04239600000437,
   "encoding_version": "2.0",
   "finalized_from_existing_outputs": true,
   "github_issue": "GH-17",

@@ -1167,8 +1167,10 @@ def compute_statistical_comparisons(
             }
         )
 
-    add_subject_comparison("best_weighted_vs_majority", "E6_top3_reliability_weighted", "E0_majority_all_tasks")
-    add_subject_comparison("best_weighted_vs_probability_average", "E6_top3_reliability_weighted", "E1_probability_average_all_tasks")
+    best_weighted = best_fusion_by_macro_f1(subject_df, contains="reliability_weighted")
+    if best_weighted:
+        add_subject_comparison("best_weighted_vs_majority", best_weighted, "E0_majority_all_tasks")
+        add_subject_comparison("best_weighted_vs_probability_average", best_weighted, "E1_probability_average_all_tasks")
     add_subject_comparison("top3_weighted_vs_top3_unweighted", "E6_top3_reliability_weighted", "E3_top3_probability_average")
 
     adjusted = holm_bonferroni(p_values) if p_values else []
@@ -1176,14 +1178,106 @@ def compute_statistical_comparisons(
         comparison["holm_adjusted_p"] = adjusted_p
 
     modeling = compare_task_specific_vs_shared(selected_rows, shared_rows, config)
+    task_comparison = compare_best_isolated_tasks(selected_rows, config)
     return {
         "subject_level_comparisons": comparisons,
+        "isolated_task_comparison": task_comparison,
         "task_specific_vs_shared": modeling,
+        "descriptor_comparisons": [
+            {
+                "comparison": "best_descriptor_vs_rgb_multiscale_lbp",
+                "status": "unavailable",
+                "reason": "Descriptor-specific paired outer-test predictions are not retained for non-selected descriptors in this controlled baseline.",
+            },
+            {
+                "comparison": "best_combination_vs_best_individual_descriptor",
+                "status": "unavailable",
+                "reason": "Only inner-selected descriptor predictions are retained at the outer-test level; non-selected alternatives are not paired OOF predictions.",
+            },
+        ],
         "limitations": [
             "Inference uses one aggregated prediction per subject for subject-level tests.",
             "Descriptor/classifier grids are controlled to keep the moderate run reproducible.",
             "V1 values are historical only and are not treated as paired V2 comparisons.",
         ],
+    }
+
+
+def best_fusion_by_macro_f1(subject_df: pd.DataFrame, *, contains: str) -> str:
+    """Return the best subject-level fusion containing the requested text."""
+
+    best_name = ""
+    best_score = -1.0
+    for fusion, group in subject_df.groupby("fusion"):
+        if contains not in str(fusion):
+            continue
+        metrics = metric_row(group["y_true"], group["y_pred"], group["probability_mean"])
+        score = float(metrics["macro_f1"])
+        if score > best_score:
+            best_score = score
+            best_name = str(fusion)
+    return best_name
+
+
+def compare_best_isolated_tasks(selected_rows: Sequence[dict[str, object]], config: BaselineConfig) -> dict[str, Any]:
+    """Compare the two strongest isolated tasks with one prediction per subject."""
+
+    df = pd.DataFrame(selected_rows).drop_duplicates(["repeat", "outer_fold", "subject_id", "task_id"])
+    task_predictions: dict[int, pd.DataFrame] = {}
+    task_scores: dict[int, float] = {}
+    for task_id, group in df.groupby("task_id"):
+        aggregated = (
+            group.groupby("subject_id", as_index=False)
+            .agg(
+                y_true=("y_true", "first"),
+                probability_mean=("probability_pd", "mean"),
+            )
+            .assign(y_pred=lambda frame: np.where(frame["probability_mean"] >= 0.5, "PD", "H"))
+        )
+        metrics = metric_row(aggregated["y_true"], aggregated["y_pred"], aggregated["probability_mean"])
+        task_id_int = int(task_id)
+        task_predictions[task_id_int] = aggregated
+        task_scores[task_id_int] = float(metrics["macro_f1"])
+
+    ranked = sorted(task_scores.items(), key=lambda item: item[1], reverse=True)
+    if len(ranked) < 2:
+        return {"status": "unavailable", "reason": "Fewer than two tasks with paired subject predictions."}
+
+    best_task, second_task = ranked[0][0], ranked[1][0]
+    aligned = task_predictions[best_task].merge(task_predictions[second_task], on="subject_id", suffixes=("_best", "_second"))
+    if aligned.empty:
+        return {"status": "unavailable", "reason": "No aligned subjects between the two strongest tasks."}
+
+    ci = paired_difference_ci(
+        aligned["y_true_best"],
+        aligned["y_pred_best"],
+        aligned["y_pred_second"],
+        probabilities_a=aligned["probability_mean_best"],
+        probabilities_b=aligned["probability_mean_second"],
+        metric="macro_f1",
+        n_bootstrap=bootstrap_count(config),
+        seed=config.random_seed,
+    )
+    p_value = paired_permutation_test(
+        aligned["y_true_best"],
+        aligned["y_pred_best"],
+        aligned["y_pred_second"],
+        n_permutations=permutation_count(config),
+        seed=config.random_seed,
+    )
+    return {
+        "status": "completed",
+        "comparison": "best_isolated_task_vs_second_best_task",
+        "best_task": best_task,
+        "second_task": second_task,
+        "best_task_macro_f1": task_scores[best_task],
+        "second_task_macro_f1": task_scores[second_task],
+        "delta_macro_f1": ci.estimate,
+        "ci_low": ci.ci_low,
+        "ci_high": ci.ci_high,
+        "permutation_p": p_value,
+        "mcnemar_p": exact_mcnemar_pvalue(aligned["y_true_best"], aligned["y_pred_best"], aligned["y_pred_second"]),
+        "aligned_subjects": int(len(aligned)),
     }
 
 
@@ -1528,7 +1622,22 @@ def finalize_existing_minimap_v2_baseline(config: BaselineConfig) -> dict[str, A
 
     per_task_results = pd.read_csv(dirs.metrics / "per_task_results.csv").to_dict(orient="records")
     subject_results = pd.read_csv(dirs.metrics / "subject_level_results.csv").to_dict(orient="records")
-    statistical = _load_json_if_exists(dirs.metrics / "statistical_comparison.json")
+    all_oof = pd.read_csv(dirs.metrics / "all_oof_predictions.csv")
+    selected_df = (
+        all_oof[(all_oof["level"] == "task") & (all_oof["selection"] == "best_inner")]
+        .drop_duplicates(["repeat", "outer_fold", "subject_id", "task_id"])
+        .copy()
+    )
+    shared_df = all_oof[all_oof["level"] == "shared_task"].copy()
+    aggregated_subject_rows = pd.read_csv(dirs.metrics / "subject_aggregated_predictions.csv").to_dict(orient="records")
+    statistical = compute_statistical_comparisons(
+        selected_rows=selected_df.to_dict(orient="records"),
+        shared_rows=shared_df.to_dict(orient="records"),
+        aggregated_subject_rows=aggregated_subject_rows,
+        config=config,
+    )
+    save_json(statistical, dirs.metrics / "statistical_comparison.json")
+    save_markdown(statistical_report(statistical), dirs.reports / "statistical_comparison.md")
     split_payload = _load_json_if_exists(dirs.metrics / "cv_splits.json")
     split_checksum = str(split_payload.get("checksum", "")) if isinstance(split_payload, dict) else ""
     cuda_info = detect_cuda()
@@ -2052,7 +2161,13 @@ def statistical_report(payload: dict[str, Any]) -> str:
     comparisons = payload.get("subject_level_comparisons", [])
     if comparisons:
         lines.extend(["## Subject-Level Fusion", "", markdown_table(pd.DataFrame(comparisons)), ""])
-    lines.extend(["## Task-Specific vs Shared-Task", "", json.dumps(payload.get("task_specific_vs_shared", {}), indent=2), ""])
+    isolated = payload.get("isolated_task_comparison", {})
+    if isolated:
+        lines.extend(["## Best Isolated Tasks", "", markdown_table(pd.DataFrame([isolated])), ""])
+    lines.extend(["## Task-Specific vs Shared-Task", "", markdown_table(pd.DataFrame([payload.get("task_specific_vs_shared", {})])), ""])
+    descriptor_comparisons = payload.get("descriptor_comparisons", [])
+    if descriptor_comparisons:
+        lines.extend(["## Descriptor Comparisons", "", markdown_table(pd.DataFrame(descriptor_comparisons)), ""])
     lines.extend(["## Limitations", ""])
     for item in payload.get("limitations", []):
         lines.append(f"- {item}")
