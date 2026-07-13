@@ -1,0 +1,28 @@
+{
+  "differences": {
+    "balanced_accuracy": -0.039741109530583296,
+    "macro_f1": -0.038803418803418865
+  },
+  "notes": [
+    "The reference values were not used for tuning.",
+    "If outside tolerance, this report documents the divergence without changing the frozen protocol."
+  ],
+  "reference": {
+    "balanced_accuracy": 0.746,
+    "h_recall": 0.816,
+    "macro_f1": 0.745,
+    "mcc": 0.497,
+    "pd_recall": 0.676,
+    "roc_auc": 0.755
+  },
+  "reproduced": {
+    "balanced_accuracy": 0.7062588904694167,
+    "h_recall": 0.7368421052631579,
+    "macro_f1": 0.7061965811965811,
+    "mcc": 0.41340080252921924,
+    "pd_recall": 0.6756756756756757,
+    "roc_auc": 0.7681365576102419
+  },
+  "screening_repeats": 2,
+  "status": "outside_descriptive_tolerance"
+}

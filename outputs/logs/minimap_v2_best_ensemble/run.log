@@ -1,0 +1,348 @@
+2026-07-13 18:08:46,565 INFO phase=setup issue=GH-20 mode=quick device=cuda
+2026-07-13 18:08:48,151 INFO phase=cuda info={"available": true, "compute_capability": "8.6", "device": "NVIDIA GeForce RTX 3070", "peak_memory_bytes": 0, "torch_cuda_version": "12.8", "total_memory_bytes": 8589410304}
+2026-07-13 18:08:48,288 INFO phase=data subjects=75 h=38 pd=37 task_counts={'1': 72, '3': 75, '7': 75} corrupt=0
+2026-07-13 18:08:48,741 INFO phase=cpu_cuda rows=30 passed=30
+2026-07-13 18:08:52,648 INFO phase=features extracted=64/222 backend=cuda
+2026-07-13 18:08:56,317 INFO phase=features extracted=128/222 backend=cuda
+2026-07-13 18:08:59,975 INFO phase=features extracted=192/222 backend=cuda
+2026-07-13 18:09:01,705 INFO phase=features extracted=222/222 backend=cuda
+2026-07-13 18:09:01,926 INFO phase=cv repeat=1/2 fold=1/5 train_subjects=60 test_subjects=15
+2026-07-13 18:09:02,017 INFO phase=weights repeat=1 fold=1 scores={1: 0.6023845007451565, 3: 0.5328142380422691, 7: 0.44984717977215893} weights={1: 0.7051335404162828, 3: 0.22599533795062743, 7: 0.06887112163308964}
+2026-07-13 18:09:02,028 INFO phase=task_model repeat=1 fold=1 task=1 predictions=14
+2026-07-13 18:09:02,036 INFO phase=task_model repeat=1 fold=1 task=3 predictions=15
+2026-07-13 18:09:02,043 INFO phase=task_model repeat=1 fold=1 task=7 predictions=15
+2026-07-13 18:09:02,044 INFO phase=cv repeat=1/2 fold=2/5 train_subjects=60 test_subjects=15
+2026-07-13 18:09:02,141 INFO phase=weights repeat=1 fold=2 scores={1: 0.7708011135168574, 3: 0.6165601555987774, 7: 0.5286195286195287} weights={1: 0.6509942646181098, 3: 0.28020561582024295, 7: 0.06880011956164726}
+2026-07-13 18:09:02,153 INFO phase=task_model repeat=1 fold=2 task=1 predictions=15
+2026-07-13 18:09:02,163 INFO phase=task_model repeat=1 fold=2 task=3 predictions=15
+2026-07-13 18:09:02,174 INFO phase=task_model repeat=1 fold=2 task=7 predictions=15
+2026-07-13 18:09:02,174 INFO phase=cv repeat=1/2 fold=3/5 train_subjects=60 test_subjects=15
+2026-07-13 18:09:02,252 INFO phase=weights repeat=1 fold=3 scores={1: 0.6490147783251232, 3: 0.6165601555987774, 7: 0.4909502262443439} weights={1: 0.5407414099798833, 3: 0.42297081936692116, 7: 0.03628777065319546}
+2026-07-13 18:09:02,264 INFO phase=task_model repeat=1 fold=3 task=1 predictions=15
+2026-07-13 18:09:02,276 INFO phase=task_model repeat=1 fold=3 task=3 predictions=15
+2026-07-13 18:09:02,286 INFO phase=task_model repeat=1 fold=3 task=7 predictions=15
+2026-07-13 18:09:02,287 INFO phase=cv repeat=1/2 fold=4/5 train_subjects=60 test_subjects=15
+2026-07-13 18:09:02,370 INFO phase=weights repeat=1 fold=4 scores={1: 0.6484848484848484, 3: 0.4831897749374826, 7: 0.47972027972027975} weights={1: 0.881294964028777, 3: 0.05935251798561153, 7: 0.05935251798561153}
+2026-07-13 18:09:02,379 INFO phase=task_model repeat=1 fold=4 task=1 predictions=14
+2026-07-13 18:09:02,389 INFO phase=task_model repeat=1 fold=4 task=3 predictions=15
+2026-07-13 18:09:02,400 INFO phase=task_model repeat=1 fold=4 task=7 predictions=15
+2026-07-13 18:09:02,400 INFO phase=cv repeat=1/2 fold=5/5 train_subjects=60 test_subjects=15
+2026-07-13 18:09:02,468 INFO phase=weights repeat=1 fold=5 scores={1: 0.6892857142857143, 3: 0.6651785714285714, 7: 0.49776785714285715} weights={1: 0.5193532582067614, 3: 0.45320921117099455, 7: 0.027437530622244}
+2026-07-13 18:09:02,477 INFO phase=task_model repeat=1 fold=5 task=1 predictions=14
+2026-07-13 18:09:02,486 INFO phase=task_model repeat=1 fold=5 task=3 predictions=15
+2026-07-13 18:09:02,495 INFO phase=task_model repeat=1 fold=5 task=7 predictions=15
+2026-07-13 18:09:02,496 INFO phase=cv repeat=2/2 fold=1/5 train_subjects=60 test_subjects=15
+2026-07-13 18:09:02,569 INFO phase=weights repeat=2 fold=1 scores={1: 0.6927083333333333, 3: 0.5995550611790879, 7: 0.5154553049289892} weights={1: 0.6262483680164681, 3: 0.3235261989596546, 7: 0.050225433023877254}
+2026-07-13 18:09:02,578 INFO phase=task_model repeat=2 fold=1 task=1 predictions=13
+2026-07-13 18:09:02,586 INFO phase=task_model repeat=2 fold=1 task=3 predictions=15
+2026-07-13 18:09:02,594 INFO phase=task_model repeat=2 fold=1 task=7 predictions=15
+2026-07-13 18:09:02,595 INFO phase=cv repeat=2/2 fold=2/5 train_subjects=60 test_subjects=15
+2026-07-13 18:09:02,667 INFO phase=weights repeat=2 fold=2 scores={1: 0.788888888888889, 3: 0.5995550611790879, 7: 0.6666666666666666} weights={1: 0.5204167965445075, 3: 0.17934274391058463, 7: 0.30024045954490797}
+2026-07-13 18:09:02,678 INFO phase=task_model repeat=2 fold=2 task=1 predictions=15
+2026-07-13 18:09:02,686 INFO phase=task_model repeat=2 fold=2 task=3 predictions=15
+2026-07-13 18:09:02,694 INFO phase=task_model repeat=2 fold=2 task=7 predictions=15
+2026-07-13 18:09:02,694 INFO phase=cv repeat=2/2 fold=3/5 train_subjects=60 test_subjects=15
+2026-07-13 18:09:02,781 INFO phase=weights repeat=2 fold=3 scores={1: 0.6551724137931034, 3: 0.4831897749374826, 7: 0.5666666666666667} weights={1: 0.6693108577094695, 3: 0.04313336638572138, 7: 0.2875557759048091}
+2026-07-13 18:09:02,791 INFO phase=task_model repeat=2 fold=3 task=1 predictions=14
+2026-07-13 18:09:02,801 INFO phase=task_model repeat=2 fold=3 task=3 predictions=15
+2026-07-13 18:09:02,808 INFO phase=task_model repeat=2 fold=3 task=7 predictions=15
+2026-07-13 18:09:02,809 INFO phase=cv repeat=2/2 fold=4/5 train_subjects=60 test_subjects=15
+2026-07-13 18:09:02,888 INFO phase=weights repeat=2 fold=4 scores={1: 0.6311248073959939, 3: 0.47972027972027975, 7: 0.4660734149054505} weights={1: 0.8676590538336053, 3: 0.06617047308319739, 7: 0.06617047308319739}
+2026-07-13 18:09:02,898 INFO phase=task_model repeat=2 fold=4 task=1 predictions=15
+2026-07-13 18:09:02,908 INFO phase=task_model repeat=2 fold=4 task=3 predictions=15
+2026-07-13 18:09:02,916 INFO phase=task_model repeat=2 fold=4 task=7 predictions=15
+2026-07-13 18:09:02,916 INFO phase=cv repeat=2/2 fold=5/5 train_subjects=60 test_subjects=15
+2026-07-13 18:09:02,992 INFO phase=weights repeat=2 fold=5 scores={1: 0.7338935574229692, 3: 0.6329254727474972, 7: 0.4373401534526854} weights={1: 0.6207052688319903, 3: 0.3527567933269294, 7: 0.026537937841080297}
+2026-07-13 18:09:03,001 INFO phase=task_model repeat=2 fold=5 task=1 predictions=15
+2026-07-13 18:09:03,009 INFO phase=task_model repeat=2 fold=5 task=3 predictions=15
+2026-07-13 18:09:03,017 INFO phase=task_model repeat=2 fold=5 task=7 predictions=15
+2026-07-13 18:09:03,044 INFO phase=cv repeat=1/1 fold=1/5 train_subjects=60 test_subjects=15
+2026-07-13 18:09:03,111 INFO phase=weights repeat=1 fold=1 scores={1: 0.6023845007451565, 3: 0.5328142380422691, 7: 0.44984717977215893} weights={1: 0.7051335404162828, 3: 0.22599533795062743, 7: 0.06887112163308964}
+2026-07-13 18:09:03,120 INFO phase=task_model repeat=1 fold=1 task=1 predictions=14
+2026-07-13 18:09:03,131 INFO phase=task_model repeat=1 fold=1 task=3 predictions=15
+2026-07-13 18:09:03,140 INFO phase=task_model repeat=1 fold=1 task=7 predictions=15
+2026-07-13 18:09:03,142 INFO phase=cv repeat=1/1 fold=2/5 train_subjects=60 test_subjects=15
+2026-07-13 18:09:03,210 INFO phase=weights repeat=1 fold=2 scores={1: 0.7708011135168574, 3: 0.6165601555987774, 7: 0.5286195286195287} weights={1: 0.6509942646181098, 3: 0.28020561582024295, 7: 0.06880011956164726}
+2026-07-13 18:09:03,218 INFO phase=task_model repeat=1 fold=2 task=1 predictions=15
+2026-07-13 18:09:03,230 INFO phase=task_model repeat=1 fold=2 task=3 predictions=15
+2026-07-13 18:09:03,246 INFO phase=task_model repeat=1 fold=2 task=7 predictions=15
+2026-07-13 18:09:03,249 INFO phase=cv repeat=1/1 fold=3/5 train_subjects=60 test_subjects=15
+2026-07-13 18:09:03,330 INFO phase=weights repeat=1 fold=3 scores={1: 0.6490147783251232, 3: 0.6165601555987774, 7: 0.4909502262443439} weights={1: 0.5407414099798833, 3: 0.42297081936692116, 7: 0.03628777065319546}
+2026-07-13 18:09:03,343 INFO phase=task_model repeat=1 fold=3 task=1 predictions=15
+2026-07-13 18:09:03,352 INFO phase=task_model repeat=1 fold=3 task=3 predictions=15
+2026-07-13 18:09:03,363 INFO phase=task_model repeat=1 fold=3 task=7 predictions=15
+2026-07-13 18:09:03,366 INFO phase=cv repeat=1/1 fold=4/5 train_subjects=60 test_subjects=15
+2026-07-13 18:09:03,465 INFO phase=weights repeat=1 fold=4 scores={1: 0.6484848484848484, 3: 0.4831897749374826, 7: 0.47972027972027975} weights={1: 0.881294964028777, 3: 0.05935251798561153, 7: 0.05935251798561153}
+2026-07-13 18:09:03,476 INFO phase=task_model repeat=1 fold=4 task=1 predictions=14
+2026-07-13 18:09:03,486 INFO phase=task_model repeat=1 fold=4 task=3 predictions=15
+2026-07-13 18:09:03,498 INFO phase=task_model repeat=1 fold=4 task=7 predictions=15
+2026-07-13 18:09:03,500 INFO phase=cv repeat=1/1 fold=5/5 train_subjects=60 test_subjects=15
+2026-07-13 18:09:03,574 INFO phase=weights repeat=1 fold=5 scores={1: 0.6892857142857143, 3: 0.6651785714285714, 7: 0.49776785714285715} weights={1: 0.5193532582067614, 3: 0.45320921117099455, 7: 0.027437530622244}
+2026-07-13 18:09:03,582 INFO phase=task_model repeat=1 fold=5 task=1 predictions=14
+2026-07-13 18:09:03,592 INFO phase=task_model repeat=1 fold=5 task=3 predictions=15
+2026-07-13 18:09:03,601 INFO phase=task_model repeat=1 fold=5 task=7 predictions=15
+2026-07-13 18:09:35,816 INFO phase=setup issue=GH-20 mode=quick device=cuda
+2026-07-13 18:09:37,316 INFO phase=cuda info={"available": true, "compute_capability": "8.6", "device": "NVIDIA GeForce RTX 3070", "peak_memory_bytes": 0, "torch_cuda_version": "12.8", "total_memory_bytes": 8589410304}
+2026-07-13 18:09:37,410 INFO phase=data subjects=75 h=38 pd=37 task_counts={'1': 72, '3': 75, '7': 75} corrupt=0
+2026-07-13 18:09:37,851 INFO phase=cpu_cuda rows=30 passed=30
+2026-07-13 18:09:41,734 INFO phase=features extracted=64/222 backend=cuda
+2026-07-13 18:09:45,376 INFO phase=features extracted=128/222 backend=cuda
+2026-07-13 18:09:49,109 INFO phase=features extracted=192/222 backend=cuda
+2026-07-13 18:09:50,853 INFO phase=features extracted=222/222 backend=cuda
+2026-07-13 18:09:51,070 INFO phase=cv repeat=1/2 fold=1/5 train_subjects=60 test_subjects=15
+2026-07-13 18:09:51,141 INFO phase=weights repeat=1 fold=1 scores={1: 0.6023845007451565, 3: 0.5328142380422691, 7: 0.44984717977215893} weights={1: 0.7051335404162828, 3: 0.22599533795062743, 7: 0.06887112163308964}
+2026-07-13 18:09:51,149 INFO phase=task_model repeat=1 fold=1 task=1 predictions=14
+2026-07-13 18:09:51,157 INFO phase=task_model repeat=1 fold=1 task=3 predictions=15
+2026-07-13 18:09:51,164 INFO phase=task_model repeat=1 fold=1 task=7 predictions=15
+2026-07-13 18:09:51,165 INFO phase=cv repeat=1/2 fold=2/5 train_subjects=60 test_subjects=15
+2026-07-13 18:09:51,228 INFO phase=weights repeat=1 fold=2 scores={1: 0.7708011135168574, 3: 0.6165601555987774, 7: 0.5286195286195287} weights={1: 0.6509942646181098, 3: 0.28020561582024295, 7: 0.06880011956164726}
+2026-07-13 18:09:51,238 INFO phase=task_model repeat=1 fold=2 task=1 predictions=15
+2026-07-13 18:09:51,247 INFO phase=task_model repeat=1 fold=2 task=3 predictions=15
+2026-07-13 18:09:51,256 INFO phase=task_model repeat=1 fold=2 task=7 predictions=15
+2026-07-13 18:09:51,257 INFO phase=cv repeat=1/2 fold=3/5 train_subjects=60 test_subjects=15
+2026-07-13 18:09:51,322 INFO phase=weights repeat=1 fold=3 scores={1: 0.6490147783251232, 3: 0.6165601555987774, 7: 0.4909502262443439} weights={1: 0.5407414099798833, 3: 0.42297081936692116, 7: 0.03628777065319546}
+2026-07-13 18:09:51,330 INFO phase=task_model repeat=1 fold=3 task=1 predictions=15
+2026-07-13 18:09:51,339 INFO phase=task_model repeat=1 fold=3 task=3 predictions=15
+2026-07-13 18:09:51,347 INFO phase=task_model repeat=1 fold=3 task=7 predictions=15
+2026-07-13 18:09:51,347 INFO phase=cv repeat=1/2 fold=4/5 train_subjects=60 test_subjects=15
+2026-07-13 18:09:51,408 INFO phase=weights repeat=1 fold=4 scores={1: 0.6484848484848484, 3: 0.4831897749374826, 7: 0.47972027972027975} weights={1: 0.881294964028777, 3: 0.05935251798561153, 7: 0.05935251798561153}
+2026-07-13 18:09:51,418 INFO phase=task_model repeat=1 fold=4 task=1 predictions=14
+2026-07-13 18:09:51,426 INFO phase=task_model repeat=1 fold=4 task=3 predictions=15
+2026-07-13 18:09:51,433 INFO phase=task_model repeat=1 fold=4 task=7 predictions=15
+2026-07-13 18:09:51,433 INFO phase=cv repeat=1/2 fold=5/5 train_subjects=60 test_subjects=15
+2026-07-13 18:09:51,497 INFO phase=weights repeat=1 fold=5 scores={1: 0.6892857142857143, 3: 0.6651785714285714, 7: 0.49776785714285715} weights={1: 0.5193532582067614, 3: 0.45320921117099455, 7: 0.027437530622244}
+2026-07-13 18:09:51,504 INFO phase=task_model repeat=1 fold=5 task=1 predictions=14
+2026-07-13 18:09:51,513 INFO phase=task_model repeat=1 fold=5 task=3 predictions=15
+2026-07-13 18:09:51,520 INFO phase=task_model repeat=1 fold=5 task=7 predictions=15
+2026-07-13 18:09:51,520 INFO phase=cv repeat=2/2 fold=1/5 train_subjects=60 test_subjects=15
+2026-07-13 18:09:51,585 INFO phase=weights repeat=2 fold=1 scores={1: 0.6927083333333333, 3: 0.5995550611790879, 7: 0.5154553049289892} weights={1: 0.6262483680164681, 3: 0.3235261989596546, 7: 0.050225433023877254}
+2026-07-13 18:09:51,594 INFO phase=task_model repeat=2 fold=1 task=1 predictions=13
+2026-07-13 18:09:51,601 INFO phase=task_model repeat=2 fold=1 task=3 predictions=15
+2026-07-13 18:09:51,609 INFO phase=task_model repeat=2 fold=1 task=7 predictions=15
+2026-07-13 18:09:51,610 INFO phase=cv repeat=2/2 fold=2/5 train_subjects=60 test_subjects=15
+2026-07-13 18:09:51,676 INFO phase=weights repeat=2 fold=2 scores={1: 0.788888888888889, 3: 0.5995550611790879, 7: 0.6666666666666666} weights={1: 0.5204167965445075, 3: 0.17934274391058463, 7: 0.30024045954490797}
+2026-07-13 18:09:51,685 INFO phase=task_model repeat=2 fold=2 task=1 predictions=15
+2026-07-13 18:09:51,692 INFO phase=task_model repeat=2 fold=2 task=3 predictions=15
+2026-07-13 18:09:51,700 INFO phase=task_model repeat=2 fold=2 task=7 predictions=15
+2026-07-13 18:09:51,700 INFO phase=cv repeat=2/2 fold=3/5 train_subjects=60 test_subjects=15
+2026-07-13 18:09:51,767 INFO phase=weights repeat=2 fold=3 scores={1: 0.6551724137931034, 3: 0.4831897749374826, 7: 0.5666666666666667} weights={1: 0.6693108577094695, 3: 0.04313336638572138, 7: 0.2875557759048091}
+2026-07-13 18:09:51,775 INFO phase=task_model repeat=2 fold=3 task=1 predictions=14
+2026-07-13 18:09:51,783 INFO phase=task_model repeat=2 fold=3 task=3 predictions=15
+2026-07-13 18:09:51,791 INFO phase=task_model repeat=2 fold=3 task=7 predictions=15
+2026-07-13 18:09:51,791 INFO phase=cv repeat=2/2 fold=4/5 train_subjects=60 test_subjects=15
+2026-07-13 18:09:51,855 INFO phase=weights repeat=2 fold=4 scores={1: 0.6311248073959939, 3: 0.47972027972027975, 7: 0.4660734149054505} weights={1: 0.8676590538336053, 3: 0.06617047308319739, 7: 0.06617047308319739}
+2026-07-13 18:09:51,863 INFO phase=task_model repeat=2 fold=4 task=1 predictions=15
+2026-07-13 18:09:51,871 INFO phase=task_model repeat=2 fold=4 task=3 predictions=15
+2026-07-13 18:09:51,879 INFO phase=task_model repeat=2 fold=4 task=7 predictions=15
+2026-07-13 18:09:51,879 INFO phase=cv repeat=2/2 fold=5/5 train_subjects=60 test_subjects=15
+2026-07-13 18:09:51,943 INFO phase=weights repeat=2 fold=5 scores={1: 0.7338935574229692, 3: 0.6329254727474972, 7: 0.4373401534526854} weights={1: 0.6207052688319903, 3: 0.3527567933269294, 7: 0.026537937841080297}
+2026-07-13 18:09:51,952 INFO phase=task_model repeat=2 fold=5 task=1 predictions=15
+2026-07-13 18:09:51,960 INFO phase=task_model repeat=2 fold=5 task=3 predictions=15
+2026-07-13 18:09:51,968 INFO phase=task_model repeat=2 fold=5 task=7 predictions=15
+2026-07-13 18:09:51,992 INFO phase=cv repeat=1/1 fold=1/5 train_subjects=60 test_subjects=15
+2026-07-13 18:09:52,055 INFO phase=weights repeat=1 fold=1 scores={1: 0.6023845007451565, 3: 0.5328142380422691, 7: 0.44984717977215893} weights={1: 0.7051335404162828, 3: 0.22599533795062743, 7: 0.06887112163308964}
+2026-07-13 18:09:52,063 INFO phase=task_model repeat=1 fold=1 task=1 predictions=14
+2026-07-13 18:09:52,070 INFO phase=task_model repeat=1 fold=1 task=3 predictions=15
+2026-07-13 18:09:52,078 INFO phase=task_model repeat=1 fold=1 task=7 predictions=15
+2026-07-13 18:09:52,080 INFO phase=cv repeat=1/1 fold=2/5 train_subjects=60 test_subjects=15
+2026-07-13 18:09:52,142 INFO phase=weights repeat=1 fold=2 scores={1: 0.7708011135168574, 3: 0.6165601555987774, 7: 0.5286195286195287} weights={1: 0.6509942646181098, 3: 0.28020561582024295, 7: 0.06880011956164726}
+2026-07-13 18:09:52,150 INFO phase=task_model repeat=1 fold=2 task=1 predictions=15
+2026-07-13 18:09:52,158 INFO phase=task_model repeat=1 fold=2 task=3 predictions=15
+2026-07-13 18:09:52,166 INFO phase=task_model repeat=1 fold=2 task=7 predictions=15
+2026-07-13 18:09:52,167 INFO phase=cv repeat=1/1 fold=3/5 train_subjects=60 test_subjects=15
+2026-07-13 18:09:52,230 INFO phase=weights repeat=1 fold=3 scores={1: 0.6490147783251232, 3: 0.6165601555987774, 7: 0.4909502262443439} weights={1: 0.5407414099798833, 3: 0.42297081936692116, 7: 0.03628777065319546}
+2026-07-13 18:09:52,240 INFO phase=task_model repeat=1 fold=3 task=1 predictions=15
+2026-07-13 18:09:52,247 INFO phase=task_model repeat=1 fold=3 task=3 predictions=15
+2026-07-13 18:09:52,254 INFO phase=task_model repeat=1 fold=3 task=7 predictions=15
+2026-07-13 18:09:52,256 INFO phase=cv repeat=1/1 fold=4/5 train_subjects=60 test_subjects=15
+2026-07-13 18:09:52,321 INFO phase=weights repeat=1 fold=4 scores={1: 0.6484848484848484, 3: 0.4831897749374826, 7: 0.47972027972027975} weights={1: 0.881294964028777, 3: 0.05935251798561153, 7: 0.05935251798561153}
+2026-07-13 18:09:52,329 INFO phase=task_model repeat=1 fold=4 task=1 predictions=14
+2026-07-13 18:09:52,336 INFO phase=task_model repeat=1 fold=4 task=3 predictions=15
+2026-07-13 18:09:52,343 INFO phase=task_model repeat=1 fold=4 task=7 predictions=15
+2026-07-13 18:09:52,345 INFO phase=cv repeat=1/1 fold=5/5 train_subjects=60 test_subjects=15
+2026-07-13 18:09:52,414 INFO phase=weights repeat=1 fold=5 scores={1: 0.6892857142857143, 3: 0.6651785714285714, 7: 0.49776785714285715} weights={1: 0.5193532582067614, 3: 0.45320921117099455, 7: 0.027437530622244}
+2026-07-13 18:09:52,425 INFO phase=task_model repeat=1 fold=5 task=1 predictions=14
+2026-07-13 18:09:52,433 INFO phase=task_model repeat=1 fold=5 task=3 predictions=15
+2026-07-13 18:09:52,440 INFO phase=task_model repeat=1 fold=5 task=7 predictions=15
+2026-07-13 18:10:04,779 INFO phase=complete duration_seconds=28.96
+2026-07-13 18:10:32,890 INFO phase=setup issue=GH-20 mode=moderate device=cuda
+2026-07-13 18:10:34,415 INFO phase=cuda info={"available": true, "compute_capability": "8.6", "device": "NVIDIA GeForce RTX 3070", "peak_memory_bytes": 0, "torch_cuda_version": "12.8", "total_memory_bytes": 8589410304}
+2026-07-13 18:10:34,519 INFO phase=data subjects=75 h=38 pd=37 task_counts={'1': 72, '3': 75, '7': 75} corrupt=0
+2026-07-13 18:10:34,527 INFO phase=cpu_cuda cache=resume rows=30
+2026-07-13 18:10:34,563 INFO phase=features cache=hit shape=(222, 812)
+2026-07-13 18:10:34,586 INFO phase=cv repeat=1/2 fold=1/5 train_subjects=60 test_subjects=15
+2026-07-13 18:10:34,657 INFO phase=weights repeat=1 fold=1 scores={1: 0.6023845007451565, 3: 0.5328142380422691, 7: 0.44984717977215893} weights={1: 0.7051335404162828, 3: 0.22599533795062743, 7: 0.06887112163308964}
+2026-07-13 18:10:34,668 INFO phase=task_model repeat=1 fold=1 task=1 predictions=14
+2026-07-13 18:10:34,677 INFO phase=task_model repeat=1 fold=1 task=3 predictions=15
+2026-07-13 18:10:34,686 INFO phase=task_model repeat=1 fold=1 task=7 predictions=15
+2026-07-13 18:10:34,687 INFO phase=cv repeat=1/2 fold=2/5 train_subjects=60 test_subjects=15
+2026-07-13 18:10:34,762 INFO phase=weights repeat=1 fold=2 scores={1: 0.7708011135168574, 3: 0.6165601555987774, 7: 0.5286195286195287} weights={1: 0.6509942646181098, 3: 0.28020561582024295, 7: 0.06880011956164726}
+2026-07-13 18:10:34,771 INFO phase=task_model repeat=1 fold=2 task=1 predictions=15
+2026-07-13 18:10:34,779 INFO phase=task_model repeat=1 fold=2 task=3 predictions=15
+2026-07-13 18:10:34,786 INFO phase=task_model repeat=1 fold=2 task=7 predictions=15
+2026-07-13 18:10:34,787 INFO phase=cv repeat=1/2 fold=3/5 train_subjects=60 test_subjects=15
+2026-07-13 18:10:34,848 INFO phase=weights repeat=1 fold=3 scores={1: 0.6490147783251232, 3: 0.6165601555987774, 7: 0.4909502262443439} weights={1: 0.5407414099798833, 3: 0.42297081936692116, 7: 0.03628777065319546}
+2026-07-13 18:10:34,856 INFO phase=task_model repeat=1 fold=3 task=1 predictions=15
+2026-07-13 18:10:34,864 INFO phase=task_model repeat=1 fold=3 task=3 predictions=15
+2026-07-13 18:10:34,874 INFO phase=task_model repeat=1 fold=3 task=7 predictions=15
+2026-07-13 18:10:34,874 INFO phase=cv repeat=1/2 fold=4/5 train_subjects=60 test_subjects=15
+2026-07-13 18:10:34,937 INFO phase=weights repeat=1 fold=4 scores={1: 0.6484848484848484, 3: 0.4831897749374826, 7: 0.47972027972027975} weights={1: 0.881294964028777, 3: 0.05935251798561153, 7: 0.05935251798561153}
+2026-07-13 18:10:34,946 INFO phase=task_model repeat=1 fold=4 task=1 predictions=14
+2026-07-13 18:10:34,954 INFO phase=task_model repeat=1 fold=4 task=3 predictions=15
+2026-07-13 18:10:34,962 INFO phase=task_model repeat=1 fold=4 task=7 predictions=15
+2026-07-13 18:10:34,962 INFO phase=cv repeat=1/2 fold=5/5 train_subjects=60 test_subjects=15
+2026-07-13 18:10:35,027 INFO phase=weights repeat=1 fold=5 scores={1: 0.6892857142857143, 3: 0.6651785714285714, 7: 0.49776785714285715} weights={1: 0.5193532582067614, 3: 0.45320921117099455, 7: 0.027437530622244}
+2026-07-13 18:10:35,035 INFO phase=task_model repeat=1 fold=5 task=1 predictions=14
+2026-07-13 18:10:35,046 INFO phase=task_model repeat=1 fold=5 task=3 predictions=15
+2026-07-13 18:10:35,057 INFO phase=task_model repeat=1 fold=5 task=7 predictions=15
+2026-07-13 18:10:35,058 INFO phase=cv repeat=2/2 fold=1/5 train_subjects=60 test_subjects=15
+2026-07-13 18:10:35,135 INFO phase=weights repeat=2 fold=1 scores={1: 0.6927083333333333, 3: 0.5995550611790879, 7: 0.5154553049289892} weights={1: 0.6262483680164681, 3: 0.3235261989596546, 7: 0.050225433023877254}
+2026-07-13 18:10:35,146 INFO phase=task_model repeat=2 fold=1 task=1 predictions=13
+2026-07-13 18:10:35,157 INFO phase=task_model repeat=2 fold=1 task=3 predictions=15
+2026-07-13 18:10:35,166 INFO phase=task_model repeat=2 fold=1 task=7 predictions=15
+2026-07-13 18:10:35,166 INFO phase=cv repeat=2/2 fold=2/5 train_subjects=60 test_subjects=15
+2026-07-13 18:10:35,230 INFO phase=weights repeat=2 fold=2 scores={1: 0.788888888888889, 3: 0.5995550611790879, 7: 0.6666666666666666} weights={1: 0.5204167965445075, 3: 0.17934274391058463, 7: 0.30024045954490797}
+2026-07-13 18:10:35,239 INFO phase=task_model repeat=2 fold=2 task=1 predictions=15
+2026-07-13 18:10:35,246 INFO phase=task_model repeat=2 fold=2 task=3 predictions=15
+2026-07-13 18:10:35,254 INFO phase=task_model repeat=2 fold=2 task=7 predictions=15
+2026-07-13 18:10:35,255 INFO phase=cv repeat=2/2 fold=3/5 train_subjects=60 test_subjects=15
+2026-07-13 18:10:35,317 INFO phase=weights repeat=2 fold=3 scores={1: 0.6551724137931034, 3: 0.4831897749374826, 7: 0.5666666666666667} weights={1: 0.6693108577094695, 3: 0.04313336638572138, 7: 0.2875557759048091}
+2026-07-13 18:10:35,325 INFO phase=task_model repeat=2 fold=3 task=1 predictions=14
+2026-07-13 18:10:35,335 INFO phase=task_model repeat=2 fold=3 task=3 predictions=15
+2026-07-13 18:10:35,342 INFO phase=task_model repeat=2 fold=3 task=7 predictions=15
+2026-07-13 18:10:35,342 INFO phase=cv repeat=2/2 fold=4/5 train_subjects=60 test_subjects=15
+2026-07-13 18:10:35,405 INFO phase=weights repeat=2 fold=4 scores={1: 0.6311248073959939, 3: 0.47972027972027975, 7: 0.4660734149054505} weights={1: 0.8676590538336053, 3: 0.06617047308319739, 7: 0.06617047308319739}
+2026-07-13 18:10:35,413 INFO phase=task_model repeat=2 fold=4 task=1 predictions=15
+2026-07-13 18:10:35,421 INFO phase=task_model repeat=2 fold=4 task=3 predictions=15
+2026-07-13 18:10:35,430 INFO phase=task_model repeat=2 fold=4 task=7 predictions=15
+2026-07-13 18:10:35,430 INFO phase=cv repeat=2/2 fold=5/5 train_subjects=60 test_subjects=15
+2026-07-13 18:10:35,497 INFO phase=weights repeat=2 fold=5 scores={1: 0.7338935574229692, 3: 0.6329254727474972, 7: 0.4373401534526854} weights={1: 0.6207052688319903, 3: 0.3527567933269294, 7: 0.026537937841080297}
+2026-07-13 18:10:35,506 INFO phase=task_model repeat=2 fold=5 task=1 predictions=15
+2026-07-13 18:10:35,516 INFO phase=task_model repeat=2 fold=5 task=3 predictions=15
+2026-07-13 18:10:35,526 INFO phase=task_model repeat=2 fold=5 task=7 predictions=15
+2026-07-13 18:10:35,597 INFO phase=cv repeat=1/5 fold=1/5 train_subjects=60 test_subjects=15
+2026-07-13 18:10:35,672 INFO phase=weights repeat=1 fold=1 scores={1: 0.6023845007451565, 3: 0.5328142380422691, 7: 0.44984717977215893} weights={1: 0.7051335404162828, 3: 0.22599533795062743, 7: 0.06887112163308964}
+2026-07-13 18:10:35,682 INFO phase=task_model repeat=1 fold=1 task=1 predictions=14
+2026-07-13 18:10:35,692 INFO phase=task_model repeat=1 fold=1 task=3 predictions=15
+2026-07-13 18:10:35,699 INFO phase=task_model repeat=1 fold=1 task=7 predictions=15
+2026-07-13 18:10:35,701 INFO phase=cv repeat=1/5 fold=2/5 train_subjects=60 test_subjects=15
+2026-07-13 18:10:35,763 INFO phase=weights repeat=1 fold=2 scores={1: 0.7708011135168574, 3: 0.6165601555987774, 7: 0.5286195286195287} weights={1: 0.6509942646181098, 3: 0.28020561582024295, 7: 0.06880011956164726}
+2026-07-13 18:10:35,772 INFO phase=task_model repeat=1 fold=2 task=1 predictions=15
+2026-07-13 18:10:35,780 INFO phase=task_model repeat=1 fold=2 task=3 predictions=15
+2026-07-13 18:10:35,788 INFO phase=task_model repeat=1 fold=2 task=7 predictions=15
+2026-07-13 18:10:35,790 INFO phase=cv repeat=1/5 fold=3/5 train_subjects=60 test_subjects=15
+2026-07-13 18:10:35,862 INFO phase=weights repeat=1 fold=3 scores={1: 0.6490147783251232, 3: 0.6165601555987774, 7: 0.4909502262443439} weights={1: 0.5407414099798833, 3: 0.42297081936692116, 7: 0.03628777065319546}
+2026-07-13 18:10:35,873 INFO phase=task_model repeat=1 fold=3 task=1 predictions=15
+2026-07-13 18:10:35,881 INFO phase=task_model repeat=1 fold=3 task=3 predictions=15
+2026-07-13 18:10:35,892 INFO phase=task_model repeat=1 fold=3 task=7 predictions=15
+2026-07-13 18:10:35,894 INFO phase=cv repeat=1/5 fold=4/5 train_subjects=60 test_subjects=15
+2026-07-13 18:10:35,967 INFO phase=weights repeat=1 fold=4 scores={1: 0.6484848484848484, 3: 0.4831897749374826, 7: 0.47972027972027975} weights={1: 0.881294964028777, 3: 0.05935251798561153, 7: 0.05935251798561153}
+2026-07-13 18:10:35,975 INFO phase=task_model repeat=1 fold=4 task=1 predictions=14
+2026-07-13 18:10:35,985 INFO phase=task_model repeat=1 fold=4 task=3 predictions=15
+2026-07-13 18:10:35,994 INFO phase=task_model repeat=1 fold=4 task=7 predictions=15
+2026-07-13 18:10:35,996 INFO phase=cv repeat=1/5 fold=5/5 train_subjects=60 test_subjects=15
+2026-07-13 18:10:36,077 INFO phase=weights repeat=1 fold=5 scores={1: 0.6892857142857143, 3: 0.6651785714285714, 7: 0.49776785714285715} weights={1: 0.5193532582067614, 3: 0.45320921117099455, 7: 0.027437530622244}
+2026-07-13 18:10:36,086 INFO phase=task_model repeat=1 fold=5 task=1 predictions=14
+2026-07-13 18:10:36,095 INFO phase=task_model repeat=1 fold=5 task=3 predictions=15
+2026-07-13 18:10:36,107 INFO phase=task_model repeat=1 fold=5 task=7 predictions=15
+2026-07-13 18:10:36,110 INFO phase=cv repeat=2/5 fold=1/5 train_subjects=60 test_subjects=15
+2026-07-13 18:10:36,184 INFO phase=weights repeat=2 fold=1 scores={1: 0.6927083333333333, 3: 0.5995550611790879, 7: 0.5154553049289892} weights={1: 0.6262483680164681, 3: 0.3235261989596546, 7: 0.050225433023877254}
+2026-07-13 18:10:36,192 INFO phase=task_model repeat=2 fold=1 task=1 predictions=13
+2026-07-13 18:10:36,202 INFO phase=task_model repeat=2 fold=1 task=3 predictions=15
+2026-07-13 18:10:36,210 INFO phase=task_model repeat=2 fold=1 task=7 predictions=15
+2026-07-13 18:10:36,212 INFO phase=cv repeat=2/5 fold=2/5 train_subjects=60 test_subjects=15
+2026-07-13 18:10:36,280 INFO phase=weights repeat=2 fold=2 scores={1: 0.788888888888889, 3: 0.5995550611790879, 7: 0.6666666666666666} weights={1: 0.5204167965445075, 3: 0.17934274391058463, 7: 0.30024045954490797}
+2026-07-13 18:10:36,289 INFO phase=task_model repeat=2 fold=2 task=1 predictions=15
+2026-07-13 18:10:36,297 INFO phase=task_model repeat=2 fold=2 task=3 predictions=15
+2026-07-13 18:10:36,304 INFO phase=task_model repeat=2 fold=2 task=7 predictions=15
+2026-07-13 18:10:36,309 INFO phase=cv repeat=2/5 fold=3/5 train_subjects=60 test_subjects=15
+2026-07-13 18:10:36,379 INFO phase=weights repeat=2 fold=3 scores={1: 0.6551724137931034, 3: 0.4831897749374826, 7: 0.5666666666666667} weights={1: 0.6693108577094695, 3: 0.04313336638572138, 7: 0.2875557759048091}
+2026-07-13 18:10:36,389 INFO phase=task_model repeat=2 fold=3 task=1 predictions=14
+2026-07-13 18:10:36,397 INFO phase=task_model repeat=2 fold=3 task=3 predictions=15
+2026-07-13 18:10:36,407 INFO phase=task_model repeat=2 fold=3 task=7 predictions=15
+2026-07-13 18:10:36,409 INFO phase=cv repeat=2/5 fold=4/5 train_subjects=60 test_subjects=15
+2026-07-13 18:10:36,481 INFO phase=weights repeat=2 fold=4 scores={1: 0.6311248073959939, 3: 0.47972027972027975, 7: 0.4660734149054505} weights={1: 0.8676590538336053, 3: 0.06617047308319739, 7: 0.06617047308319739}
+2026-07-13 18:10:36,491 INFO phase=task_model repeat=2 fold=4 task=1 predictions=15
+2026-07-13 18:10:36,499 INFO phase=task_model repeat=2 fold=4 task=3 predictions=15
+2026-07-13 18:10:36,507 INFO phase=task_model repeat=2 fold=4 task=7 predictions=15
+2026-07-13 18:10:36,509 INFO phase=cv repeat=2/5 fold=5/5 train_subjects=60 test_subjects=15
+2026-07-13 18:10:36,573 INFO phase=weights repeat=2 fold=5 scores={1: 0.7338935574229692, 3: 0.6329254727474972, 7: 0.4373401534526854} weights={1: 0.6207052688319903, 3: 0.3527567933269294, 7: 0.026537937841080297}
+2026-07-13 18:10:36,582 INFO phase=task_model repeat=2 fold=5 task=1 predictions=15
+2026-07-13 18:10:36,590 INFO phase=task_model repeat=2 fold=5 task=3 predictions=15
+2026-07-13 18:10:36,597 INFO phase=task_model repeat=2 fold=5 task=7 predictions=15
+2026-07-13 18:10:36,599 INFO phase=cv repeat=3/5 fold=1/5 train_subjects=60 test_subjects=15
+2026-07-13 18:10:36,661 INFO phase=weights repeat=3 fold=1 scores={1: 0.6650170120630993, 3: 0.6, 7: 0.36666666666666664} weights={1: 0.6000247432883831, 3: 0.3636138697378336, 7: 0.03636138697378337}
+2026-07-13 18:10:36,670 INFO phase=task_model repeat=3 fold=1 task=1 predictions=15
+2026-07-13 18:10:36,680 INFO phase=task_model repeat=3 fold=1 task=3 predictions=15
+2026-07-13 18:10:36,689 INFO phase=task_model repeat=3 fold=1 task=7 predictions=15
+2026-07-13 18:10:36,690 INFO phase=cv repeat=3/5 fold=2/5 train_subjects=60 test_subjects=15
+2026-07-13 18:10:36,754 INFO phase=weights repeat=3 fold=2 scores={1: 0.6723163841807909, 3: 0.53125, 7: 0.3659621802002225} weights={1: 0.8068516252769418, 3: 0.1463245263053471, 7: 0.046823848417711075}
+2026-07-13 18:10:36,762 INFO phase=task_model repeat=3 fold=2 task=1 predictions=14
+2026-07-13 18:10:36,771 INFO phase=task_model repeat=3 fold=2 task=3 predictions=15
+2026-07-13 18:10:36,782 INFO phase=task_model repeat=3 fold=2 task=7 predictions=15
+2026-07-13 18:10:36,785 INFO phase=cv repeat=3/5 fold=3/5 train_subjects=60 test_subjects=15
+2026-07-13 18:10:36,853 INFO phase=weights repeat=3 fold=3 scores={1: 0.7794075352315214, 3: 0.5154553049289892, 7: 0.5286195286195287} weights={1: 0.8637488846309033, 3: 0.04777788967997334, 7: 0.0884732256891234}
+2026-07-13 18:10:36,861 INFO phase=task_model repeat=3 fold=3 task=1 predictions=13
+2026-07-13 18:10:36,872 INFO phase=task_model repeat=3 fold=3 task=3 predictions=15
+2026-07-13 18:10:36,881 INFO phase=task_model repeat=3 fold=3 task=7 predictions=15
+2026-07-13 18:10:36,883 INFO phase=cv repeat=3/5 fold=4/5 train_subjects=60 test_subjects=15
+2026-07-13 18:10:36,959 INFO phase=weights repeat=3 fold=4 scores={1: 0.7013867488443759, 3: 0.5832175604334537, 7: 0.5165323701028064} weights={1: 0.6687552949663217, 3: 0.2763448165949487, 7: 0.05489988843872957}
+2026-07-13 18:10:36,966 INFO phase=task_model repeat=3 fold=4 task=1 predictions=15
+2026-07-13 18:10:36,977 INFO phase=task_model repeat=3 fold=4 task=3 predictions=15
+2026-07-13 18:10:36,987 INFO phase=task_model repeat=3 fold=4 task=7 predictions=15
+2026-07-13 18:10:36,989 INFO phase=cv repeat=3/5 fold=5/5 train_subjects=60 test_subjects=15
+2026-07-13 18:10:37,053 INFO phase=weights repeat=3 fold=5 scores={1: 0.6833333333333333, 3: 0.5822890559732665, 7: 0.5165323701028064} weights={1: 0.6497616191804756, 3: 0.29164511045466784, 7: 0.058593270364856544}
+2026-07-13 18:10:37,061 INFO phase=task_model repeat=3 fold=5 task=1 predictions=15
+2026-07-13 18:10:37,069 INFO phase=task_model repeat=3 fold=5 task=3 predictions=15
+2026-07-13 18:10:37,078 INFO phase=task_model repeat=3 fold=5 task=7 predictions=15
+2026-07-13 18:10:37,079 INFO phase=cv repeat=4/5 fold=1/5 train_subjects=60 test_subjects=15
+2026-07-13 18:10:37,142 INFO phase=weights repeat=4 fold=1 scores={1: 0.7719298245614035, 3: 0.47972027972027975, 7: 0.5328142380422691} weights={1: 0.8639712606868741, 3: 0.03177184636074312, 7: 0.10425689295238268}
+2026-07-13 18:10:37,150 INFO phase=task_model repeat=4 fold=1 task=1 predictions=15
+2026-07-13 18:10:37,157 INFO phase=task_model repeat=4 fold=1 task=3 predictions=15
+2026-07-13 18:10:37,164 INFO phase=task_model repeat=4 fold=1 task=7 predictions=15
+2026-07-13 18:10:37,165 INFO phase=cv repeat=4/5 fold=2/5 train_subjects=60 test_subjects=15
+2026-07-13 18:10:37,244 INFO phase=weights repeat=4 fold=2 scores={1: 0.6746008708272859, 3: 0.5982142857142857, 7: 0.41650458460683526} weights={1: 0.6173674457988992, 3: 0.3472737703145304, 7: 0.03535878388657037}
+2026-07-13 18:10:37,252 INFO phase=task_model repeat=4 fold=2 task=1 predictions=13
+2026-07-13 18:10:37,259 INFO phase=task_model repeat=4 fold=2 task=3 predictions=15
+2026-07-13 18:10:37,266 INFO phase=task_model repeat=4 fold=2 task=7 predictions=15
+2026-07-13 18:10:37,269 INFO phase=cv repeat=4/5 fold=3/5 train_subjects=60 test_subjects=15
+2026-07-13 18:10:37,334 INFO phase=weights repeat=4 fold=3 scores={1: 0.6289978678038379, 3: 0.48203842940685043, 7: 0.37902097902097903} weights={1: 0.8657698912421294, 3: 0.06711505437893533, 7: 0.06711505437893533}
+2026-07-13 18:10:37,342 INFO phase=task_model repeat=4 fold=3 task=1 predictions=14
+2026-07-13 18:10:37,350 INFO phase=task_model repeat=4 fold=3 task=3 predictions=15
+2026-07-13 18:10:37,356 INFO phase=task_model repeat=4 fold=3 task=7 predictions=15
+2026-07-13 18:10:37,358 INFO phase=cv repeat=4/5 fold=4/5 train_subjects=60 test_subjects=15
+2026-07-13 18:10:37,423 INFO phase=weights repeat=4 fold=4 scores={1: 0.651207729468599, 3: 0.5661846496106786, 7: 0.5982142857142857} weights={1: 0.47910182621619596, 3: 0.20970612155471954, 7: 0.31119205222908447}
+2026-07-13 18:10:37,433 INFO phase=task_model repeat=4 fold=4 task=1 predictions=15
+2026-07-13 18:10:37,441 INFO phase=task_model repeat=4 fold=4 task=3 predictions=15
+2026-07-13 18:10:37,450 INFO phase=task_model repeat=4 fold=4 task=7 predictions=15
+2026-07-13 18:10:37,452 INFO phase=cv repeat=4/5 fold=5/5 train_subjects=60 test_subjects=15
+2026-07-13 18:10:37,516 INFO phase=weights repeat=4 fold=5 scores={1: 0.7537037037037038, 3: 0.5498749652681301, 7: 0.5498749652681301} weights={1: 0.7177849627978681, 3: 0.14110751860106596, 7: 0.14110751860106596}
+2026-07-13 18:10:37,524 INFO phase=task_model repeat=4 fold=5 task=1 predictions=15
+2026-07-13 18:10:37,531 INFO phase=task_model repeat=4 fold=5 task=3 predictions=15
+2026-07-13 18:10:37,541 INFO phase=task_model repeat=4 fold=5 task=7 predictions=15
+2026-07-13 18:10:37,543 INFO phase=cv repeat=5/5 fold=1/5 train_subjects=60 test_subjects=15
+2026-07-13 18:10:37,606 INFO phase=weights repeat=5 fold=1 scores={1: 0.6514423076923077, 3: 0.6451703745423825, 7: 0.48203842940685043} weights={1: 0.4939205599342737, 3: 0.4734650030922885, 7: 0.03261443697343775}
+2026-07-13 18:10:37,614 INFO phase=task_model repeat=5 fold=1 task=1 predictions=14
+2026-07-13 18:10:37,622 INFO phase=task_model repeat=5 fold=1 task=3 predictions=15
+2026-07-13 18:10:37,629 INFO phase=task_model repeat=5 fold=1 task=7 predictions=15
+2026-07-13 18:10:37,631 INFO phase=cv repeat=5/5 fold=2/5 train_subjects=60 test_subjects=15
+2026-07-13 18:10:37,695 INFO phase=weights repeat=5 fold=2 scores={1: 0.7068093963722866, 3: 0.5488721804511278, 7: 0.5099971838918614} weights={1: 0.7784107533724203, 3: 0.18395020473553872, 7: 0.03763904189204098}
+2026-07-13 18:10:37,704 INFO phase=task_model repeat=5 fold=2 task=1 predictions=14
+2026-07-13 18:10:37,712 INFO phase=task_model repeat=5 fold=2 task=3 predictions=15
+2026-07-13 18:10:37,719 INFO phase=task_model repeat=5 fold=2 task=7 predictions=15
+2026-07-13 18:10:37,721 INFO phase=cv repeat=5/5 fold=3/5 train_subjects=60 test_subjects=15
+2026-07-13 18:10:37,784 INFO phase=weights repeat=5 fold=3 scores={1: 0.7121212121212122, 3: 0.5832175604334537, 7: 0.5} weights={1: 0.6947077514803179, 3: 0.27254174023560995, 7: 0.032750508284072125}
+2026-07-13 18:10:37,792 INFO phase=task_model repeat=5 fold=3 task=1 predictions=15
+2026-07-13 18:10:37,800 INFO phase=task_model repeat=5 fold=3 task=3 predictions=15
+2026-07-13 18:10:37,808 INFO phase=task_model repeat=5 fold=3 task=7 predictions=15
+2026-07-13 18:10:37,810 INFO phase=cv repeat=5/5 fold=4/5 train_subjects=60 test_subjects=15
+2026-07-13 18:10:37,875 INFO phase=weights repeat=5 fold=4 scores={1: 0.700278379214352, 3: 0.5661846496106786, 7: 0.3973214285714286} weights={1: 0.7244309666487277, 3: 0.23939783157250258, 7: 0.03617120177876968}
+2026-07-13 18:10:37,883 INFO phase=task_model repeat=5 fold=4 task=1 predictions=15
+2026-07-13 18:10:37,892 INFO phase=task_model repeat=5 fold=4 task=3 predictions=15
+2026-07-13 18:10:37,900 INFO phase=task_model repeat=5 fold=4 task=7 predictions=15
+2026-07-13 18:10:37,902 INFO phase=cv repeat=5/5 fold=5/5 train_subjects=60 test_subjects=15
+2026-07-13 18:10:37,966 INFO phase=weights repeat=5 fold=5 scores={1: 0.5309973045822103, 3: 0.5165323701028064, 7: 0.4666666666666667} weights={1: 0.5388054904173373, 3: 0.28737117310889587, 7: 0.17382333647376683}
+2026-07-13 18:10:37,974 INFO phase=task_model repeat=5 fold=5 task=1 predictions=14
+2026-07-13 18:10:37,982 INFO phase=task_model repeat=5 fold=5 task=3 predictions=15
+2026-07-13 18:10:37,990 INFO phase=task_model repeat=5 fold=5 task=7 predictions=15
+2026-07-13 18:15:54,697 INFO phase=complete duration_seconds=321.81

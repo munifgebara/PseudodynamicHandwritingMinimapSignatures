@@ -1,0 +1,49 @@
+{
+  "comparisons": [
+    {
+      "comparison": "ensemble_vs_task_1",
+      "delta_macro_f1": 0.0012393425580652373,
+      "delta_macro_f1_ci_high": 0.05593708142847099,
+      "delta_macro_f1_ci_low": -0.052914838984490675,
+      "holm_adjusted_p": 1.0,
+      "mcnemar_p": 1.0,
+      "method_a": "weighted_ensemble",
+      "method_b": "task_1",
+      "n_subjects": 72,
+      "permutation_p": 1.0,
+      "supports_ensemble_improvement": false
+    },
+    {
+      "comparison": "ensemble_vs_task_3",
+      "delta_macro_f1": 0.14577032556484615,
+      "delta_macro_f1_ci_high": 0.27061128220719366,
+      "delta_macro_f1_ci_low": 0.01993027767147288,
+      "holm_adjusted_p": 0.07318536292741452,
+      "mcnemar_p": 0.043285250663757324,
+      "method_a": "weighted_ensemble",
+      "method_b": "task_3",
+      "n_subjects": 75,
+      "permutation_p": 0.03659268146370726,
+      "supports_ensemble_improvement": false
+    },
+    {
+      "comparison": "ensemble_vs_task_7",
+      "delta_macro_f1": 0.2521428571428572,
+      "delta_macro_f1_ci_high": 0.39156868103270187,
+      "delta_macro_f1_ci_low": 0.11780903923925179,
+      "holm_adjusted_p": 0.00599880023995201,
+      "mcnemar_p": 0.0013187271542847157,
+      "method_a": "weighted_ensemble",
+      "method_b": "task_7",
+      "n_subjects": 75,
+      "permutation_p": 0.001999600079984003,
+      "supports_ensemble_improvement": true
+    }
+  ],
+  "limitations": [
+    "Task 1 has fewer available subjects, so task 1 comparisons use the paired intersection.",
+    "No improvement is claimed when the confidence interval contains zero or adjusted p-values do not support it."
+  ],
+  "method": "paired permutation, exact McNemar, paired subject bootstrap, Holm-Bonferroni",
+  "unit": "subject"
+}

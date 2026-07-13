@@ -1,0 +1,6 @@
+{
+  "artifact": "outputs\\models\\minimap_v2_best_ensemble\\fold_models_and_feature_specification.joblib",
+  "classifier": "LogisticRegression",
+  "descriptor": "lpq_rgb_visual_geometry_width",
+  "model_count": 75
+}

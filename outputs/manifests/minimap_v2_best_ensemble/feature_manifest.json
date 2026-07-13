@@ -1,0 +1,14 @@
+{
+  "columns": 812,
+  "feature_cache": "outputs\\cache\\minimap_v2_best_ensemble\\features_b7e827fc60efbc10.npz",
+  "feature_set": "lpq_rgb_visual_geometry_width",
+  "infinite_count": 0,
+  "lpq_backend": "cuda_equivalent",
+  "lpq_features": 768,
+  "lpq_gpu_extraction_time_seconds": 1.5163982001831755,
+  "lpq_total_seconds": 13.192911299993284,
+  "nan_count": 0,
+  "rows": 222,
+  "source": "computed",
+  "visual_geometry_width_features": 44
+}

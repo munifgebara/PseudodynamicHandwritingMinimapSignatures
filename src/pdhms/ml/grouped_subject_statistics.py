@@ -7,7 +7,14 @@ from typing import Callable, Sequence
 
 import numpy as np
 from scipy.stats import binomtest
-from sklearn.metrics import balanced_accuracy_score, f1_score, matthews_corrcoef, roc_auc_score
+from sklearn.metrics import (
+    average_precision_score,
+    balanced_accuracy_score,
+    f1_score,
+    matthews_corrcoef,
+    recall_score,
+    roc_auc_score,
+)
 
 
 @dataclass(frozen=True)
@@ -175,6 +182,12 @@ def _metric_function(metric: str) -> Callable[[np.ndarray, np.ndarray, np.ndarra
         return lambda y, pred, prob: float(matthews_corrcoef(y, pred))
     if metric == "roc_auc":
         return _roc_auc
+    if metric == "pr_auc":
+        return _pr_auc
+    if metric == "pd_recall":
+        return lambda y, pred, prob: float(recall_score(y, pred, labels=["PD"], average="macro", zero_division=0))
+    if metric == "h_recall":
+        return lambda y, pred, prob: float(recall_score(y, pred, labels=["H"], average="macro", zero_division=0))
     raise ValueError(f"Unsupported metric: {metric}")
 
 
@@ -182,3 +195,9 @@ def _roc_auc(y_true: np.ndarray, y_pred: np.ndarray, probability: np.ndarray | N
     if probability is None or len(np.unique(y_true)) < 2:
         return float("nan")
     return float(roc_auc_score((y_true == "PD").astype(int), probability))
+
+
+def _pr_auc(y_true: np.ndarray, y_pred: np.ndarray, probability: np.ndarray | None) -> float:
+    if probability is None or len(np.unique(y_true)) < 2:
+        return float("nan")
+    return float(average_precision_score((y_true == "PD").astype(int), probability))
