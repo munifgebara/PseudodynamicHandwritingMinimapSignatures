@@ -118,11 +118,49 @@ Rebuild generated project artifacts:
 python -u scripts/rebuild_project.py --dataset-root dataset/PaHaW --output-root outputs --device cuda --batch-size 64 --clean --generate --validate --build-pages --stream-logs --resume
 ```
 
+## Generate Animated Viewer Data
+
+Create JSON data for the animated HTML viewer:
+
+```bash
+python scripts/create_viewer_data.py --dataset-root dataset/PaHaW --output-dir dataset/viewer_data --overwrite
+```
+
+Generate a small local sample:
+
+```bash
+python scripts/create_viewer_data.py --dataset-root dataset/PaHaW --output-dir dataset/viewer_data --limit-subjects 2 --overwrite
+```
+
+The viewer reads:
+
+```text
+dataset/viewer_data/index.json
+dataset/viewer_data/subjects/subject_00053.json
+```
+
+## Animated HTML Viewer
+
+Browsers usually block `fetch` requests when `viewer.html` is opened directly with `file://`. Start a local static server from the repository root:
+
+```bash
+python -m http.server 8000
+```
+
+Then open:
+
+```text
+http://localhost:8000/web/viewer.html
+```
+
+The viewer loads generated JSON from `dataset/viewer_data`, lets you select a subject, displays available tasks, and replays handwriting with 1x, 2x, 4x, and 8x playback speeds.
+
 ## Canonical Scripts
 
 | Script | Purpose |
 |---|---|
 | `scripts/generate_minimaps.py` | Load `.svc` files, compute task-level scaling profiles, render V2 PNGs, and save manifests. |
+| `scripts/create_viewer_data.py` | Export PaHaW `.svc` files to JSON files consumed by the animated HTML viewer. |
 | `scripts/validate_minimaps.py` | Validate generated V2 minimaps and create visual examples and legends. |
 | `scripts/build_github_pages.py` | Rebuild the static GitHub Pages entry point for Encoding V2. |
 | `scripts/rebuild_project.py` | Orchestrate cleanup, generation, validation, page rebuild, logs, checkpoints, and final manifests. |
@@ -131,6 +169,7 @@ python -u scripts/rebuild_project.py --dataset-root dataset/PaHaW --output-root 
 
 ```text
 dataset/minimaps_v2/
+dataset/viewer_data/
 outputs/figures/minimap_v2/
 outputs/metrics/minimap_v2/
 outputs/reports/minimap_v2/

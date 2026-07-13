@@ -54,6 +54,8 @@ def build_pages(args: argparse.Namespace) -> int:
     section {{ margin: 28px 0; }}
     .grid {{ display: grid; grid-template-columns: repeat(auto-fit, minmax(260px, 1fr)); gap: 18px; }}
     .panel {{ background: white; border: 1px solid #d8dde6; border-radius: 8px; padding: 18px; }}
+    a {{ color: #0f766e; }}
+    .button-link {{ display: inline-block; margin-top: 8px; padding: 10px 14px; border-radius: 6px; background: #0f766e; color: white; font-weight: 700; text-decoration: none; }}
     img {{ max-width: 100%; height: auto; border: 1px solid #d8dde6; background: white; }}
     code {{ background: #eef2f7; padding: 2px 4px; border-radius: 4px; }}
   </style>
@@ -68,6 +70,12 @@ def build_pages(args: argparse.Namespace) -> int:
       <h2>Project Scope</h2>
       <p><strong>English:</strong> The central focus of this project is the design, generation, validation, and analysis of pseudo-dynamic handwriting minimaps. Direct handcrafted dynamic features extracted from the original signals are outside the current project scope.</p>
       <p><strong>Portuguese:</strong> O foco central deste projeto é o desenvolvimento, a geração, a validação e a análise de minimaps pseudo-dinâmicos de escrita. Features dinâmicas tabulares extraídas diretamente dos sinais originais não fazem parte do escopo atual.</p>
+    </section>
+    <section class="panel">
+      <h2>Animated Viewer</h2>
+      <p>Replay generated PaHaW viewer JSON as animated handwriting trajectories for visual inspection.</p>
+      <p><a class="button-link" href="web/viewer.html">Open animated viewer</a></p>
+      <p>For local use, generate <code>dataset/viewer_data</code> first and serve the repository root with <code>python -m http.server 8000</code>.</p>
     </section>
     <section class="grid">
       <div class="panel">

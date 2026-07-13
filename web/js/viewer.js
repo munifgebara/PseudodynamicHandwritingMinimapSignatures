@@ -1,4 +1,5 @@
 const VIEWER_DATA_ROOT = "../dataset/viewer_data";
+const VIEWER_INDEX_PATH = `${VIEWER_DATA_ROOT}/index.json`;
 const COLUMNS = {
   x: 0,
   y: 1,
@@ -46,7 +47,12 @@ document.addEventListener("DOMContentLoaded", init);
 
 async function init() {
   bindControls();
-  await loadIndex();
+  try {
+    await loadIndex();
+  } catch (error) {
+    populateSubjectSelect([]);
+    showError(error);
+  }
 }
 
 function bindControls() {
@@ -72,14 +78,19 @@ function bindControls() {
 
 async function loadIndex() {
   setStatus("Loading viewer index...");
-  const response = await fetch(`${VIEWER_DATA_ROOT}/index.json`);
+  const response = await fetch(VIEWER_INDEX_PATH);
   if (!response.ok) {
-    throw new Error(`Could not load viewer index: ${response.status}`);
+    throw new Error(`Could not load viewer index at ${VIEWER_INDEX_PATH}: ${response.status}`);
   }
 
   state.index = await response.json();
-  populateSubjectSelect(state.index.subjects || []);
-  setStatus(`Loaded ${state.index.subjects_count || 0} subjects.`);
+  const subjects = state.index.subjects || [];
+  populateSubjectSelect(subjects);
+  if (subjects.length === 0) {
+    setStatus(`Viewer index loaded, but it contains no subjects. ${viewerDataHelp()}`);
+    return;
+  }
+  setStatus(`Loaded ${state.index.subjects_count || subjects.length} subjects.`);
 }
 
 function populateSubjectSelect(subjects) {
@@ -415,5 +426,25 @@ function setStatus(message) {
 
 function showError(error) {
   console.error(error);
-  setStatus(error.message || String(error));
+  setStatus(describeViewerError(error));
+}
+
+function describeViewerError(error) {
+  const message = error && error.message ? error.message : String(error);
+  if (
+    message.includes("Failed to fetch") ||
+    message.includes("Could not load viewer index") ||
+    message.includes("viewer_data")
+  ) {
+    return `${message}. ${viewerDataHelp()}`;
+  }
+  return message;
+}
+
+function viewerDataHelp() {
+  const protocolHelp =
+    window.location.protocol === "file:"
+      ? "Open this page through a local HTTP server; browsers block viewer data fetches from file://."
+      : "If the JSON files are missing, generate them before opening the viewer.";
+  return `${protocolHelp} From the repository root, run: python scripts/create_viewer_data.py --dataset-root dataset/PaHaW --output-dir dataset/viewer_data --limit-subjects 2 --overwrite. Then run: python -m http.server 8000 and open http://localhost:8000/web/viewer.html.`;
 }
