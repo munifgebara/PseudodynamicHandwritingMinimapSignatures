@@ -141,6 +141,8 @@ dataset/viewer_data/subjects/subject_00053.json
 
 ## Animated HTML Viewer
 
+GitHub Pages publishes a small sample under `web/sample_viewer_data/` with 5 PD and 5 H subjects. The viewer first tries to load full local data from `dataset/viewer_data`; if that path is unavailable, it falls back to the published sample.
+
 Browsers usually block `fetch` requests when `viewer.html` is opened directly with `file://`. Start a local static server from the repository root:
 
 ```bash
@@ -153,7 +155,7 @@ Then open:
 http://localhost:8000/web/viewer.html
 ```
 
-The viewer loads generated JSON from `dataset/viewer_data`, lets you select a subject, displays available tasks, and replays handwriting with 1x, 2x, 4x, and 8x playback speeds.
+The viewer lets you select a subject, displays available tasks, and replays handwriting with 1x, 2x, 4x, and 8x playback speeds.
 
 ## Canonical Scripts
 

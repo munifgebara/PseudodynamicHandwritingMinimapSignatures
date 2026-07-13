@@ -1,5 +1,4 @@
-const VIEWER_DATA_ROOT = "../dataset/viewer_data";
-const VIEWER_INDEX_PATH = `${VIEWER_DATA_ROOT}/index.json`;
+const VIEWER_DATA_ROOTS = ["../dataset/viewer_data", "sample_viewer_data"];
 const COLUMNS = {
   x: 0,
   y: 1,
@@ -22,6 +21,7 @@ const state = {
   index: null,
   subject: null,
   taskViews: [],
+  viewerDataRoot: "",
   playing: false,
   speed: 1,
   elapsedMs: 0,
@@ -78,19 +78,39 @@ function bindControls() {
 
 async function loadIndex() {
   setStatus("Loading viewer index...");
-  const response = await fetch(VIEWER_INDEX_PATH);
-  if (!response.ok) {
-    throw new Error(`Could not load viewer index at ${VIEWER_INDEX_PATH}: ${response.status}`);
-  }
-
-  state.index = await response.json();
+  const loadedIndex = await fetchFirstViewerIndex();
+  state.viewerDataRoot = loadedIndex.root;
+  state.index = loadedIndex.payload;
   const subjects = state.index.subjects || [];
   populateSubjectSelect(subjects);
   if (subjects.length === 0) {
     setStatus(`Viewer index loaded, but it contains no subjects. ${viewerDataHelp()}`);
     return;
   }
-  setStatus(`Loaded ${state.index.subjects_count || subjects.length} subjects.`);
+  const sampleLabel = state.index.sample ? " sample" : "";
+  setStatus(`Loaded ${state.index.subjects_count || subjects.length}${sampleLabel} subjects.`);
+}
+
+async function fetchFirstViewerIndex() {
+  const errors = [];
+  for (const root of VIEWER_DATA_ROOTS) {
+    const indexPath = `${root}/index.json`;
+    try {
+      const response = await fetch(indexPath);
+      if (!response.ok) {
+        errors.push(`${indexPath}: ${response.status}`);
+        continue;
+      }
+      return {
+        root,
+        payload: await response.json(),
+      };
+    } catch (error) {
+      const message = error && error.message ? error.message : String(error);
+      errors.push(`${indexPath}: ${message}`);
+    }
+  }
+  throw new Error(`Could not load viewer index. Tried ${errors.join("; ")}`);
 }
 
 function populateSubjectSelect(subjects) {
@@ -120,7 +140,7 @@ async function loadSubject(subjectId) {
     throw new Error(`Subject ${subjectId} is not listed in index.json.`);
   }
 
-  const response = await fetch(`${VIEWER_DATA_ROOT}/${subjectEntry.json_path}`);
+  const response = await fetch(`${state.viewerDataRoot}/${subjectEntry.json_path}`);
   if (!response.ok) {
     throw new Error(`Could not load subject ${subjectId}: ${response.status}`);
   }
@@ -445,6 +465,6 @@ function viewerDataHelp() {
   const protocolHelp =
     window.location.protocol === "file:"
       ? "Open this page through a local HTTP server; browsers block viewer data fetches from file://."
-      : "If the JSON files are missing, generate them before opening the viewer.";
-  return `${protocolHelp} From the repository root, run: python scripts/create_viewer_data.py --dataset-root dataset/PaHaW --output-dir dataset/viewer_data --limit-subjects 2 --overwrite. Then run: python -m http.server 8000 and open http://localhost:8000/web/viewer.html.`;
+      : "If the full local JSON files are missing, the viewer falls back to the published sample when available.";
+  return `${protocolHelp} To generate full local data from the repository root, run: python scripts/create_viewer_data.py --dataset-root dataset/PaHaW --output-dir dataset/viewer_data --overwrite. Then run: python -m http.server 8000 and open http://localhost:8000/web/viewer.html.`;
 }
