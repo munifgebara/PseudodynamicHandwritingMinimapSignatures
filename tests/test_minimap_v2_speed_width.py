@@ -6,7 +6,6 @@ import numpy as np
 
 from pdhms.pahaw.svc_loader import SVCData
 from pdhms.visualization.minimap_v2 import (
-    MinimapV2Config,
     RobustRange,
     TaskScalingProfile,
     compute_segment_speeds,

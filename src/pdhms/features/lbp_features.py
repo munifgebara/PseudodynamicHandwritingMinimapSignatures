@@ -1,9 +1,10 @@
 """LBP feature extraction for semantic RGB handwriting minimaps.
 
-The minimap RGB channels are semantic rather than photographic:
-red encodes velocity, green encodes altitude, and blue encodes azimuth.
-These helpers keep feature extraction independent from model training so
-the same descriptors can be reused by scripts, notebooks, and tests.
+The Minimap Encoding V2 RGB channels are semantic rather than photographic:
+red encodes pressure, green encodes altitude, and blue encodes azimuth.
+Stroke width encodes inverse writing speed and is not read from a color
+channel. These helpers keep feature extraction independent from model training
+so the same descriptors can be reused by scripts, notebooks, and tests.
 """
 
 from __future__ import annotations
@@ -280,7 +281,7 @@ def extract_joint_rgb_lbp(
 ) -> np.ndarray:
     """Extract a controlled joint RGB LBP histogram.
 
-    Full joint RGB LBP can become high dimensional. The V1 representation
+    Full joint RGB LBP can become high dimensional. This representation
     quantizes each channel's uniform LBP codes to ``levels`` bins and combines
     the three quantized codes into a single joint index.
     """

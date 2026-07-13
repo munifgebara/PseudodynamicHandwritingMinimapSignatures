@@ -401,7 +401,7 @@ def available_experiment_specs() -> tuple[ExperimentSpec, ...]:
             extractor=lambda rgb, grid_size, mask: extract_rgb_channel_lbp(
                 rgb, use_content_mask=mask
             ),
-            notes="Channels are semantic: R=velocity, G=altitude, B=azimuth.",
+            notes="Channels are semantic in Minimap V2: R=pressure, G=altitude, B=azimuth.",
         ),
         ExperimentSpec(
             experiment_id="e3_rgb_spatial_lbp_svm",
@@ -450,7 +450,7 @@ def available_experiment_specs() -> tuple[ExperimentSpec, ...]:
                 levels=4,
                 use_content_mask=mask,
             ),
-            notes="V1 uses 4 quantization levels per channel to avoid dimensional explosion.",
+            notes="Uses 4 quantization levels per channel to avoid dimensional explosion.",
         ),
     )
 

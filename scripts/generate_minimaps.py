@@ -17,9 +17,9 @@ SRC_ROOT = PROJECT_ROOT / "src"
 if str(SRC_ROOT) not in sys.path:
     sys.path.insert(0, str(SRC_ROOT))
 
-from pdhms.pahaw.dataset_index import SVCFileInfo, select_svc_files
-from pdhms.pahaw.svc_loader import load_svc_file
-from pdhms.visualization.minimap_v2 import (
+from pdhms.pahaw.dataset_index import SVCFileInfo, select_svc_files  # noqa: E402
+from pdhms.pahaw.svc_loader import load_svc_file  # noqa: E402
+from pdhms.visualization.minimap_v2 import (  # noqa: E402
     MinimapV2Config,
     build_image_manifest,
     compute_task_scaling_profiles,
@@ -28,7 +28,7 @@ from pdhms.visualization.minimap_v2 import (
     render_minimap_v2,
     save_scaling_profiles,
     v2_minimap_filename,
-)
+)  # noqa: E402
 
 LOGGER = logging.getLogger("pdhms.generate_minimaps_v2")
 
@@ -76,7 +76,7 @@ def generate_minimaps(args: argparse.Namespace) -> int:
         subjects=args.subjects,
         tasks=args.tasks,
         limit=args.limit,
-    )
+)
     if not files:
         raise SystemExit("No PaHaW `.svc` files matched the provided filters.")
 

@@ -12,8 +12,8 @@ SRC_ROOT = PROJECT_ROOT / "src"
 if str(SRC_ROOT) not in sys.path:
     sys.path.insert(0, str(SRC_ROOT))
 
-from pdhms.utils.logging import configure_logging
-from pdhms.visualization.viewer_exporter import export_viewer_data
+from pdhms.utils.logging import configure_logging  # noqa: E402
+from pdhms.visualization.viewer_exporter import export_viewer_data  # noqa: E402
 
 
 def build_parser() -> argparse.ArgumentParser:
