@@ -287,6 +287,10 @@ function formatSubjectLine(subject) {
 
 function renderMetadata(container, subject) {
   const fields = [
+    ["Disease", subject.disease],
+    ["Sex", subject.sex],
+    ["Age", subject.age],
+    ["Dominant hand", subject.dominant_hand],
     ["PD status", subject.pd_status],
     ["UPDRS V", subject.updrs_v],
     ["LED", subject.led],
