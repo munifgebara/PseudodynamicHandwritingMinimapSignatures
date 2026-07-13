@@ -16,5 +16,6 @@ def test_github_pages_build_mentions_v2(tmp_path: Path) -> None:
     assert "Minimap Encoding V2" in html
     assert "Animated Viewer" in html
     assert 'href="web/viewer.html"' in html
+    assert 'href="web/compare.html"' in html
     assert "Red: pressure" in html
     assert "_v1" not in html

@@ -1,0 +1,80 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>PaHaW Side-by-Side Handwriting Viewer</title>
+    <link rel="stylesheet" href="css/viewer.css">
+  </head>
+  <body>
+    <main class="app-shell comparison-shell">
+      <header class="topbar compare-topbar">
+        <div class="brand">
+          <h1>PaHaW Side-by-Side Viewer</h1>
+          <p>Compare two subjects performing the same handwriting task</p>
+          <nav class="view-nav" aria-label="Visualization pages">
+            <a href="viewer.html">Single-subject viewer</a>
+            <a href="../index.html">Project page</a>
+          </nav>
+        </div>
+        <div class="comparison-picker" aria-label="Comparison selectors">
+          <div class="subject-picker">
+            <label for="subject-a-select">Subject A</label>
+            <select id="subject-a-select" disabled>
+              <option>Loading index...</option>
+            </select>
+          </div>
+          <div class="subject-picker">
+            <label for="subject-b-select">Subject B</label>
+            <select id="subject-b-select" disabled>
+              <option>Loading index...</option>
+            </select>
+          </div>
+          <div class="subject-picker">
+            <label for="task-select">Task</label>
+            <select id="task-select" disabled>
+              <option>Loading tasks...</option>
+            </select>
+          </div>
+        </div>
+      </header>
+
+      <section class="controls" aria-label="Playback controls">
+        <button id="play-button" type="button">Play</button>
+        <button id="pause-button" type="button">Pause</button>
+        <button id="reset-button" type="button">Reset</button>
+        <fieldset class="speed-control">
+          <legend>Speed</legend>
+          <label><input type="radio" name="comparison-speed" value="1" checked> 1x</label>
+          <label><input type="radio" name="comparison-speed" value="2"> 2x</label>
+          <label><input type="radio" name="comparison-speed" value="4"> 4x</label>
+          <label><input type="radio" name="comparison-speed" value="8"> 8x</label>
+        </fieldset>
+        <div class="time-readout">
+          <span id="time-label">0.00s</span>
+          <progress id="timeline" value="0" max="1"></progress>
+        </div>
+      </section>
+
+      <section id="status" class="status" role="status">Load viewer data to begin.</section>
+      <section id="comparison-grid" class="comparison-grid" aria-label="Selected subject handwriting tasks"></section>
+    </main>
+
+    <template id="comparison-template">
+      <article class="task-card comparison-card">
+        <div class="task-header">
+          <div>
+            <h2></h2>
+            <p class="subject-meta"></p>
+            <p class="task-meta"></p>
+          </div>
+          <canvas class="pen-canvas" width="96" height="64" aria-label="Pen azimuth projection"></canvas>
+        </div>
+        <dl class="comparison-metadata"></dl>
+        <canvas class="task-canvas comparison-canvas" width="640" height="480"></canvas>
+      </article>
+    </template>
+
+    <script src="js/compare.js" defer></script>
+  </body>
+</html>

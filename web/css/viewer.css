@@ -59,6 +59,24 @@ input {
   margin: 6px 0 0;
 }
 
+.view-nav {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
+  margin-top: 12px;
+}
+
+.view-nav a {
+  color: var(--accent);
+  font-weight: 700;
+  text-decoration: none;
+}
+
+.view-nav a:hover {
+  color: var(--accent-dark);
+  text-decoration: underline;
+}
+
 .subject-picker {
   display: grid;
   gap: 6px;
@@ -183,6 +201,24 @@ progress {
   gap: 16px;
 }
 
+.compare-topbar {
+  grid-template-columns: minmax(260px, 1fr) minmax(520px, 720px);
+}
+
+.comparison-picker {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(150px, 1fr));
+  gap: 12px;
+  align-items: end;
+}
+
+.comparison-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 16px;
+  align-items: start;
+}
+
 .task-card {
   border: 1px solid var(--line);
   border-radius: 8px;
@@ -210,6 +246,40 @@ progress {
   font-size: 13px;
 }
 
+.subject-meta {
+  margin: 4px 0 0;
+  color: var(--muted);
+  font-size: 13px;
+}
+
+.comparison-metadata {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 10px;
+  margin: 0 0 10px;
+}
+
+.comparison-metadata div {
+  min-width: 0;
+}
+
+.comparison-metadata dt {
+  color: var(--muted);
+  font-size: 11px;
+  font-weight: 700;
+  text-transform: uppercase;
+}
+
+.comparison-metadata dd {
+  margin: 3px 0 0;
+  overflow-wrap: anywhere;
+  font-size: 14px;
+}
+
+.is-unavailable .task-canvas {
+  border-style: dashed;
+}
+
 .task-canvas,
 .pen-canvas {
   display: block;
@@ -235,6 +305,16 @@ progress {
   }
 
   .topbar {
+    grid-template-columns: 1fr;
+  }
+
+  .compare-topbar,
+  .comparison-grid {
+    grid-template-columns: 1fr;
+  }
+
+  .comparison-picker,
+  .comparison-metadata {
     grid-template-columns: 1fr;
   }
 
