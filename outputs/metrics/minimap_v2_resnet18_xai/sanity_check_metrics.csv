@@ -1,0 +1,5 @@
+sanity_check,gradcam_similarity,ig_similarity,status
+fc randomization,0.19364577415579948,0.715403099197083,pass
+layer4 randomization,0.0,0.6934685192787343,pass
+full model randomization,0.23909973378453378,0.5549183168366364,pass
+label-randomization control,0.3533411377862301,0.0,reduced random-label control only
