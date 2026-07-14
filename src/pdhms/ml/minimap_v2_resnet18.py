@@ -87,6 +87,13 @@ class ResNet18Config:
     random_seed: int = 42
     mode: str = "moderate"
     no_augmentation: bool = True
+    augmentation: str = "none"
+    translation_probability: float = 0.0
+    max_shift_pixels: int = 0
+    output_namespace: str = "minimap_v2_resnet18"
+    issue_url: str = ISSUE_URL
+    method_name: str = METHOD_NAME
+    compare_with_no_augmentation: bool = False
     amp: bool = False
     allow_cpu_fallback: bool = False
     stream_logs: bool = False
@@ -132,6 +139,117 @@ class SplitValidation:
     subjects: list[str]
 
 
+@dataclass(frozen=True)
+class TranslationResult:
+    """Result of a safe canvas translation."""
+
+    image: Image.Image
+    audit: dict[str, object]
+
+
+class SafeRandomCanvasTranslation:
+    """Integer canvas translation that preserves every foreground pixel."""
+
+    def __init__(
+        self,
+        *,
+        max_shift_x: int = 16,
+        max_shift_y: int = 16,
+        probability: float = 0.80,
+        fill: tuple[int, int, int] = (255, 255, 255),
+    ) -> None:
+        self.max_shift_x = int(max_shift_x)
+        self.max_shift_y = int(max_shift_y)
+        self.probability = float(probability)
+        self.fill = fill
+
+    def __call__(self, image: Image.Image, *, seed: int) -> TranslationResult:
+        rgb = image.convert("RGB")
+        array = np.asarray(rgb, dtype=np.uint8)
+        foreground = np.any(array < 250, axis=2)
+        before_box = foreground_bbox(foreground, width=array.shape[1], height=array.shape[0])
+        left, right, top, bottom = available_margins(before_box, width=array.shape[1], height=array.shape[0])
+        rng = np.random.default_rng(seed)
+        attempt = bool(rng.random() < self.probability)
+        dx = 0
+        dy = 0
+        if attempt:
+            dx_min = -min(self.max_shift_x, left)
+            dx_max = min(self.max_shift_x, right)
+            dy_min = -min(self.max_shift_y, top)
+            dy_max = min(self.max_shift_y, bottom)
+            dx = int(rng.integers(dx_min, dx_max + 1)) if dx_min <= dx_max else 0
+            dy = int(rng.integers(dy_min, dy_max + 1)) if dy_min <= dy_max else 0
+        translated = translate_canvas_integer(array, dx=dx, dy=dy, fill=self.fill)
+        foreground_after = np.any(translated < 250, axis=2)
+        after_box = foreground_bbox(foreground_after, width=array.shape[1], height=array.shape[0])
+        before_count = int(foreground.sum())
+        after_count = int(foreground_after.sum())
+        audit = {
+            "applied": attempt,
+            "dx": dx,
+            "dy": dy,
+            "foreground_left_before": before_box[0],
+            "foreground_right_before": before_box[1],
+            "foreground_top_before": before_box[2],
+            "foreground_bottom_before": before_box[3],
+            "foreground_left_after": after_box[0],
+            "foreground_right_after": after_box[1],
+            "foreground_top_after": after_box[2],
+            "foreground_bottom_after": after_box[3],
+            "foreground_pixels_before": before_count,
+            "foreground_pixels_after": after_count,
+            "clipping_detected": before_count != after_count,
+            "source_checksum": hashlib.sha256(array.tobytes()).hexdigest(),
+            "augmented_checksum": hashlib.sha256(translated.tobytes()).hexdigest(),
+        }
+        if audit["clipping_detected"]:
+            raise RuntimeError("SafeRandomCanvasTranslation clipped foreground pixels.")
+        return TranslationResult(image=Image.fromarray(translated, mode="RGB"), audit=audit)
+
+
+class AugmentationAuditRecorder:
+    """Collect a bounded, informative sample of augmentation calls."""
+
+    def __init__(self, *, max_records: int = 2500, max_shift: int = 16) -> None:
+        self.max_records = max_records
+        self.max_shift = max_shift
+        self.rows: list[dict[str, object]] = []
+        self.first_per_task: Counter[int] = Counter()
+        self.identity_per_task: Counter[int] = Counter()
+        self.extreme_per_task: Counter[int] = Counter()
+        self.reduced_margin_per_task: Counter[int] = Counter()
+
+    def maybe_record(self, row: dict[str, object]) -> None:
+        task_id = int(row["task_id"])
+        should_record = False
+        if self.first_per_task[task_id] < 20:
+            self.first_per_task[task_id] += 1
+            should_record = True
+        if not bool(row["applied"]) and self.identity_per_task[task_id] < 10:
+            self.identity_per_task[task_id] += 1
+            should_record = True
+        if (
+            (abs(int(row["dx"])) == self.max_shift or abs(int(row["dy"])) == self.max_shift)
+            and self.extreme_per_task[task_id] < 20
+        ):
+            self.extreme_per_task[task_id] += 1
+            should_record = True
+        margins = [
+            int(row["foreground_left_before"]),
+            511 - int(row["foreground_right_before"]),
+            int(row["foreground_top_before"]),
+            511 - int(row["foreground_bottom_before"]),
+        ]
+        if min(margins) < self.max_shift and self.reduced_margin_per_task[task_id] < 20:
+            self.reduced_margin_per_task[task_id] += 1
+            should_record = True
+        if int(row["epoch"]) in {1, 2, 5, 10, 20} and len(self.rows) < 1000:
+            should_record = True
+        if should_record and len(self.rows) < self.max_records:
+            self.rows.append(dict(row))
+
+
 class MinimapTensorDataset(Dataset[tuple[torch.Tensor, torch.Tensor, str]]):
     """Dataset backed by preprocessed tensors."""
 
@@ -151,7 +269,7 @@ def run_resnet18_direct(config: ResNet18Config) -> dict[str, Any]:
     """Run the direct-image pretrained ResNet-18 experiment."""
 
     start_time = time.perf_counter()
-    dirs = make_output_dirs(config.output_root)
+    dirs = make_output_dirs(config.output_root, namespace=config.output_namespace)
     guard_outputs(config, dirs)
     logger = configure_logging(dirs.logs / "run.log", stream=config.stream_logs)
     validate_config(config)
@@ -166,6 +284,7 @@ def run_resnet18_direct(config: ResNet18Config) -> dict[str, Any]:
     validate_split_subjects(split_validation.subjects, samples)
     tensor_cache, transform_manifest = load_or_create_tensor_cache(samples, config, dirs, logger)
     save_resize_examples(samples, transform_manifest, dirs.figures / "input_resize_examples.png")
+    audit_recorder = AugmentationAuditRecorder(max_shift=config.max_shift_pixels)
 
     selected_splits = select_requested_splits(split_validation.splits, repeats=config.repeats, outer_folds=config.outer_folds)
     results = run_outer_protocol(
@@ -176,7 +295,10 @@ def run_resnet18_direct(config: ResNet18Config) -> dict[str, Any]:
         dirs=dirs,
         device=device,
         logger=logger,
+        audit_recorder=audit_recorder,
     )
+    if config.augmentation == "safe-translation":
+        save_csv(audit_recorder.rows, dirs.metrics / "augmentation_audit.csv")
     save_csv(results["per_task_predictions"], dirs.metrics / "per_task_predictions.csv")
     save_csv(results["training_history"], dirs.metrics / "training_history.csv")
     save_csv(results["inner_validation_results"], dirs.metrics / "inner_validation_results.csv")
@@ -211,6 +333,15 @@ def run_resnet18_direct(config: ResNet18Config) -> dict[str, Any]:
     )
     save_json(comparison, dirs.metrics / "comparison_with_handcrafted_baseline.json")
     save_markdown(comparison_report(comparison), dirs.reports / "comparison_with_handcrafted_baseline.md")
+    no_aug_comparison: dict[str, Any] | None = None
+    if config.compare_with_no_augmentation:
+        no_aug_comparison = compare_with_no_augmentation_baseline(
+            task_aggregated=task_aggregated,
+            subject_aggregated=subject_aggregated,
+            config=config,
+        )
+        save_json(no_aug_comparison, dirs.metrics / "comparison_with_no_augmentation.json")
+        save_markdown(no_augmentation_comparison_report(no_aug_comparison), dirs.reports / "comparison_with_no_augmentation.md")
 
     make_all_figures(
         training_history=results["training_history"],
@@ -221,6 +352,15 @@ def run_resnet18_direct(config: ResNet18Config) -> dict[str, Any]:
         comparison=comparison,
         dirs=dirs,
     )
+    if config.augmentation == "safe-translation":
+        save_augmentation_examples(samples, config, audit_recorder.rows, dirs.figures / "augmentation_examples.png")
+        make_translation_distribution(audit_recorder.rows, dirs.figures / "augmentation_translation_distribution.png")
+        if no_aug_comparison is not None:
+            make_comparison_figure(no_aug_comparison, dirs.figures / "augmented_vs_non_augmented.png")
+        make_comparison_figure(comparison, dirs.figures / "augmented_vs_handcrafted.png")
+        save_confusion(subject_aggregated, dirs.figures / "confusion_matrix_ensemble.png")
+        make_probability_curve(subject_aggregated, dirs.figures / "roc_curve_ensemble.png", kind="roc")
+        make_calibration(subject_aggregated, dirs.figures / "calibration_ensemble.png")
     manifest = build_manifest(
         config=config,
         dirs=dirs,
@@ -233,6 +373,7 @@ def run_resnet18_direct(config: ResNet18Config) -> dict[str, Any]:
         class_weight_rows=results["class_weights"],
         seed_rows=results["seeds"],
         start_time=start_time,
+        augmentation_audit=audit_recorder.rows,
     )
     save_json(manifest, dirs.manifests / "run_manifest.json")
     save_json(manifest, dirs.metrics / "run_manifest.json")
@@ -243,32 +384,35 @@ def run_resnet18_direct(config: ResNet18Config) -> dict[str, Any]:
         confidence_intervals=confidence_intervals,
         comparison=comparison,
         manifest=manifest,
+        no_aug_comparison=no_aug_comparison,
+        augmentation_audit=audit_recorder.rows,
         dirs=dirs,
     )
     write_checkpoint(dirs, "complete", {"status": "completed", "duration_seconds": time.perf_counter() - start_time})
     logger.info("phase=complete duration_seconds=%.2f", time.perf_counter() - start_time)
     return {
-        "issue": ISSUE_ID,
+        "issue": config.github_issue,
         "dataset_summary": dataset_summary,
         "final_metrics": final_metrics,
         "comparison": comparison,
+        "comparison_with_no_augmentation": no_aug_comparison,
         "manifest": manifest,
         "dirs": dirs,
     }
 
 
-def make_output_dirs(output_root: Path) -> OutputDirs:
+def make_output_dirs(output_root: Path, *, namespace: str = "minimap_v2_resnet18") -> OutputDirs:
     """Create the ResNet output namespace."""
 
     root = Path(output_root)
     dirs = OutputDirs(
-        metrics=root / "metrics" / "minimap_v2_resnet18",
-        reports=root / "reports" / "minimap_v2_resnet18",
-        figures=root / "figures" / "minimap_v2_resnet18",
-        models=root / "models" / "minimap_v2_resnet18",
-        logs=root / "logs" / "minimap_v2_resnet18",
-        cache=root / "cache" / "minimap_v2_resnet18",
-        manifests=root / "manifests" / "minimap_v2_resnet18",
+        metrics=root / "metrics" / namespace,
+        reports=root / "reports" / namespace,
+        figures=root / "figures" / namespace,
+        models=root / "models" / namespace,
+        logs=root / "logs" / namespace,
+        cache=root / "cache" / namespace,
+        manifests=root / "manifests" / namespace,
     )
     for path in asdict(dirs).values():
         ensure_directory(Path(path))
@@ -298,8 +442,17 @@ def validate_config(config: ResNet18Config) -> None:
 
     if tuple(config.tasks) != FIXED_TASKS:
         raise ValueError("This fixed experiment only supports tasks 1, 3, and 7.")
-    if not config.no_augmentation:
+    if config.augmentation == "none" and not config.no_augmentation:
         raise ValueError("Augmentation is not allowed in this experiment.")
+    if config.augmentation == "safe-translation":
+        if config.no_augmentation:
+            raise ValueError("Safe translation requires no_augmentation=False.")
+        if config.translation_probability != 0.80:
+            raise ValueError("Safe translation probability is fixed at 0.80.")
+        if config.max_shift_pixels != 16:
+            raise ValueError("Safe translation max shift is fixed at 16 pixels.")
+    elif config.augmentation != "none":
+        raise ValueError(f"Unsupported augmentation: {config.augmentation}")
     if config.amp:
         raise ValueError("AMP must be disabled for the scientific run.")
 
@@ -493,7 +646,8 @@ def load_allowed_samples(
         "manual_descriptors_used": False,
         "dynamic_attributes_used": False,
         "demographic_attributes_used": False,
-        "augmentation_used": False,
+        "augmentation_used": config.augmentation != "none",
+        "augmentation": config.augmentation,
     }
     save_json(summary, dirs.manifests / "input_manifest.json")
     logger.info("phase=data subjects=%s task_counts=%s corrupt=%s", summary["subjects"], summary["images_by_task"], len(corrupt))
@@ -639,6 +793,72 @@ def select_requested_splits(
     return selected
 
 
+def foreground_bbox(mask: np.ndarray, *, width: int, height: int) -> tuple[int, int, int, int]:
+    """Return foreground bounds as left, right, top, bottom inclusive coordinates."""
+
+    ys, xs = np.where(mask)
+    if len(xs) == 0:
+        return 0, width - 1, 0, height - 1
+    return int(xs.min()), int(xs.max()), int(ys.min()), int(ys.max())
+
+
+def available_margins(bbox: tuple[int, int, int, int], *, width: int, height: int) -> tuple[int, int, int, int]:
+    """Return left, right, top, and bottom whitespace margins around a bounding box."""
+
+    left, right, top, bottom = bbox
+    return int(left), int(width - 1 - right), int(top), int(height - 1 - bottom)
+
+
+def translate_canvas_integer(
+    array: np.ndarray,
+    *,
+    dx: int,
+    dy: int,
+    fill: tuple[int, int, int] = (255, 255, 255),
+) -> np.ndarray:
+    """Translate an RGB canvas by integer pixels without interpolation."""
+
+    height, width, channels = array.shape
+    if channels != 3:
+        raise ValueError("Expected an RGB array.")
+    translated = np.empty_like(array)
+    translated[:, :] = np.asarray(fill, dtype=np.uint8)
+    if dx >= 0:
+        src_x0, src_x1 = 0, width - dx
+        dst_x0, dst_x1 = dx, width
+    else:
+        src_x0, src_x1 = -dx, width
+        dst_x0, dst_x1 = 0, width + dx
+    if dy >= 0:
+        src_y0, src_y1 = 0, height - dy
+        dst_y0, dst_y1 = dy, height
+    else:
+        src_y0, src_y1 = -dy, height
+        dst_y0, dst_y1 = 0, height + dy
+    translated[dst_y0:dst_y1, dst_x0:dst_x1] = array[src_y0:src_y1, src_x0:src_x1]
+    return translated
+
+
+def safe_translation_seed(
+    *,
+    base_seed: int,
+    repeat: int,
+    outer_fold: int,
+    inner_fold: int,
+    task_id: int,
+    epoch: int,
+    subject_id: str,
+    sample_access_counter: int,
+) -> int:
+    """Derive a deterministic augmentation seed from the required context."""
+
+    payload = (
+        f"{base_seed}|{repeat}|{outer_fold}|{inner_fold}|{task_id}|"
+        f"{epoch}|{subject_id}|{sample_access_counter}"
+    )
+    return int(hashlib.sha256(payload.encode("utf-8")).hexdigest()[:16], 16) % (2**32)
+
+
 def deterministic_transform(image: Image.Image, weights: ResNet18_Weights = ResNet18_Weights.IMAGENET1K_V1) -> torch.Tensor:
     """Apply fixed RGB 224x224 ImageNet preprocessing with no augmentation."""
 
@@ -667,6 +887,28 @@ def transform_specification() -> dict[str, object]:
         "no_augmentation": True,
         "random_transforms": [],
         "weights_enum": WEIGHTS_ENUM,
+    }
+
+
+def safe_translation_specification(config: ResNet18Config) -> dict[str, object]:
+    """Return the train-only safe translation augmentation specification."""
+
+    return {
+        "name": "SafeRandomCanvasTranslation",
+        "applied_to": "training_only",
+        "source_size": [512, 512],
+        "max_shift_x": config.max_shift_pixels,
+        "max_shift_y": config.max_shift_pixels,
+        "probability": config.translation_probability,
+        "fill": [255, 255, 255],
+        "integer_translation_only": True,
+        "interpolation_during_translation": "none",
+        "foreground_rule": "any RGB channel < 250",
+        "foreground_clipping": "forbidden",
+        "seed_formula": (
+            "sha256(base_seed|repeat|outer_fold|inner_fold|task_id|epoch|"
+            "subject_id|sample_access_counter) mod 2^32"
+        ),
     }
 
 
@@ -773,6 +1015,7 @@ def run_outer_protocol(
     dirs: OutputDirs,
     device: torch.device,
     logger: logging.Logger,
+    audit_recorder: AugmentationAuditRecorder | None = None,
 ) -> dict[str, list[dict[str, object]]]:
     """Run inner CV, final task-specific training, and ensemble prediction."""
 
@@ -813,6 +1056,7 @@ def run_outer_protocol(
                 device=device,
                 dirs=dirs,
                 logger=logger,
+                audit_recorder=audit_recorder,
             )
             training_history.extend(inner["history"])
             inner_rows.extend(inner["inner_rows"])
@@ -861,6 +1105,7 @@ def run_outer_protocol(
                 model, history = train_final_task_model(
                     x_train=tensors[train_indices],
                     y_train=sample_df.loc[train_indices, "label"].tolist(),
+                    train_rows=sample_df.loc[train_indices].reset_index(drop=True),
                     head_epochs=head_epochs,
                     finetune_epochs=finetune_epochs,
                     class_weights=class_weights,
@@ -869,6 +1114,7 @@ def run_outer_protocol(
                     device=device,
                     config=config,
                     context={"repeat": repeat, "outer_fold": outer_fold, "task_id": task_id},
+                    audit_recorder=audit_recorder,
                 )
             except RuntimeError as error:
                 if not can_retry_with_smaller_batch(error, config, device):
@@ -883,6 +1129,7 @@ def run_outer_protocol(
                 model, history = train_final_task_model(
                     x_train=tensors[train_indices],
                     y_train=sample_df.loc[train_indices, "label"].tolist(),
+                    train_rows=sample_df.loc[train_indices].reset_index(drop=True),
                     head_epochs=head_epochs,
                     finetune_epochs=finetune_epochs,
                     class_weights=class_weights,
@@ -891,6 +1138,7 @@ def run_outer_protocol(
                     device=device,
                     config=config,
                     context={"repeat": repeat, "outer_fold": outer_fold, "task_id": task_id},
+                    audit_recorder=audit_recorder,
                 )
             training_history.extend(history)
             probabilities = predict_probabilities(model, tensors[test_indices], config.batch_size, device)
@@ -908,13 +1156,14 @@ def run_outer_protocol(
                     "probability_pd": probability,
                     "y_pred": prediction,
                     "threshold": THRESHOLD,
-                    "method": METHOD_NAME,
+                    "method": config.method_name,
                 }
                 per_task_rows.append(record)
                 split_task_predictions.append(record)
             checkpoint_path = save_compact_checkpoint(
                 model=model,
                 dirs=dirs,
+                config=config,
                 repeat=repeat,
                 outer_fold=outer_fold,
                 task_id=task_id,
@@ -927,7 +1176,7 @@ def run_outer_protocol(
                 inner_macro_f1=task_scores[task_id],
             )
             logger.info("phase=outer_model repeat=%s fold=%s task=%s checkpoint=%s", repeat, outer_fold, task_id, checkpoint_path)
-        ensemble_rows.extend(fuse_split_predictions(split_task_predictions, weights, split))
+        ensemble_rows.extend(fuse_split_predictions(split_task_predictions, weights, split, method_name=config.method_name))
         write_checkpoint(dirs, f"repeat_{repeat}_fold_{outer_fold}", {"status": "completed", "repeat": repeat, "outer_fold": outer_fold})
     return {
         "per_task_predictions": per_task_rows,
@@ -953,6 +1202,7 @@ def run_inner_cv_for_task(
     device: torch.device,
     dirs: OutputDirs,
     logger: logging.Logger,
+    audit_recorder: AugmentationAuditRecorder | None = None,
 ) -> dict[str, object]:
     """Run inner CV for epochs and task reliability."""
 
@@ -994,6 +1244,7 @@ def run_inner_cv_for_task(
             model, history, best = train_with_inner_validation(
                 x_train=tensors[train_indices[inner_train_local]],
                 y_train=y[inner_train_local].tolist(),
+                train_rows=sample_df.loc[train_indices[inner_train_local]].reset_index(drop=True),
                 x_valid=tensors[train_indices[inner_valid_local]],
                 y_valid=y[inner_valid_local].tolist(),
                 class_weights=class_weights,
@@ -1002,6 +1253,7 @@ def run_inner_cv_for_task(
                 device=device,
                 config=config,
                 context={"repeat": repeat, "outer_fold": outer_fold, "task_id": task_id, "inner_fold": inner_fold},
+                audit_recorder=audit_recorder,
             )
         except RuntimeError as error:
             if not can_retry_with_smaller_batch(error, config, device):
@@ -1017,6 +1269,7 @@ def run_inner_cv_for_task(
             model, history, best = train_with_inner_validation(
                 x_train=tensors[train_indices[inner_train_local]],
                 y_train=y[inner_train_local].tolist(),
+                train_rows=sample_df.loc[train_indices[inner_train_local]].reset_index(drop=True),
                 x_valid=tensors[train_indices[inner_valid_local]],
                 y_valid=y[inner_valid_local].tolist(),
                 class_weights=class_weights,
@@ -1025,6 +1278,7 @@ def run_inner_cv_for_task(
                 device=device,
                 config=config,
                 context={"repeat": repeat, "outer_fold": outer_fold, "task_id": task_id, "inner_fold": inner_fold},
+                audit_recorder=audit_recorder,
             )
         histories.extend(history)
         head_epochs.append(int(best["head_best_epoch"]))
@@ -1081,6 +1335,7 @@ def train_with_inner_validation(
     *,
     x_train: torch.Tensor,
     y_train: Sequence[str],
+    train_rows: pd.DataFrame | None,
     x_valid: torch.Tensor,
     y_valid: Sequence[str],
     class_weights: np.ndarray,
@@ -1089,6 +1344,7 @@ def train_with_inner_validation(
     device: torch.device,
     config: ResNet18Config,
     context: dict[str, int],
+    audit_recorder: AugmentationAuditRecorder | None = None,
 ) -> tuple[nn.Module, list[dict[str, object]], dict[str, object]]:
     """Train with inner validation and restore best checkpoints."""
 
@@ -1106,6 +1362,7 @@ def train_with_inner_validation(
         criterion=criterion,
         x_train=x_train,
         y_train=y_train,
+        train_rows=train_rows,
         x_valid=x_valid,
         y_valid=y_valid,
         batch_size=batch_size,
@@ -1113,6 +1370,8 @@ def train_with_inner_validation(
         seed=seed,
         patience=config.early_stopping_patience,
         context=context,
+        config=config,
+        audit_recorder=audit_recorder,
     )
     history.extend(head_history)
     set_trainable_phase(model, "finetune")
@@ -1131,6 +1390,7 @@ def train_with_inner_validation(
         criterion=criterion,
         x_train=x_train,
         y_train=y_train,
+        train_rows=train_rows,
         x_valid=x_valid,
         y_valid=y_valid,
         batch_size=batch_size,
@@ -1138,6 +1398,8 @@ def train_with_inner_validation(
         seed=seed + 1000,
         patience=config.early_stopping_patience,
         context=context,
+        config=config,
+        audit_recorder=audit_recorder,
     )
     history.extend(finetune_history)
     return model, history, {
@@ -1152,6 +1414,7 @@ def train_final_task_model(
     *,
     x_train: torch.Tensor,
     y_train: Sequence[str],
+    train_rows: pd.DataFrame | None,
     head_epochs: int,
     finetune_epochs: int,
     class_weights: np.ndarray,
@@ -1160,6 +1423,7 @@ def train_final_task_model(
     device: torch.device,
     config: ResNet18Config,
     context: dict[str, int],
+    audit_recorder: AugmentationAuditRecorder | None = None,
 ) -> tuple[nn.Module, list[dict[str, object]]]:
     """Train the final outer model with inner-determined epochs only."""
 
@@ -1178,10 +1442,13 @@ def train_final_task_model(
             criterion=criterion,
             x_train=x_train,
             y_train=y_train,
+            train_rows=train_rows,
             batch_size=batch_size,
             device=device,
             seed=seed,
             context=context,
+            config=config,
+            audit_recorder=audit_recorder,
         )
     )
     set_trainable_phase(model, "finetune")
@@ -1201,10 +1468,13 @@ def train_final_task_model(
             criterion=criterion,
             x_train=x_train,
             y_train=y_train,
+            train_rows=train_rows,
             batch_size=batch_size,
             device=device,
             seed=seed + 1000,
             context=context,
+            config=config,
+            audit_recorder=audit_recorder,
         )
     )
     return model, history
@@ -1219,6 +1489,7 @@ def run_phase_with_validation(
     criterion: nn.Module,
     x_train: torch.Tensor,
     y_train: Sequence[str],
+    train_rows: pd.DataFrame | None,
     x_valid: torch.Tensor,
     y_valid: Sequence[str],
     batch_size: int,
@@ -1226,6 +1497,8 @@ def run_phase_with_validation(
     seed: int,
     patience: int,
     context: dict[str, int],
+    config: ResNet18Config,
+    audit_recorder: AugmentationAuditRecorder | None = None,
 ) -> tuple[nn.Module, list[dict[str, object]], dict[str, object]]:
     """Run one phase with validation early stopping."""
 
@@ -1235,7 +1508,21 @@ def run_phase_with_validation(
     wait = 0
     history: list[dict[str, object]] = []
     for epoch in range(1, max_epochs + 1):
-        train_loss = train_one_epoch(model, x_train, y_train, optimizer, criterion, batch_size, device, seed + epoch)
+        train_loss = train_one_epoch(
+            model,
+            x_train,
+            y_train,
+            optimizer,
+            criterion,
+            batch_size,
+            device,
+            seed + epoch,
+            train_rows=train_rows,
+            config=config,
+            context=context,
+            epoch=epoch,
+            audit_recorder=audit_recorder,
+        )
         valid_loss, valid_prob = evaluate_loss_and_prob(model, x_valid, y_valid, criterion, batch_size, device)
         valid_pred = np.where(valid_prob >= THRESHOLD, "PD", "H")
         macro_f1 = float(f1_score(y_valid, valid_pred, labels=list(LABELS), average="macro", zero_division=0))
@@ -1274,16 +1561,33 @@ def run_fixed_epochs(
     criterion: nn.Module,
     x_train: torch.Tensor,
     y_train: Sequence[str],
+    train_rows: pd.DataFrame | None,
     batch_size: int,
     device: torch.device,
     seed: int,
     context: dict[str, int],
+    config: ResNet18Config,
+    audit_recorder: AugmentationAuditRecorder | None = None,
 ) -> list[dict[str, object]]:
     """Run final outer training for a fixed number of epochs."""
 
     history: list[dict[str, object]] = []
     for epoch in range(1, epochs + 1):
-        train_loss = train_one_epoch(model, x_train, y_train, optimizer, criterion, batch_size, device, seed + epoch)
+        train_loss = train_one_epoch(
+            model,
+            x_train,
+            y_train,
+            optimizer,
+            criterion,
+            batch_size,
+            device,
+            seed + epoch,
+            train_rows=train_rows,
+            config=config,
+            context=context,
+            epoch=epoch,
+            audit_recorder=audit_recorder,
+        )
         history.append(
             {
                 **context,
@@ -1309,11 +1613,25 @@ def train_one_epoch(
     batch_size: int,
     device: torch.device,
     seed: int,
+    *,
+    train_rows: pd.DataFrame | None = None,
+    config: ResNet18Config | None = None,
+    context: dict[str, int] | None = None,
+    epoch: int = 1,
+    audit_recorder: AugmentationAuditRecorder | None = None,
 ) -> float:
     """Train one epoch and return mean loss."""
 
     model.train()
-    loader = make_loader(x_train, y_train, batch_size=batch_size, shuffle=True, seed=seed, device=device)
+    epoch_tensors = training_epoch_tensors(
+        x_train,
+        train_rows=train_rows,
+        config=config,
+        context=context or {},
+        epoch=epoch,
+        audit_recorder=audit_recorder,
+    )
+    loader = make_loader(epoch_tensors, y_train, batch_size=batch_size, shuffle=True, seed=seed, device=device)
     losses: list[float] = []
     for x_batch, y_batch, _subjects in loader:
         x_batch = x_batch.to(device, non_blocking=True)
@@ -1325,6 +1643,63 @@ def train_one_epoch(
         optimizer.step()
         losses.append(float(loss.detach().cpu()))
     return float(np.mean(losses)) if losses else 0.0
+
+
+def training_epoch_tensors(
+    x_train: torch.Tensor,
+    *,
+    train_rows: pd.DataFrame | None,
+    config: ResNet18Config | None,
+    context: dict[str, int],
+    epoch: int,
+    audit_recorder: AugmentationAuditRecorder | None,
+) -> torch.Tensor:
+    """Return deterministic or train-only augmented tensors for one epoch."""
+
+    if config is None or config.augmentation != "safe-translation":
+        return x_train
+    if train_rows is None:
+        raise ValueError("Safe translation training requires sample rows with image paths.")
+    augmenter = SafeRandomCanvasTranslation(
+        max_shift_x=config.max_shift_pixels,
+        max_shift_y=config.max_shift_pixels,
+        probability=config.translation_probability,
+    )
+    tensors: list[torch.Tensor] = []
+    repeat = int(context.get("repeat", 0))
+    outer_fold = int(context.get("outer_fold", 0))
+    inner_fold = int(context.get("inner_fold", 0))
+    task_id = int(context.get("task_id", 0))
+    for access_counter, row in enumerate(train_rows.itertuples(index=False), start=1):
+        subject_id = str(getattr(row, "subject_id"))
+        seed = safe_translation_seed(
+            base_seed=config.random_seed,
+            repeat=repeat,
+            outer_fold=outer_fold,
+            inner_fold=inner_fold,
+            task_id=task_id,
+            epoch=epoch,
+            subject_id=subject_id,
+            sample_access_counter=access_counter,
+        )
+        image_path = Path(str(getattr(row, "image_path")))
+        with Image.open(image_path) as image:
+            result = augmenter(image, seed=seed)
+        tensors.append(deterministic_transform(result.image))
+        if audit_recorder is not None:
+            audit_recorder.maybe_record(
+                {
+                    "repeat": repeat,
+                    "outer_fold": outer_fold,
+                    "inner_fold": inner_fold,
+                    "task_id": task_id,
+                    "epoch": epoch,
+                    "subject_id": subject_id,
+                    "source_image": str(image_path),
+                    **result.audit,
+                }
+            )
+    return torch.stack(tensors).to(torch.float32)
 
 
 @torch.no_grad()
@@ -1419,6 +1794,7 @@ def save_compact_checkpoint(
     *,
     model: nn.Module,
     dirs: OutputDirs,
+    config: ResNet18Config,
     repeat: int,
     outer_fold: int,
     task_id: int,
@@ -1433,9 +1809,11 @@ def save_compact_checkpoint(
     """Save a compact reproducible checkpoint for one outer task model."""
 
     checkpoint = {
-        "issue": ISSUE_ID,
+        "issue": config.github_issue,
         "architecture": "resnet18",
         "weights_enum": WEIGHTS_ENUM,
+        "augmentation": config.augmentation,
+        "augmentation_specification": safe_translation_specification(config) if config.augmentation == "safe-translation" else None,
         "model_state_dict_trainable": trainable_state_dict(model),
         "class_index": {"H": 0, "PD": 1},
         "repeat": repeat,
@@ -1491,6 +1869,8 @@ def fuse_split_predictions(
     rows: Sequence[dict[str, object]],
     weights: dict[int, float],
     split: dict[str, object],
+    *,
+    method_name: str = METHOD_NAME,
 ) -> list[dict[str, object]]:
     """Fuse task predictions for one outer split."""
 
@@ -1516,7 +1896,7 @@ def fuse_split_predictions(
                 "tasks_used": " ".join(str(task) for task in present_tasks),
                 "missing_tasks": " ".join(str(task) for task in sorted(set(FIXED_TASKS) - set(present_tasks))),
                 "task_weights": weights_to_text(normalized),
-                "method": METHOD_NAME,
+                "method": method_name,
             }
         )
     return fused
@@ -1813,6 +2193,100 @@ def compare_with_handcrafted_baseline(
     }
 
 
+def compare_with_no_augmentation_baseline(
+    *,
+    task_aggregated: Sequence[dict[str, object]],
+    subject_aggregated: Sequence[dict[str, object]],
+    config: ResNet18Config,
+) -> dict[str, Any]:
+    """Run paired comparison against the direct ResNet-18 no-augmentation experiment."""
+
+    baseline_root = Path(config.output_root) / "metrics" / "minimap_v2_resnet18"
+    baseline_ensemble = normalize_prediction_subject_ids(
+        pd.read_csv(baseline_root / "subject_aggregated_predictions.csv")
+    )
+    baseline_tasks = normalize_prediction_subject_ids(
+        pd.read_csv(baseline_root / "task_aggregated_predictions.csv")
+    )
+    augmented_ensemble = normalize_prediction_subject_ids(pd.DataFrame(subject_aggregated))
+    augmented_tasks = normalize_prediction_subject_ids(pd.DataFrame(task_aggregated))
+    if set(augmented_ensemble["subject_id"]) != set(baseline_ensemble["subject_id"]):
+        return {
+            "comparisons": [],
+            "unit": "subject",
+            "method": "paired bootstrap, paired permutation, exact McNemar, Holm-Bonferroni",
+            "status": "skipped_partial_or_mismatched_subject_set",
+            "baseline": "minimap_v2_resnet18",
+            "augmented": config.output_namespace,
+            "augmented_subjects": int(augmented_ensemble["subject_id"].nunique()),
+            "baseline_subjects": int(baseline_ensemble["subject_id"].nunique()),
+        }
+    validate_baseline_alignment(augmented_ensemble, baseline_ensemble)
+    pairs = [
+        ("task_1", augmented_tasks[augmented_tasks["task_id"] == 1], baseline_tasks[baseline_tasks["task_id"] == 1]),
+        ("task_3", augmented_tasks[augmented_tasks["task_id"] == 3], baseline_tasks[baseline_tasks["task_id"] == 3]),
+        ("task_7", augmented_tasks[augmented_tasks["task_id"] == 7], baseline_tasks[baseline_tasks["task_id"] == 7]),
+        ("weighted_ensemble", augmented_ensemble, baseline_ensemble),
+    ]
+    n_bootstrap = 250 if config.mode == "smoke" else 10000
+    n_perm = 500 if config.mode == "smoke" else 5000
+    comparisons: list[dict[str, object]] = []
+    p_values: list[float] = []
+    for name, augmented, base in pairs:
+        aligned = align_prediction_frames(augmented, base)
+        metric_deltas: dict[str, object] = {}
+        for metric in ("macro_f1", "balanced_accuracy", "pd_recall", "h_recall", "mcc", "roc_auc"):
+            ci = paired_difference_ci(
+                aligned["true_label_cnn"],
+                aligned["final_prediction_cnn"],
+                aligned["final_prediction_base"],
+                probabilities_a=aligned["mean_probability_cnn"],
+                probabilities_b=aligned["mean_probability_base"],
+                metric=metric,
+                n_bootstrap=n_bootstrap,
+                seed=42,
+            )
+            metric_deltas[f"delta_{metric}"] = ci.estimate
+            metric_deltas[f"delta_{metric}_ci_low"] = ci.ci_low
+            metric_deltas[f"delta_{metric}_ci_high"] = ci.ci_high
+        p_perm = paired_permutation_test(
+            aligned["true_label_cnn"],
+            aligned["final_prediction_cnn"],
+            aligned["final_prediction_base"],
+            metric="macro_f1",
+            n_permutations=n_perm,
+            seed=42,
+        )
+        p_values.append(p_perm)
+        comparisons.append(
+            {
+                "comparison": f"augmented_{name}_vs_non_augmented_{name}",
+                "n_subjects": int(len(aligned)),
+                **metric_deltas,
+                "permutation_p": p_perm,
+                "mcnemar_p": exact_mcnemar_pvalue(
+                    aligned["true_label_cnn"],
+                    aligned["final_prediction_cnn"],
+                    aligned["final_prediction_base"],
+                ),
+            }
+        )
+    adjusted = holm_bonferroni(p_values)
+    for row, adjusted_p in zip(comparisons, adjusted, strict=False):
+        row["holm_adjusted_p"] = adjusted_p
+        row["supports_augmentation_improvement"] = (
+            float(row["delta_macro_f1_ci_low"]) > 0 and float(adjusted_p) < 0.05
+        )
+    return {
+        "comparisons": comparisons,
+        "unit": "subject",
+        "method": "paired bootstrap, paired permutation, exact McNemar, Holm-Bonferroni",
+        "status": "completed",
+        "baseline": "minimap_v2_resnet18",
+        "augmented": config.output_namespace,
+    }
+
+
 def normalize_prediction_subject_ids(frame: pd.DataFrame) -> pd.DataFrame:
     """Normalize prediction frame subject IDs to five-digit strings."""
 
@@ -1882,6 +2356,89 @@ def save_resize_examples(samples: Sequence[ResNetSample], transform_manifest: di
         axes[row, 1].set_title("224x224 bilinear")
         axes[row, 0].axis("off")
         axes[row, 1].axis("off")
+    fig.tight_layout()
+    fig.savefig(path, bbox_inches="tight")
+    plt.close(fig)
+
+
+def save_augmentation_examples(
+    samples: Sequence[ResNetSample],
+    config: ResNet18Config,
+    audit_rows: Sequence[dict[str, object]],
+    path: Path,
+) -> None:
+    """Save original, translated, and final-resized augmentation examples."""
+
+    del config
+    sample_by_path = {str(sample.image_path): sample for sample in samples}
+    selected = list(audit_rows[:12])
+    ensure_directory(path.parent)
+    if not selected:
+        fig, axis = plt.subplots(figsize=(6, 3), dpi=150)
+        axis.text(0.5, 0.5, "No augmentation audit rows", ha="center", va="center")
+        axis.axis("off")
+        fig.savefig(path, bbox_inches="tight")
+        plt.close(fig)
+        return
+    fig, axes = plt.subplots(len(selected), 3, figsize=(8, 2.5 * len(selected)), dpi=150)
+    if len(selected) == 1:
+        axes = np.asarray([axes])
+    for row_index, row in enumerate(selected):
+        image_path = str(row["source_image"])
+        sample = sample_by_path.get(image_path)
+        with Image.open(image_path) as image:
+            original = image.convert("RGB")
+            translated = Image.fromarray(
+                translate_canvas_integer(
+                    np.asarray(original, dtype=np.uint8),
+                    dx=int(row["dx"]),
+                    dy=int(row["dy"]),
+                ),
+                mode="RGB",
+            )
+            resized = translated.resize((224, 224), resample=Image.Resampling.BILINEAR)
+        panels = [(original, "original 512"), (translated, "translated 512"), (resized, "final 224")]
+        for col, (panel, title) in enumerate(panels):
+            axes[row_index, col].imshow(panel)
+            axes[row_index, col].axis("off")
+            subtitle = title
+            if col == 0:
+                label = sample.label if sample else ""
+                subtitle = (
+                    f"task {row['task_id']} subject {row['subject_id']} {label}\n"
+                    f"fg {row['foreground_pixels_before']}"
+                )
+            if col == 1:
+                subtitle = f"dx {row['dx']} dy {row['dy']}\nfg {row['foreground_pixels_after']}"
+            axes[row_index, col].set_title(subtitle, fontsize=8)
+    fig.tight_layout()
+    fig.savefig(path, bbox_inches="tight")
+    plt.close(fig)
+
+
+def make_translation_distribution(audit_rows: Sequence[dict[str, object]], path: Path) -> None:
+    """Save dx/dy distribution audit figure."""
+
+    ensure_directory(path.parent)
+    df = pd.DataFrame(audit_rows)
+    fig, axes = plt.subplots(2, 2, figsize=(8, 6), dpi=150)
+    if df.empty:
+        for axis in axes.ravel():
+            axis.text(0.5, 0.5, "No audit rows", ha="center", va="center")
+            axis.axis("off")
+    else:
+        axes[0, 0].hist(df["dx"].astype(int), bins=np.arange(-16.5, 17.5, 1), color="#4c78a8")
+        axes[0, 0].set_title("dx distribution")
+        axes[0, 1].hist(df["dy"].astype(int), bins=np.arange(-16.5, 17.5, 1), color="#f58518")
+        axes[0, 1].set_title("dy distribution")
+        applied = df["applied"].astype(bool)
+        identity = (df["dx"].astype(int) == 0) & (df["dy"].astype(int) == 0)
+        axes[1, 0].bar(["applied", "identity"], [float(applied.mean()), float(identity.mean())], color=["#54a24b", "#b279a2"])
+        axes[1, 0].set_ylim(0, 1)
+        axes[1, 0].set_title("augmentation proportions")
+        task_counts = df.groupby("task_id").size()
+        axes[1, 1].bar([str(index) for index in task_counts.index], task_counts.values, color="#e45756")
+        axes[1, 1].set_title("audit samples by task")
     fig.tight_layout()
     fig.savefig(path, bbox_inches="tight")
     plt.close(fig)
@@ -2079,21 +2636,22 @@ def build_manifest(
     class_weight_rows: Sequence[dict[str, object]],
     seed_rows: Sequence[dict[str, object]],
     start_time: float,
+    augmentation_audit: Sequence[dict[str, object]] | None = None,
 ) -> dict[str, Any]:
     """Build run manifest."""
 
     weights = ResNet18_Weights.IMAGENET1K_V1
     weights_checksum = pretrained_weights_checksum(weights)
     return {
-        "github_issue": ISSUE_ID,
-        "issue_url": ISSUE_URL,
+        "github_issue": config.github_issue,
+        "issue_url": config.issue_url,
         "branch": git_output(["branch", "--show-current"]),
         "commit": git_output(["rev-parse", "HEAD"]),
         "created_at": datetime.now().astimezone().isoformat(timespec="seconds"),
         "command": " ".join(sys.argv),
         "encoding_version": ENCODING_VERSION,
         "architecture": "resnet18",
-        "scientific_name": METHOD_NAME,
+        "scientific_name": config.method_name,
         "pretrained_weights_enum": WEIGHTS_ENUM,
         "pretrained_weights_checksum": weights_checksum,
         "torch": torch.__version__,
@@ -2117,7 +2675,13 @@ def build_manifest(
         "outer_split_raw_sha256": split_validation.raw_file_sha256,
         "seeds": list(seed_rows),
         "transform_specification": transform_manifest["transform"],
-        "no_augmentation": True,
+        "train_augmentation_specification": (
+            safe_translation_specification(config) if config.augmentation == "safe-translation" else None
+        ),
+        "no_augmentation": config.augmentation == "none",
+        "augmentation": config.augmentation,
+        "augmentation_train_only": config.augmentation == "safe-translation",
+        "augmentation_audit_rows": len(augmentation_audit or []),
         "manual_descriptors": False,
         "dynamic_attributes": False,
         "demographic_attributes": False,
@@ -2139,26 +2703,64 @@ def write_reports(
     confidence_intervals: Sequence[dict[str, object]],
     comparison: dict[str, Any],
     manifest: dict[str, Any],
+    no_aug_comparison: dict[str, Any] | None = None,
+    augmentation_audit: Sequence[dict[str, object]] | None = None,
     dirs: OutputDirs,
 ) -> None:
     """Write reports."""
 
-    save_markdown(readme_report(dataset_summary, final_metrics, split_validation), dirs.reports / "README.md")
-    save_markdown(ieee_report(dataset_summary, final_metrics, confidence_intervals, comparison, manifest), dirs.reports / "ieee_resnet18_direct_minimap_v2_report.md")
+    save_markdown(
+        readme_report(dataset_summary, final_metrics, split_validation, issue=str(manifest.get("github_issue", ISSUE_ID))),
+        dirs.reports / "README.md",
+    )
+    if manifest.get("augmentation") == "safe-translation":
+        save_markdown(augmentation_method_report(manifest), dirs.reports / "augmentation_method.md")
+        save_markdown(augmentation_audit_report(augmentation_audit or []), dirs.reports / "augmentation_audit.md")
+        save_markdown(per_task_analysis_report(final_metrics, confidence_intervals), dirs.reports / "per_task_analysis.md")
+        save_markdown(ensemble_analysis_report(final_metrics, confidence_intervals), dirs.reports / "ensemble_analysis.md")
+        if no_aug_comparison is not None:
+            save_markdown(no_augmentation_comparison_report(no_aug_comparison), dirs.reports / "comparison_with_no_augmentation.md")
+        save_markdown(
+            ieee_safe_augmentation_report(
+                dataset_summary,
+                final_metrics,
+                confidence_intervals,
+                comparison,
+                no_aug_comparison,
+                manifest,
+                augmentation_audit or [],
+            ),
+            dirs.reports / "ieee_resnet18_safe_augmentation_report.md",
+        )
+    else:
+        save_markdown(
+            ieee_report(dataset_summary, final_metrics, confidence_intervals, comparison, manifest),
+            dirs.reports / "ieee_resnet18_direct_minimap_v2_report.md",
+        )
     save_markdown(execution_summary(dataset_summary, final_metrics, manifest), dirs.reports / "execution_summary.md")
 
 
-def readme_report(dataset_summary: dict[str, Any], final_metrics: dict[str, dict[str, Any]], split_validation: SplitValidation) -> str:
+def readme_report(
+    dataset_summary: dict[str, Any],
+    final_metrics: dict[str, dict[str, Any]],
+    split_validation: SplitValidation,
+    *,
+    issue: str = ISSUE_ID,
+) -> str:
     """Render README."""
 
     ensemble = final_metrics["resnet18_weighted_ensemble"]
+    augmentation_sentence = (
+        "SafeRandomCanvasTranslation is applied only to training images."
+        if dataset_summary.get("augmentation_used")
+        else "No manual descriptors, dynamic attributes, demographic variables, or data augmentation are used."
+    )
     return f"""# ResNet-18 Direct Minimap V2
 
-GitHub issue: {ISSUE_ID}
+GitHub issue: {issue}
 
 This namespace evaluates pretrained ResNet-18 directly on Minimap V2 PNG pixels.
-No manual descriptors, dynamic attributes, demographic variables, or data
-augmentation are used.
+{augmentation_sentence}
 
 ## Dataset
 
@@ -2340,13 +2942,242 @@ def comparison_report(payload: dict[str, Any]) -> str:
     return "\n".join(lines)
 
 
+def no_augmentation_comparison_report(payload: dict[str, Any]) -> str:
+    """Render no-augmentation comparison report."""
+
+    lines = [
+        "# Comparison With Non-Augmented ResNet-18",
+        "",
+        "| Comparison | N | Delta Macro F1 | 95% CI | Delta Bal Acc | Delta PD Recall | Delta ROC AUC | Permutation p | McNemar p | Holm p | Supports improvement |",
+        "|---|---:|---:|---|---:|---:|---:|---:|---:|---:|---|",
+    ]
+    for row in payload.get("comparisons", []):
+        lines.append(
+            "| {comparison} | {n_subjects} | {delta_macro_f1:.4f} | [{delta_macro_f1_ci_low:.4f}, {delta_macro_f1_ci_high:.4f}] | {delta_balanced_accuracy:.4f} | {delta_pd_recall:.4f} | {delta_roc_auc:.4f} | {permutation_p:.4f} | {mcnemar_p:.4f} | {holm_adjusted_p:.4f} | {supports_augmentation_improvement} |".format(**row)
+        )
+    return "\n".join(lines)
+
+
+def augmentation_method_report(manifest: dict[str, Any]) -> str:
+    """Render the safe translation method report."""
+
+    spec = manifest.get("train_augmentation_specification") or {}
+    return f"""# Safe Random Canvas Translation
+
+Only train images receive SafeRandomCanvasTranslation. Validation, outer test,
+and inference use the deterministic resize pipeline from the non-augmented
+ResNet-18 experiment.
+
+- Probability: {spec.get('probability')}
+- Maximum x shift: {spec.get('max_shift_x')} pixels
+- Maximum y shift: {spec.get('max_shift_y')} pixels
+- Fill: {spec.get('fill')}
+- Translation interpolation: {spec.get('interpolation_during_translation')}
+- Foreground clipping: {spec.get('foreground_clipping')}
+- Seed formula: `{spec.get('seed_formula')}`
+
+Forbidden augmentations such as rotation, scaling, flips, crops, color changes,
+blur, erasing, MixUp, and CutMix are not used.
+"""
+
+
+def augmentation_audit_report(rows: Sequence[dict[str, object]]) -> str:
+    """Render augmentation audit report."""
+
+    total = len(rows)
+    translated = sum(1 for row in rows if bool(row.get("applied")) and (int(row.get("dx", 0)) != 0 or int(row.get("dy", 0)) != 0))
+    identity = sum(1 for row in rows if int(row.get("dx", 0)) == 0 and int(row.get("dy", 0)) == 0)
+    clipped = sum(1 for row in rows if bool(row.get("clipping_detected")))
+    foreground_failures = sum(
+        1
+        for row in rows
+        if int(row.get("foreground_pixels_before", 0)) != int(row.get("foreground_pixels_after", 0))
+    )
+    return f"""# Augmentation Audit
+
+- Samples audited: {total}
+- Translated samples: {translated}
+- Identity samples: {identity}
+- Clipped samples: {clipped}
+- Foreground preservation failures: {foreground_failures}
+
+The audit records bounding boxes, foreground counts, shifts, source checksums,
+and augmented checksums for a bounded sample of training-time transformations.
+"""
+
+
+def per_task_analysis_report(
+    final_metrics: dict[str, dict[str, Any]],
+    confidence_intervals: Sequence[dict[str, object]],
+) -> str:
+    """Render per-task metric report."""
+
+    ci = ci_lookup(confidence_intervals)
+    lines = [
+        "# Per-Task Analysis",
+        "",
+        "| Task | Macro F1 | 95% CI | Balanced Accuracy | PD Recall | H Recall | MCC | ROC AUC |",
+        "|---:|---:|---|---:|---:|---:|---:|---:|",
+    ]
+    for task_id in FIXED_TASKS:
+        method = f"resnet18_task_{task_id}"
+        metrics = final_metrics[method]
+        lines.append(
+            f"| {task_id} | {metrics['macro_f1']:.4f} | {format_ci(ci.get((method, 'macro_f1')))} | {metrics['balanced_accuracy']:.4f} | {metrics['pd_recall']:.4f} | {metrics['h_recall']:.4f} | {metrics['mcc']:.4f} | {metrics['roc_auc']:.4f} |"
+        )
+    return "\n".join(lines)
+
+
+def ensemble_analysis_report(
+    final_metrics: dict[str, dict[str, Any]],
+    confidence_intervals: Sequence[dict[str, object]],
+) -> str:
+    """Render ensemble metric report."""
+
+    ci = ci_lookup(confidence_intervals)
+    metrics = final_metrics["resnet18_weighted_ensemble"]
+    return f"""# Ensemble Analysis
+
+| Method | Macro F1 | 95% CI | Balanced Accuracy | PD Recall | H Recall | MCC | ROC AUC | PR AUC |
+|---|---:|---|---:|---:|---:|---:|---:|---:|
+| Weighted ensemble | {metrics['macro_f1']:.4f} | {format_ci(ci.get(('resnet18_weighted_ensemble', 'macro_f1')))} | {metrics['balanced_accuracy']:.4f} | {metrics['pd_recall']:.4f} | {metrics['h_recall']:.4f} | {metrics['mcc']:.4f} | {metrics['roc_auc']:.4f} | {metrics['pr_auc']:.4f} |
+"""
+
+
+def ieee_safe_augmentation_report(
+    dataset_summary: dict[str, Any],
+    final_metrics: dict[str, dict[str, Any]],
+    confidence_intervals: Sequence[dict[str, object]],
+    handcrafted_comparison: dict[str, Any],
+    no_aug_comparison: dict[str, Any] | None,
+    manifest: dict[str, Any],
+    augmentation_audit: Sequence[dict[str, object]],
+) -> str:
+    """Render the safe augmentation scientific report."""
+
+    del handcrafted_comparison
+    ci = ci_lookup(confidence_intervals)
+    ensemble = final_metrics["resnet18_weighted_ensemble"]
+    rows = []
+    for task_id in FIXED_TASKS:
+        method = f"resnet18_task_{task_id}"
+        metrics = final_metrics[method]
+        rows.append(
+            f"| Augmented ResNet-18 task {task_id} | {metrics['macro_f1']:.4f} | {format_ci(ci.get((method, 'macro_f1')))} | {metrics['balanced_accuracy']:.4f} | {metrics['pd_recall']:.4f} | {metrics['h_recall']:.4f} | {metrics['mcc']:.4f} | {metrics['roc_auc']:.4f} |"
+        )
+    rows.append(
+        f"| Augmented weighted ensemble | {ensemble['macro_f1']:.4f} | {format_ci(ci.get(('resnet18_weighted_ensemble', 'macro_f1')))} | {ensemble['balanced_accuracy']:.4f} | {ensemble['pd_recall']:.4f} | {ensemble['h_recall']:.4f} | {ensemble['mcc']:.4f} | {ensemble['roc_auc']:.4f} |"
+    )
+    audit_text = augmentation_audit_report(augmentation_audit)
+    no_aug_status = "stored in comparison_with_no_augmentation.json" if no_aug_comparison else "not available"
+    return f"""# IEEE ResNet-18 Safe Augmentation Report
+
+## Motivation
+
+The non-augmented ResNet-18 baseline showed low PD recall. This experiment tests
+whether conservative position-only augmentation reduces dependence on absolute
+stroke location.
+
+## Minimap Encoding V2
+
+Only Minimap Encoding V2 PNG pixels are used.
+
+## Direct CNN Classification
+
+The CNN receives RGB pixels only. No manual descriptor, dynamic attribute, or
+demographic variable is used.
+
+## Previous Non-Augmented Baseline
+
+The comparator is the existing `minimap_v2_resnet18` experiment with the same
+splits, architecture, optimizer, loss, class weighting, threshold, and ensemble.
+
+## Semantic Constraints on Data Augmentation
+
+The RGB channels are semantic. Rotation, scaling, blur, color changes, crops,
+flips, erasing, MixUp, CutMix, and other augmentations are excluded.
+
+## Safe Random Canvas Translation
+
+The only train-time augmentation is SafeRandomCanvasTranslation on the 512 x 512
+canvas before resize. The fixed probability is 0.80 and the maximum shift is
+16 pixels horizontally and vertically.
+
+## Preservation of RGB and Stroke Width
+
+Translation uses integer pixel copying with white fill and no interpolation.
+Foreground clipping is forbidden, so RGB values, pen-up lines, and stroke width
+at 512 x 512 are preserved.
+
+## Experimental Protocol
+
+Tasks 1, 3, and 7 use task-specific ResNet-18 models. Inner folds determine
+epochs and task weights. Outer test subjects do not affect training decisions.
+Validation and test transforms are deterministic and receive no augmentation.
+
+## Task-Specific Results
+
+| Method | Macro F1 | 95% CI | Balanced Accuracy | PD Recall | H Recall | MCC | ROC AUC |
+|---|---:|---|---:|---:|---:|---:|---:|
+{chr(10).join(rows)}
+
+## Weighted Ensemble
+
+The ensemble uses reliability weights computed as max(inner Macro F1 - 0.5,
+0.01), normalized across available tasks.
+
+## Comparison with No Augmentation
+
+Paired results are {no_aug_status}. No improvement is claimed unless the paired
+CI excludes zero and the Holm-adjusted p-value supports it.
+
+## Comparison with Handcrafted Descriptors
+
+The augmented ensemble is also compared against LPQ RGB plus visual
+geometry/stroke-width predictions using paired subject-level tests.
+
+## Confidence Intervals
+
+Scientific runs use 10,000 subject-level bootstrap resamplings.
+
+## Statistical Analysis
+
+Paired bootstrap, paired permutation tests, exact McNemar tests, and
+Holm-Bonferroni correction are used.
+
+## Discussion
+
+Only position augmentation was evaluated. The method avoids semantic channel
+changes but cannot remove the overfitting risk from a small cohort.
+
+## Threats to Validity
+
+Only {dataset_summary['subjects']} subjects are available. Tasks were selected
+before this issue, and external validation remains necessary.
+
+## Reproducibility
+
+Split checksum: `{manifest['outer_split_checksum']}`. Augmentation seed formula:
+`{(manifest.get('train_augmentation_specification') or {}).get('seed_formula')}`.
+
+## Conclusions
+
+This experiment isolates the effect of safe canvas translation under the same
+direct ResNet-18 Minimap V2 evaluation protocol.
+
+## Audit Summary
+
+{audit_text}
+"""
+
+
 def execution_summary(dataset_summary: dict[str, Any], final_metrics: dict[str, dict[str, Any]], manifest: dict[str, Any]) -> str:
     """Render execution summary."""
 
     ensemble = final_metrics["resnet18_weighted_ensemble"]
     return f"""# Execution Summary
 
-- GitHub issue: {ISSUE_ID}
+- GitHub issue: {manifest.get('github_issue')}
 - Subjects: {dataset_summary['subjects']}
 - ResNet-18 ensemble Macro F1: {ensemble['macro_f1']:.4f}
 - ResNet-18 ensemble balanced accuracy: {ensemble['balanced_accuracy']:.4f}

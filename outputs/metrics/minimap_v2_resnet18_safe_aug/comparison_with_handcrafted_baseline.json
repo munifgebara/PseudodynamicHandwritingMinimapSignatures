@@ -1,0 +1,83 @@
+{
+  "comparisons": [
+    {
+      "comparison": "resnet18_task_1_vs_handcrafted_task_1",
+      "delta_balanced_accuracy": -0.125,
+      "delta_balanced_accuracy_ci_high": 0.0,
+      "delta_balanced_accuracy_ci_low": -0.24440154440154438,
+      "delta_macro_f1": -0.17109298928919192,
+      "delta_macro_f1_ci_high": -0.025675792561575338,
+      "delta_macro_f1_ci_low": -0.31711195787905977,
+      "delta_roc_auc": -0.1597222222222222,
+      "delta_roc_auc_ci_high": -0.028121175699300713,
+      "delta_roc_auc_ci_low": -0.29420849420849426,
+      "holm_adjusted_p": 0.09898020395920817,
+      "mcnemar_p": 0.10775214433670044,
+      "n_subjects": 72,
+      "permutation_p": 0.032993401319736056,
+      "supports_cnn_superiority": false
+    },
+    {
+      "comparison": "resnet18_task_3_vs_handcrafted_task_3",
+      "delta_balanced_accuracy": -0.08250355618776661,
+      "delta_balanced_accuracy_ci_high": 0.058760683760683774,
+      "delta_balanced_accuracy_ci_low": -0.2240398293029871,
+      "delta_macro_f1": -0.10322855690861266,
+      "delta_macro_f1_ci_high": 0.046427698302413827,
+      "delta_macro_f1_ci_low": -0.25257136878367586,
+      "delta_roc_auc": -0.041963015647226154,
+      "delta_roc_auc_ci_high": 0.12518226728753035,
+      "delta_roc_auc_ci_low": -0.216217702306412,
+      "holm_adjusted_p": 0.38392321535692864,
+      "mcnemar_p": 0.37708558747544885,
+      "n_subjects": 75,
+      "permutation_p": 0.19196160767846432,
+      "supports_cnn_superiority": false
+    },
+    {
+      "comparison": "resnet18_task_7_vs_handcrafted_task_7",
+      "delta_balanced_accuracy": 0.00035561877667134034,
+      "delta_balanced_accuracy_ci_high": 0.17211948790896164,
+      "delta_balanced_accuracy_ci_low": -0.17155425219941345,
+      "delta_macro_f1": -0.00037004091798609196,
+      "delta_macro_f1_ci_high": 0.17142990966360525,
+      "delta_macro_f1_ci_low": -0.1710477238432815,
+      "delta_roc_auc": 0.023470839260312848,
+      "delta_roc_auc_ci_high": 0.2144154022443493,
+      "delta_roc_auc_ci_low": -0.1707901534027987,
+      "holm_adjusted_p": 1.0,
+      "mcnemar_p": 1.0,
+      "n_subjects": 75,
+      "permutation_p": 1.0,
+      "supports_cnn_superiority": false
+    },
+    {
+      "comparison": "resnet18_weighted_ensemble_vs_handcrafted_weighted_ensemble",
+      "delta_balanced_accuracy": -0.16145092460881938,
+      "delta_balanced_accuracy_ci_high": -0.04985007496251881,
+      "delta_balanced_accuracy_ci_low": -0.2765440584944257,
+      "delta_macro_f1": -0.17202555509007134,
+      "delta_macro_f1_ci_high": -0.053799436656219744,
+      "delta_macro_f1_ci_low": -0.29362367511755,
+      "delta_roc_auc": -0.15504978662873414,
+      "delta_roc_auc_ci_high": -0.013532282282282322,
+      "delta_roc_auc_ci_low": -0.29643250863645604,
+      "holm_adjusted_p": 0.03999200159968006,
+      "mcnemar_p": 0.01690053939819336,
+      "n_subjects": 75,
+      "permutation_p": 0.009998000399920015,
+      "supports_cnn_superiority": false
+    }
+  ],
+  "handcrafted_reference": {
+    "balanced_accuracy": 0.7325746799,
+    "h_recall": 0.7894736842,
+    "macro_f1": 0.7321428571,
+    "mcc": 0.4684933955,
+    "pd_recall": 0.6756756757,
+    "roc_auc": 0.7574679943
+  },
+  "method": "paired bootstrap, paired permutation, exact McNemar, Holm-Bonferroni",
+  "status": "completed",
+  "unit": "subject"
+}

@@ -1,0 +1,13 @@
+{
+  "best": {
+    "finetune_best_epoch": 1,
+    "finetune_best_macro_f1": 0.6419437340153453,
+    "head_best_epoch": 6,
+    "head_best_macro_f1": 0.849624060150376
+  },
+  "inner_fold": 2,
+  "outer_fold": 2,
+  "repeat": 4,
+  "seed": 42144,
+  "task_id": 1
+}

@@ -1,0 +1,368 @@
+2026-07-13 20:34:42,879 INFO phase=setup issue=GH-22 mode=smoke device=cuda
+2026-07-13 20:34:43,182 INFO phase=data subjects=75 task_counts={'1': 72, '3': 75, '7': 75} corrupt=0
+2026-07-13 20:34:44,123 INFO phase=tensor_cache cache=created shape=(222, 3, 224, 224)
+2026-07-13 20:34:44,728 INFO phase=cv repeat=1/1 fold=1/1
+2026-07-13 20:34:47,143 INFO phase=inner repeat=1 fold=1 task=1 inner=1 best={'head_best_epoch': 1, 'finetune_best_epoch': 1, 'head_best_macro_f1': 0.43137254901960786, 'finetune_best_macro_f1': 0.45911047345767575}
+2026-07-13 20:34:49,041 INFO phase=inner repeat=1 fold=1 task=1 inner=2 best={'head_best_epoch': 1, 'finetune_best_epoch': 1, 'head_best_macro_f1': 0.41295546558704455, 'finetune_best_macro_f1': 0.3409090909090909}
+2026-07-13 20:34:50,847 INFO phase=inner repeat=1 fold=1 task=3 inner=1 best={'head_best_epoch': 1, 'finetune_best_epoch': 1, 'head_best_macro_f1': 0.48863636363636365, 'finetune_best_macro_f1': 0.4222222222222222}
+2026-07-13 20:34:52,705 INFO phase=inner repeat=1 fold=1 task=3 inner=2 best={'head_best_epoch': 1, 'finetune_best_epoch': 1, 'head_best_macro_f1': 0.4258373205741627, 'finetune_best_macro_f1': 0.3333333333333333}
+2026-07-13 20:34:54,611 INFO phase=inner repeat=1 fold=1 task=7 inner=1 best={'head_best_epoch': 1, 'finetune_best_epoch': 1, 'head_best_macro_f1': 0.3650793650793651, 'finetune_best_macro_f1': 0.3181818181818182}
+2026-07-13 20:34:56,541 INFO phase=inner repeat=1 fold=1 task=7 inner=2 best={'head_best_epoch': 2, 'finetune_best_epoch': 2, 'head_best_macro_f1': 0.34857142857142853, 'finetune_best_macro_f1': 0.40070505287896596}
+2026-07-13 20:34:56,546 INFO phase=weights repeat=1 fold=1 scores={1: 0.3958333333333333, 3: 0.5165323701028064, 7: 0.442410588566601} weights={1: 0.27372984484332175, 3: 0.45254031031335645, 7: 0.27372984484332175}
+2026-07-13 20:34:58,617 INFO phase=outer_model repeat=1 fold=1 task=1 checkpoint=outputs\models\minimap_v2_resnet18_safe_aug\resnet18_repeat_1_fold_1_task_1.pt
+2026-07-13 20:35:00,337 INFO phase=outer_model repeat=1 fold=1 task=3 checkpoint=outputs\models\minimap_v2_resnet18_safe_aug\resnet18_repeat_1_fold_1_task_3.pt
+2026-07-13 20:35:03,786 INFO phase=outer_model repeat=1 fold=1 task=7 checkpoint=outputs\models\minimap_v2_resnet18_safe_aug\resnet18_repeat_1_fold_1_task_7.pt
+2026-07-13 20:35:13,747 INFO phase=complete duration_seconds=30.89
+2026-07-13 20:36:02,546 INFO phase=setup issue=GH-22 mode=moderate device=cuda
+2026-07-13 20:36:02,838 INFO phase=data subjects=75 task_counts={'1': 72, '3': 75, '7': 75} corrupt=0
+2026-07-13 20:36:02,843 INFO phase=tensor_cache cache=hit path=outputs\cache\minimap_v2_resnet18_safe_aug\image_tensors_270f17680e47f5b7.pt
+2026-07-13 20:36:03,465 INFO phase=cv repeat=1/5 fold=1/5
+2026-07-13 20:36:14,662 INFO phase=inner repeat=1 fold=1 task=1 inner=1 best={'head_best_epoch': 10, 'finetune_best_epoch': 3, 'head_best_macro_f1': 0.52, 'finetune_best_macro_f1': 0.6875}
+2026-07-13 20:36:25,570 INFO phase=inner repeat=1 fold=1 task=1 inner=2 best={'head_best_epoch': 5, 'finetune_best_epoch': 3, 'head_best_macro_f1': 0.4242424242424242, 'finetune_best_macro_f1': 0.6274509803921569}
+2026-07-13 20:36:38,571 INFO phase=inner repeat=1 fold=1 task=1 inner=3 best={'head_best_epoch': 5, 'finetune_best_epoch': 7, 'head_best_macro_f1': 0.7076923076923077, 'finetune_best_macro_f1': 0.7338935574229692}
+2026-07-13 20:36:47,846 INFO phase=inner repeat=1 fold=1 task=3 inner=1 best={'head_best_epoch': 1, 'finetune_best_epoch': 5, 'head_best_macro_f1': 0.3333333333333333, 'finetune_best_macro_f1': 0.45054945054945056}
+2026-07-13 20:36:58,795 INFO phase=inner repeat=1 fold=1 task=3 inner=2 best={'head_best_epoch': 4, 'finetune_best_epoch': 5, 'head_best_macro_f1': 0.5488721804511278, 'finetune_best_macro_f1': 0.6266666666666667}
+2026-07-13 20:37:06,951 INFO phase=inner repeat=1 fold=1 task=3 inner=3 best={'head_best_epoch': 2, 'finetune_best_epoch': 1, 'head_best_macro_f1': 0.6266666666666667, 'finetune_best_macro_f1': 0.5604395604395604}
+2026-07-13 20:37:18,470 INFO phase=inner repeat=1 fold=1 task=7 inner=1 best={'head_best_epoch': 7, 'finetune_best_epoch': 5, 'head_best_macro_f1': 0.6491228070175439, 'finetune_best_macro_f1': 0.7442455242966752}
+2026-07-13 20:37:28,805 INFO phase=inner repeat=1 fold=1 task=7 inner=2 best={'head_best_epoch': 1, 'finetune_best_epoch': 7, 'head_best_macro_f1': 0.5488721804511278, 'finetune_best_macro_f1': 0.4949494949494949}
+2026-07-13 20:37:36,846 INFO phase=inner repeat=1 fold=1 task=7 inner=3 best={'head_best_epoch': 3, 'finetune_best_epoch': 1, 'head_best_macro_f1': 0.6419437340153453, 'finetune_best_macro_f1': 0.5488721804511278}
+2026-07-13 20:37:36,850 INFO phase=weights repeat=1 fold=1 scores={1: 0.6715350223546945, 3: 0.5661846496106786, 7: 0.5498749652681301} weights={1: 0.5964472217033108, 3: 0.2301317237600022, 7: 0.173421054536687}
+2026-07-13 20:37:43,688 INFO phase=outer_model repeat=1 fold=1 task=1 checkpoint=outputs\models\minimap_v2_resnet18_safe_aug\resnet18_repeat_1_fold_1_task_1.pt
+2026-07-13 20:37:49,514 INFO phase=outer_model repeat=1 fold=1 task=3 checkpoint=outputs\models\minimap_v2_resnet18_safe_aug\resnet18_repeat_1_fold_1_task_3.pt
+2026-07-13 20:37:56,070 INFO phase=outer_model repeat=1 fold=1 task=7 checkpoint=outputs\models\minimap_v2_resnet18_safe_aug\resnet18_repeat_1_fold_1_task_7.pt
+2026-07-13 20:37:56,072 INFO phase=cv repeat=1/5 fold=2/5
+2026-07-13 20:38:08,317 INFO phase=inner repeat=1 fold=2 task=1 inner=1 best={'head_best_epoch': 5, 'finetune_best_epoch': 6, 'head_best_macro_f1': 0.4602272727272727, 'finetune_best_macro_f1': 0.6607142857142857}
+2026-07-13 20:38:20,175 INFO phase=inner repeat=1 fold=2 task=1 inner=2 best={'head_best_epoch': 6, 'finetune_best_epoch': 5, 'head_best_macro_f1': 0.6607142857142857, 'finetune_best_macro_f1': 0.6607142857142857}
+2026-07-13 20:38:29,407 INFO phase=inner repeat=1 fold=2 task=1 inner=3 best={'head_best_epoch': 5, 'finetune_best_epoch': 1, 'head_best_macro_f1': 0.6144927536231883, 'finetune_best_macro_f1': 0.4571428571428572}
+2026-07-13 20:38:38,481 INFO phase=inner repeat=1 fold=2 task=3 inner=1 best={'head_best_epoch': 6, 'finetune_best_epoch': 1, 'head_best_macro_f1': 0.44862155388471175, 'finetune_best_macro_f1': 0.4357366771159875}
+2026-07-13 20:38:47,507 INFO phase=inner repeat=1 fold=2 task=3 inner=2 best={'head_best_epoch': 7, 'finetune_best_epoch': 1, 'head_best_macro_f1': 0.6875, 'finetune_best_macro_f1': 0.5833333333333333}
+2026-07-13 20:38:59,911 INFO phase=inner repeat=1 fold=2 task=3 inner=3 best={'head_best_epoch': 5, 'finetune_best_epoch': 7, 'head_best_macro_f1': 0.5396419437340154, 'finetune_best_macro_f1': 0.6875}
+2026-07-13 20:39:08,938 INFO phase=inner repeat=1 fold=2 task=7 inner=1 best={'head_best_epoch': 9, 'finetune_best_epoch': 1, 'head_best_macro_f1': 0.6, 'finetune_best_macro_f1': 0.6491228070175439}
+2026-07-13 20:39:18,273 INFO phase=inner repeat=1 fold=2 task=7 inner=2 best={'head_best_epoch': 8, 'finetune_best_epoch': 1, 'head_best_macro_f1': 0.6875, 'finetune_best_macro_f1': 0.5833333333333333}
+2026-07-13 20:39:25,265 INFO phase=inner repeat=1 fold=2 task=7 inner=3 best={'head_best_epoch': 1, 'finetune_best_epoch': 1, 'head_best_macro_f1': 0.5833333333333333, 'finetune_best_macro_f1': 0.5833333333333333}
+2026-07-13 20:39:25,269 INFO phase=weights repeat=1 fold=2 scores={1: 0.5619779485466088, 3: 0.5885714285714285, 7: 0.47972027972027975} weights={1: 0.38603668017373893, 3: 0.5516771859308433, 7: 0.06228613389541782}
+2026-07-13 20:39:33,754 INFO phase=outer_model repeat=1 fold=2 task=1 checkpoint=outputs\models\minimap_v2_resnet18_safe_aug\resnet18_repeat_1_fold_2_task_1.pt
+2026-07-13 20:39:39,444 INFO phase=outer_model repeat=1 fold=2 task=3 checkpoint=outputs\models\minimap_v2_resnet18_safe_aug\resnet18_repeat_1_fold_2_task_3.pt
+2026-07-13 20:39:46,883 INFO phase=outer_model repeat=1 fold=2 task=7 checkpoint=outputs\models\minimap_v2_resnet18_safe_aug\resnet18_repeat_1_fold_2_task_7.pt
+2026-07-13 20:39:46,885 INFO phase=cv repeat=1/5 fold=3/5
+2026-07-13 20:39:58,326 INFO phase=inner repeat=1 fold=3 task=1 inner=1 best={'head_best_epoch': 6, 'finetune_best_epoch': 5, 'head_best_macro_f1': 0.5777777777777777, 'finetune_best_macro_f1': 0.5210084033613445}
+2026-07-13 20:40:11,653 INFO phase=inner repeat=1 fold=3 task=1 inner=2 best={'head_best_epoch': 10, 'finetune_best_epoch': 8, 'head_best_macro_f1': 0.5681818181818181, 'finetune_best_macro_f1': 0.6274509803921569}
+2026-07-13 20:40:22,677 INFO phase=inner repeat=1 fold=3 task=1 inner=3 best={'head_best_epoch': 10, 'finetune_best_epoch': 4, 'head_best_macro_f1': 0.4602272727272727, 'finetune_best_macro_f1': 0.5263157894736842}
+2026-07-13 20:40:30,580 INFO phase=inner repeat=1 fold=3 task=3 inner=1 best={'head_best_epoch': 3, 'finetune_best_epoch': 1, 'head_best_macro_f1': 0.6, 'finetune_best_macro_f1': 0.4373401534526854}
+2026-07-13 20:40:40,122 INFO phase=inner repeat=1 fold=3 task=3 inner=2 best={'head_best_epoch': 5, 'finetune_best_epoch': 2, 'head_best_macro_f1': 0.6266666666666667, 'finetune_best_macro_f1': 0.5833333333333333}
+2026-07-13 20:40:49,702 INFO phase=inner repeat=1 fold=3 task=3 inner=3 best={'head_best_epoch': 7, 'finetune_best_epoch': 2, 'head_best_macro_f1': 0.5604395604395604, 'finetune_best_macro_f1': 0.6}
+2026-07-13 20:41:00,950 INFO phase=inner repeat=1 fold=3 task=7 inner=1 best={'head_best_epoch': 8, 'finetune_best_epoch': 5, 'head_best_macro_f1': 0.5, 'finetune_best_macro_f1': 0.4791666666666667}
+2026-07-13 20:41:09,431 INFO phase=inner repeat=1 fold=3 task=7 inner=2 best={'head_best_epoch': 4, 'finetune_best_epoch': 1, 'head_best_macro_f1': 0.4949494949494949, 'finetune_best_macro_f1': 0.5}
+2026-07-13 20:41:17,508 INFO phase=inner repeat=1 fold=3 task=7 inner=3 best={'head_best_epoch': 1, 'finetune_best_epoch': 3, 'head_best_macro_f1': 0.5604395604395604, 'finetune_best_macro_f1': 0.6266666666666667}
+2026-07-13 20:41:17,512 INFO phase=weights repeat=1 fold=3 scores={1: 0.5257318952234207, 3: 0.5661846496106786, 7: 0.4570135746606335} weights={1: 0.25248005871183427, 3: 0.6494004454175188, 7: 0.09811949587064688}
+2026-07-13 20:41:30,054 INFO phase=outer_model repeat=1 fold=3 task=1 checkpoint=outputs\models\minimap_v2_resnet18_safe_aug\resnet18_repeat_1_fold_3_task_1.pt
+2026-07-13 20:41:36,253 INFO phase=outer_model repeat=1 fold=3 task=3 checkpoint=outputs\models\minimap_v2_resnet18_safe_aug\resnet18_repeat_1_fold_3_task_3.pt
+2026-07-13 20:41:41,943 INFO phase=outer_model repeat=1 fold=3 task=7 checkpoint=outputs\models\minimap_v2_resnet18_safe_aug\resnet18_repeat_1_fold_3_task_7.pt
+2026-07-13 20:41:41,946 INFO phase=cv repeat=1/5 fold=4/5
+2026-07-13 20:41:53,974 INFO phase=inner repeat=1 fold=4 task=1 inner=1 best={'head_best_epoch': 8, 'finetune_best_epoch': 6, 'head_best_macro_f1': 0.5, 'finetune_best_macro_f1': 0.6266666666666667}
+2026-07-13 20:42:11,736 INFO phase=inner repeat=1 fold=4 task=1 inner=2 best={'head_best_epoch': 9, 'finetune_best_epoch': 15, 'head_best_macro_f1': 0.5210084033613445, 'finetune_best_macro_f1': 0.6833333333333333}
+2026-07-13 20:42:21,288 INFO phase=inner repeat=1 fold=4 task=1 inner=3 best={'head_best_epoch': 8, 'finetune_best_epoch': 1, 'head_best_macro_f1': 0.6761363636363636, 'finetune_best_macro_f1': 0.5128205128205128}
+2026-07-13 20:42:30,410 INFO phase=inner repeat=1 fold=4 task=3 inner=1 best={'head_best_epoch': 1, 'finetune_best_epoch': 5, 'head_best_macro_f1': 0.3333333333333333, 'finetune_best_macro_f1': 0.6419437340153453}
+2026-07-13 20:42:40,580 INFO phase=inner repeat=1 fold=4 task=3 inner=2 best={'head_best_epoch': 3, 'finetune_best_epoch': 5, 'head_best_macro_f1': 0.4949494949494949, 'finetune_best_macro_f1': 0.4949494949494949}
+2026-07-13 20:42:54,613 INFO phase=inner repeat=1 fold=4 task=3 inner=3 best={'head_best_epoch': 4, 'finetune_best_epoch': 11, 'head_best_macro_f1': 0.5833333333333333, 'finetune_best_macro_f1': 0.6491228070175439}
+2026-07-13 20:43:04,281 INFO phase=inner repeat=1 fold=4 task=7 inner=1 best={'head_best_epoch': 1, 'finetune_best_epoch': 6, 'head_best_macro_f1': 0.48717948717948717, 'finetune_best_macro_f1': 0.45054945054945056}
+2026-07-13 20:43:16,030 INFO phase=inner repeat=1 fold=4 task=7 inner=2 best={'head_best_epoch': 10, 'finetune_best_epoch': 6, 'head_best_macro_f1': 0.5, 'finetune_best_macro_f1': 0.5}
+2026-07-13 20:43:26,236 INFO phase=inner repeat=1 fold=4 task=7 inner=3 best={'head_best_epoch': 3, 'finetune_best_epoch': 5, 'head_best_macro_f1': 0.6266666666666667, 'finetune_best_macro_f1': 0.6419437340153453}
+2026-07-13 20:43:26,240 INFO phase=weights repeat=1 fold=4 scores={1: 0.5936643314042035, 3: 0.4660734149054505, 7: 0.4857142857142857} weights={1: 0.8240433058205595, 3: 0.08797834708972022, 7: 0.08797834708972022}
+2026-07-13 20:43:37,917 INFO phase=outer_model repeat=1 fold=4 task=1 checkpoint=outputs\models\minimap_v2_resnet18_safe_aug\resnet18_repeat_1_fold_4_task_1.pt
+2026-07-13 20:43:44,528 INFO phase=outer_model repeat=1 fold=4 task=3 checkpoint=outputs\models\minimap_v2_resnet18_safe_aug\resnet18_repeat_1_fold_4_task_3.pt
+2026-07-13 20:43:51,749 INFO phase=outer_model repeat=1 fold=4 task=7 checkpoint=outputs\models\minimap_v2_resnet18_safe_aug\resnet18_repeat_1_fold_4_task_7.pt
+2026-07-13 20:43:51,750 INFO phase=cv repeat=1/5 fold=5/5
+2026-07-13 20:43:58,769 INFO phase=inner repeat=1 fold=5 task=1 inner=1 best={'head_best_epoch': 1, 'finetune_best_epoch': 1, 'head_best_macro_f1': 0.595959595959596, 'finetune_best_macro_f1': 0.52}
+2026-07-13 20:44:06,625 INFO phase=inner repeat=1 fold=5 task=1 inner=2 best={'head_best_epoch': 2, 'finetune_best_epoch': 1, 'head_best_macro_f1': 0.4242424242424242, 'finetune_best_macro_f1': 0.6144927536231883}
+2026-07-13 20:44:17,057 INFO phase=inner repeat=1 fold=5 task=1 inner=3 best={'head_best_epoch': 6, 'finetune_best_epoch': 3, 'head_best_macro_f1': 0.631578947368421, 'finetune_best_macro_f1': 0.5210084033613445}
+2026-07-13 20:44:29,040 INFO phase=inner repeat=1 fold=5 task=3 inner=1 best={'head_best_epoch': 10, 'finetune_best_epoch': 6, 'head_best_macro_f1': 0.6703296703296704, 'finetune_best_macro_f1': 0.7493734335839599}
+2026-07-13 20:44:37,122 INFO phase=inner repeat=1 fold=5 task=3 inner=2 best={'head_best_epoch': 1, 'finetune_best_epoch': 3, 'head_best_macro_f1': 0.6875, 'finetune_best_macro_f1': 0.4791666666666667}
+2026-07-13 20:44:49,084 INFO phase=inner repeat=1 fold=5 task=3 inner=3 best={'head_best_epoch': 3, 'finetune_best_epoch': 8, 'head_best_macro_f1': 0.6011396011396011, 'finetune_best_macro_f1': 0.6}
+2026-07-13 20:44:55,790 INFO phase=inner repeat=1 fold=5 task=7 inner=1 best={'head_best_epoch': 1, 'finetune_best_epoch': 1, 'head_best_macro_f1': 0.5833333333333333, 'finetune_best_macro_f1': 0.3333333333333333}
+2026-07-13 20:45:08,133 INFO phase=inner repeat=1 fold=5 task=7 inner=2 best={'head_best_epoch': 6, 'finetune_best_epoch': 7, 'head_best_macro_f1': 0.44862155388471175, 'finetune_best_macro_f1': 0.45054945054945056}
+2026-07-13 20:45:22,403 INFO phase=inner repeat=1 fold=5 task=7 inner=3 best={'head_best_epoch': 1, 'finetune_best_epoch': 14, 'head_best_macro_f1': 0.4357366771159875, 'finetune_best_macro_f1': 0.7}
+2026-07-13 20:45:22,407 INFO phase=weights repeat=1 fold=5 scores={1: 0.5678092399403875, 3: 0.5804195804195804, 7: 0.5437904815544916} weights={1: 0.3531376234801386, 3: 0.41880987805801745, 7: 0.22805249846184392}
+2026-07-13 20:45:25,167 INFO phase=outer_model repeat=1 fold=5 task=1 checkpoint=outputs\models\minimap_v2_resnet18_safe_aug\resnet18_repeat_1_fold_5_task_1.pt
+2026-07-13 20:45:32,522 INFO phase=outer_model repeat=1 fold=5 task=3 checkpoint=outputs\models\minimap_v2_resnet18_safe_aug\resnet18_repeat_1_fold_5_task_3.pt
+2026-07-13 20:45:39,088 INFO phase=outer_model repeat=1 fold=5 task=7 checkpoint=outputs\models\minimap_v2_resnet18_safe_aug\resnet18_repeat_1_fold_5_task_7.pt
+2026-07-13 20:45:39,089 INFO phase=cv repeat=2/5 fold=1/5
+2026-07-13 20:45:51,995 INFO phase=inner repeat=2 fold=1 task=1 inner=1 best={'head_best_epoch': 7, 'finetune_best_epoch': 7, 'head_best_macro_f1': 0.52, 'finetune_best_macro_f1': 0.5488721804511278}
+2026-07-13 20:46:02,324 INFO phase=inner repeat=2 fold=1 task=1 inner=2 best={'head_best_epoch': 1, 'finetune_best_epoch': 6, 'head_best_macro_f1': 0.3103448275862069, 'finetune_best_macro_f1': 0.5396419437340154}
+2026-07-13 20:46:11,990 INFO phase=inner repeat=2 fold=1 task=1 inner=3 best={'head_best_epoch': 7, 'finetune_best_epoch': 1, 'head_best_macro_f1': 0.5907692307692307, 'finetune_best_macro_f1': 0.5907692307692307}
+2026-07-13 20:46:22,123 INFO phase=inner repeat=2 fold=1 task=3 inner=1 best={'head_best_epoch': 5, 'finetune_best_epoch': 3, 'head_best_macro_f1': 0.5604395604395604, 'finetune_best_macro_f1': 0.5488721804511278}
+2026-07-13 20:46:29,055 INFO phase=inner repeat=2 fold=1 task=3 inner=2 best={'head_best_epoch': 1, 'finetune_best_epoch': 1, 'head_best_macro_f1': 0.4949494949494949, 'finetune_best_macro_f1': 0.52}
+2026-07-13 20:46:36,465 INFO phase=inner repeat=2 fold=1 task=3 inner=3 best={'head_best_epoch': 2, 'finetune_best_epoch': 1, 'head_best_macro_f1': 0.7, 'finetune_best_macro_f1': 0.3548387096774194}
+2026-07-13 20:46:45,551 INFO phase=inner repeat=2 fold=1 task=7 inner=1 best={'head_best_epoch': 8, 'finetune_best_epoch': 1, 'head_best_macro_f1': 0.6266666666666667, 'finetune_best_macro_f1': 0.5396419437340154}
+2026-07-13 20:46:56,301 INFO phase=inner repeat=2 fold=1 task=7 inner=2 best={'head_best_epoch': 6, 'finetune_best_epoch': 4, 'head_best_macro_f1': 0.3732193732193732, 'finetune_best_macro_f1': 0.4949494949494949}
+2026-07-13 20:47:05,007 INFO phase=inner repeat=2 fold=1 task=7 inner=3 best={'head_best_epoch': 3, 'finetune_best_epoch': 1, 'head_best_macro_f1': 0.6, 'finetune_best_macro_f1': 0.5604395604395604}
+2026-07-13 20:47:05,011 INFO phase=weights repeat=2 fold=1 scores={1: 0.553030303030303, 3: 0.5343489508479448, 7: 0.48444444444444446} weights={1: 0.5445749573785625, 3: 0.35273376494433706, 7: 0.10269127767710046}
+2026-07-13 20:47:16,264 INFO phase=outer_model repeat=2 fold=1 task=1 checkpoint=outputs\models\minimap_v2_resnet18_safe_aug\resnet18_repeat_2_fold_1_task_1.pt
+2026-07-13 20:47:18,709 INFO phase=outer_model repeat=2 fold=1 task=3 checkpoint=outputs\models\minimap_v2_resnet18_safe_aug\resnet18_repeat_2_fold_1_task_3.pt
+2026-07-13 20:47:24,724 INFO phase=outer_model repeat=2 fold=1 task=7 checkpoint=outputs\models\minimap_v2_resnet18_safe_aug\resnet18_repeat_2_fold_1_task_7.pt
+2026-07-13 20:47:24,726 INFO phase=cv repeat=2/5 fold=2/5
+2026-07-13 20:47:33,876 INFO phase=inner repeat=2 fold=2 task=1 inner=1 best={'head_best_epoch': 5, 'finetune_best_epoch': 1, 'head_best_macro_f1': 0.5777777777777777, 'finetune_best_macro_f1': 0.4722222222222222}
+2026-07-13 20:47:43,290 INFO phase=inner repeat=2 fold=2 task=1 inner=2 best={'head_best_epoch': 9, 'finetune_best_epoch': 1, 'head_best_macro_f1': 0.6833333333333333, 'finetune_best_macro_f1': 0.5521885521885521}
+2026-07-13 20:48:00,757 INFO phase=inner repeat=2 fold=2 task=1 inner=3 best={'head_best_epoch': 8, 'finetune_best_epoch': 16, 'head_best_macro_f1': 0.5681818181818181, 'finetune_best_macro_f1': 0.6833333333333333}
+2026-07-13 20:48:16,388 INFO phase=inner repeat=2 fold=2 task=3 inner=1 best={'head_best_epoch': 3, 'finetune_best_epoch': 16, 'head_best_macro_f1': 0.3333333333333333, 'finetune_best_macro_f1': 0.7442455242966752}
+2026-07-13 20:48:24,873 INFO phase=inner repeat=2 fold=2 task=3 inner=2 best={'head_best_epoch': 2, 'finetune_best_epoch': 3, 'head_best_macro_f1': 0.595959595959596, 'finetune_best_macro_f1': 0.6428571428571428}
+2026-07-13 20:48:32,288 INFO phase=inner repeat=2 fold=2 task=3 inner=3 best={'head_best_epoch': 2, 'finetune_best_epoch': 1, 'head_best_macro_f1': 0.6491228070175439, 'finetune_best_macro_f1': 0.5604395604395604}
+2026-07-13 20:48:41,515 INFO phase=inner repeat=2 fold=2 task=7 inner=1 best={'head_best_epoch': 6, 'finetune_best_epoch': 1, 'head_best_macro_f1': 0.5238095238095238, 'finetune_best_macro_f1': 0.6266666666666667}
+2026-07-13 20:48:50,957 INFO phase=inner repeat=2 fold=2 task=7 inner=2 best={'head_best_epoch': 3, 'finetune_best_epoch': 3, 'head_best_macro_f1': 0.4949494949494949, 'finetune_best_macro_f1': 0.5488721804511278}
+2026-07-13 20:49:03,446 INFO phase=inner repeat=2 fold=2 task=7 inner=3 best={'head_best_epoch': 7, 'finetune_best_epoch': 7, 'head_best_macro_f1': 0.4666666666666667, 'finetune_best_macro_f1': 0.5833333333333333}
+2026-07-13 20:49:03,449 INFO phase=weights repeat=2 fold=2 scores={1: 0.5836773578913941, 3: 0.6475524475524476, 7: 0.53125} weights={1: 0.31879541266003075, 3: 0.5621478090588453, 7: 0.11905677828112393}
+2026-07-13 20:49:11,022 INFO phase=outer_model repeat=2 fold=2 task=1 checkpoint=outputs\models\minimap_v2_resnet18_safe_aug\resnet18_repeat_2_fold_2_task_1.pt
+2026-07-13 20:49:15,197 INFO phase=outer_model repeat=2 fold=2 task=3 checkpoint=outputs\models\minimap_v2_resnet18_safe_aug\resnet18_repeat_2_fold_2_task_3.pt
+2026-07-13 20:49:22,668 INFO phase=outer_model repeat=2 fold=2 task=7 checkpoint=outputs\models\minimap_v2_resnet18_safe_aug\resnet18_repeat_2_fold_2_task_7.pt
+2026-07-13 20:49:22,669 INFO phase=cv repeat=2/5 fold=3/5
+2026-07-13 20:49:31,694 INFO phase=inner repeat=2 fold=3 task=1 inner=1 best={'head_best_epoch': 1, 'finetune_best_epoch': 4, 'head_best_macro_f1': 0.48717948717948717, 'finetune_best_macro_f1': 0.5604395604395604}
+2026-07-13 20:49:46,060 INFO phase=inner repeat=2 fold=3 task=1 inner=2 best={'head_best_epoch': 1, 'finetune_best_epoch': 13, 'head_best_macro_f1': 0.43452380952380953, 'finetune_best_macro_f1': 0.6761363636363636}
+2026-07-13 20:49:55,491 INFO phase=inner repeat=2 fold=3 task=1 inner=3 best={'head_best_epoch': 5, 'finetune_best_epoch': 1, 'head_best_macro_f1': 0.788888888888889, 'finetune_best_macro_f1': 0.5128205128205128}
+2026-07-13 20:50:04,572 INFO phase=inner repeat=2 fold=3 task=3 inner=1 best={'head_best_epoch': 10, 'finetune_best_epoch': 1, 'head_best_macro_f1': 0.6, 'finetune_best_macro_f1': 0.6}
+2026-07-13 20:50:11,407 INFO phase=inner repeat=2 fold=3 task=3 inner=2 best={'head_best_epoch': 1, 'finetune_best_epoch': 1, 'head_best_macro_f1': 0.3333333333333333, 'finetune_best_macro_f1': 0.3333333333333333}
+2026-07-13 20:50:21,609 INFO phase=inner repeat=2 fold=3 task=3 inner=3 best={'head_best_epoch': 4, 'finetune_best_epoch': 4, 'head_best_macro_f1': 0.6491228070175439, 'finetune_best_macro_f1': 0.6266666666666667}
+2026-07-13 20:50:31,330 INFO phase=inner repeat=2 fold=3 task=7 inner=1 best={'head_best_epoch': 5, 'finetune_best_epoch': 2, 'head_best_macro_f1': 0.5833333333333333, 'finetune_best_macro_f1': 0.5488721804511278}
+2026-07-13 20:50:45,461 INFO phase=inner repeat=2 fold=3 task=7 inner=2 best={'head_best_epoch': 4, 'finetune_best_epoch': 11, 'head_best_macro_f1': 0.6491228070175439, 'finetune_best_macro_f1': 0.6266666666666667}
+2026-07-13 20:50:57,764 INFO phase=inner repeat=2 fold=3 task=7 inner=3 best={'head_best_epoch': 4, 'finetune_best_epoch': 8, 'head_best_macro_f1': 0.6875, 'finetune_best_macro_f1': 0.7}
+2026-07-13 20:50:57,768 INFO phase=weights repeat=2 fold=3 scores={1: 0.5528831329016343, 3: 0.5488721804511278, 7: 0.5647321428571428} weights={1: 0.3176403442368655, 3: 0.293548724712993, 7: 0.38881093105014153}
+2026-07-13 20:51:02,093 INFO phase=outer_model repeat=2 fold=3 task=1 checkpoint=outputs\models\minimap_v2_resnet18_safe_aug\resnet18_repeat_2_fold_3_task_1.pt
+2026-07-13 20:51:06,205 INFO phase=outer_model repeat=2 fold=3 task=3 checkpoint=outputs\models\minimap_v2_resnet18_safe_aug\resnet18_repeat_2_fold_3_task_3.pt
+2026-07-13 20:51:16,028 INFO phase=outer_model repeat=2 fold=3 task=7 checkpoint=outputs\models\minimap_v2_resnet18_safe_aug\resnet18_repeat_2_fold_3_task_7.pt
+2026-07-13 20:51:16,030 INFO phase=cv repeat=2/5 fold=4/5
+2026-07-13 20:51:26,474 INFO phase=inner repeat=2 fold=4 task=1 inner=1 best={'head_best_epoch': 2, 'finetune_best_epoch': 6, 'head_best_macro_f1': 0.47384615384615386, 'finetune_best_macro_f1': 0.5476190476190476}
+2026-07-13 20:51:35,777 INFO phase=inner repeat=2 fold=4 task=1 inner=2 best={'head_best_epoch': 6, 'finetune_best_epoch': 1, 'head_best_macro_f1': 0.47384615384615386, 'finetune_best_macro_f1': 0.5681818181818181}
+2026-07-13 20:51:45,693 INFO phase=inner repeat=2 fold=4 task=1 inner=3 best={'head_best_epoch': 4, 'finetune_best_epoch': 3, 'head_best_macro_f1': 0.6274509803921569, 'finetune_best_macro_f1': 0.47384615384615386}
+2026-07-13 20:51:53,024 INFO phase=inner repeat=2 fold=4 task=3 inner=1 best={'head_best_epoch': 2, 'finetune_best_epoch': 1, 'head_best_macro_f1': 0.52, 'finetune_best_macro_f1': 0.5833333333333333}
+2026-07-13 20:52:00,426 INFO phase=inner repeat=2 fold=4 task=3 inner=2 best={'head_best_epoch': 1, 'finetune_best_epoch': 2, 'head_best_macro_f1': 0.3333333333333333, 'finetune_best_macro_f1': 0.4373401534526854}
+2026-07-13 20:52:12,267 INFO phase=inner repeat=2 fold=4 task=3 inner=3 best={'head_best_epoch': 5, 'finetune_best_epoch': 6, 'head_best_macro_f1': 0.6266666666666667, 'finetune_best_macro_f1': 0.6266666666666667}
+2026-07-13 20:52:21,354 INFO phase=inner repeat=2 fold=4 task=7 inner=1 best={'head_best_epoch': 5, 'finetune_best_epoch': 1, 'head_best_macro_f1': 0.4357366771159875, 'finetune_best_macro_f1': 0.6419437340153453}
+2026-07-13 20:52:31,092 INFO phase=inner repeat=2 fold=4 task=7 inner=2 best={'head_best_epoch': 10, 'finetune_best_epoch': 2, 'head_best_macro_f1': 0.5833333333333333, 'finetune_best_macro_f1': 0.6011396011396011}
+2026-07-13 20:52:40,619 INFO phase=inner repeat=2 fold=4 task=7 inner=3 best={'head_best_epoch': 6, 'finetune_best_epoch': 2, 'head_best_macro_f1': 0.44862155388471175, 'finetune_best_macro_f1': 0.44862155388471175}
+2026-07-13 20:52:40,624 INFO phase=weights repeat=2 fold=4 scores={1: 0.48976982097186705, 3: 0.53125, 7: 0.5498749652681301} weights={1: 0.10973941082529431, 3: 0.3429356588290447, 7: 0.547324930345661}
+2026-07-13 20:52:46,517 INFO phase=outer_model repeat=2 fold=4 task=1 checkpoint=outputs\models\minimap_v2_resnet18_safe_aug\resnet18_repeat_2_fold_4_task_1.pt
+2026-07-13 20:52:49,784 INFO phase=outer_model repeat=2 fold=4 task=3 checkpoint=outputs\models\minimap_v2_resnet18_safe_aug\resnet18_repeat_2_fold_4_task_3.pt
+2026-07-13 20:52:56,247 INFO phase=outer_model repeat=2 fold=4 task=7 checkpoint=outputs\models\minimap_v2_resnet18_safe_aug\resnet18_repeat_2_fold_4_task_7.pt
+2026-07-13 20:52:56,249 INFO phase=cv repeat=2/5 fold=5/5
+2026-07-13 20:53:07,268 INFO phase=inner repeat=2 fold=5 task=1 inner=1 best={'head_best_epoch': 7, 'finetune_best_epoch': 4, 'head_best_macro_f1': 0.5128205128205128, 'finetune_best_macro_f1': 0.5907692307692307}
+2026-07-13 20:53:16,653 INFO phase=inner repeat=2 fold=5 task=1 inner=2 best={'head_best_epoch': 4, 'finetune_best_epoch': 2, 'head_best_macro_f1': 0.47384615384615386, 'finetune_best_macro_f1': 0.43452380952380953}
+2026-07-13 20:53:25,197 INFO phase=inner repeat=2 fold=5 task=1 inner=3 best={'head_best_epoch': 4, 'finetune_best_epoch': 1, 'head_best_macro_f1': 0.7246376811594203, 'finetune_best_macro_f1': 0.6761363636363636}
+2026-07-13 20:53:36,522 INFO phase=inner repeat=2 fold=5 task=3 inner=1 best={'head_best_epoch': 5, 'finetune_best_epoch': 5, 'head_best_macro_f1': 0.4373401534526854, 'finetune_best_macro_f1': 0.4791666666666667}
+2026-07-13 20:53:49,604 INFO phase=inner repeat=2 fold=5 task=3 inner=2 best={'head_best_epoch': 1, 'finetune_best_epoch': 12, 'head_best_macro_f1': 0.3333333333333333, 'finetune_best_macro_f1': 0.7}
+2026-07-13 20:54:01,156 INFO phase=inner repeat=2 fold=5 task=3 inner=3 best={'head_best_epoch': 4, 'finetune_best_epoch': 6, 'head_best_macro_f1': 0.5604395604395604, 'finetune_best_macro_f1': 0.6491228070175439}
+2026-07-13 20:54:08,646 INFO phase=inner repeat=2 fold=5 task=7 inner=1 best={'head_best_epoch': 1, 'finetune_best_epoch': 2, 'head_best_macro_f1': 0.4791666666666667, 'finetune_best_macro_f1': 0.4949494949494949}
+2026-07-13 20:54:19,891 INFO phase=inner repeat=2 fold=5 task=7 inner=2 best={'head_best_epoch': 10, 'finetune_best_epoch': 5, 'head_best_macro_f1': 0.52, 'finetune_best_macro_f1': 0.595959595959596}
+2026-07-13 20:54:29,881 INFO phase=inner repeat=2 fold=5 task=7 inner=3 best={'head_best_epoch': 1, 'finetune_best_epoch': 6, 'head_best_macro_f1': 0.3333333333333333, 'finetune_best_macro_f1': 0.5604395604395604}
+2026-07-13 20:54:29,884 INFO phase=weights repeat=2 fold=5 scores={1: 0.5626598465473146, 3: 0.5488721804511278, 7: 0.47972027972027975} weights={1: 0.5155829956503372, 3: 0.40213416708465, 7: 0.08228283726501295}
+2026-07-13 20:54:35,123 INFO phase=outer_model repeat=2 fold=5 task=1 checkpoint=outputs\models\minimap_v2_resnet18_safe_aug\resnet18_repeat_2_fold_5_task_1.pt
+2026-07-13 20:54:43,104 INFO phase=outer_model repeat=2 fold=5 task=3 checkpoint=outputs\models\minimap_v2_resnet18_safe_aug\resnet18_repeat_2_fold_5_task_3.pt
+2026-07-13 20:54:48,020 INFO phase=outer_model repeat=2 fold=5 task=7 checkpoint=outputs\models\minimap_v2_resnet18_safe_aug\resnet18_repeat_2_fold_5_task_7.pt
+2026-07-13 20:54:48,021 INFO phase=cv repeat=3/5 fold=1/5
+2026-07-13 20:54:57,972 INFO phase=inner repeat=3 fold=1 task=1 inner=1 best={'head_best_epoch': 3, 'finetune_best_epoch': 4, 'head_best_macro_f1': 0.5128205128205128, 'finetune_best_macro_f1': 0.6607142857142857}
+2026-07-13 20:55:06,738 INFO phase=inner repeat=3 fold=1 task=1 inner=2 best={'head_best_epoch': 4, 'finetune_best_epoch': 1, 'head_best_macro_f1': 0.5907692307692307, 'finetune_best_macro_f1': 0.42105263157894735}
+2026-07-13 20:55:18,366 INFO phase=inner repeat=3 fold=1 task=1 inner=3 best={'head_best_epoch': 4, 'finetune_best_epoch': 6, 'head_best_macro_f1': 0.5777777777777777, 'finetune_best_macro_f1': 0.631578947368421}
+2026-07-13 20:55:29,591 INFO phase=inner repeat=3 fold=1 task=3 inner=1 best={'head_best_epoch': 3, 'finetune_best_epoch': 7, 'head_best_macro_f1': 0.3732193732193732, 'finetune_best_macro_f1': 0.52}
+2026-07-13 20:55:37,675 INFO phase=inner repeat=3 fold=1 task=3 inner=2 best={'head_best_epoch': 1, 'finetune_best_epoch': 3, 'head_best_macro_f1': 0.5396419437340154, 'finetune_best_macro_f1': 0.595959595959596}
+2026-07-13 20:55:46,260 INFO phase=inner repeat=3 fold=1 task=3 inner=3 best={'head_best_epoch': 1, 'finetune_best_epoch': 4, 'head_best_macro_f1': 0.5238095238095238, 'finetune_best_macro_f1': 0.6491228070175439}
+2026-07-13 20:55:54,495 INFO phase=inner repeat=3 fold=1 task=7 inner=1 best={'head_best_epoch': 1, 'finetune_best_epoch': 3, 'head_best_macro_f1': 0.3333333333333333, 'finetune_best_macro_f1': 0.5}
+2026-07-13 20:56:03,076 INFO phase=inner repeat=3 fold=1 task=7 inner=2 best={'head_best_epoch': 1, 'finetune_best_epoch': 4, 'head_best_macro_f1': 0.6011396011396011, 'finetune_best_macro_f1': 0.5604395604395604}
+2026-07-13 20:56:13,833 INFO phase=inner repeat=3 fold=1 task=7 inner=3 best={'head_best_epoch': 10, 'finetune_best_epoch': 4, 'head_best_macro_f1': 0.7493734335839599, 'finetune_best_macro_f1': 0.5396419437340154}
+2026-07-13 20:56:13,839 INFO phase=weights repeat=3 fold=1 scores={1: 0.5403225806451613, 3: 0.5588235294117647, 7: 0.5328142380422691} weights={1: 0.3055658857072021, 3: 0.445766703855213, 7: 0.24866741043758492}
+2026-07-13 20:56:20,440 INFO phase=outer_model repeat=3 fold=1 task=1 checkpoint=outputs\models\minimap_v2_resnet18_safe_aug\resnet18_repeat_3_fold_1_task_1.pt
+2026-07-13 20:56:24,578 INFO phase=outer_model repeat=3 fold=1 task=3 checkpoint=outputs\models\minimap_v2_resnet18_safe_aug\resnet18_repeat_3_fold_1_task_3.pt
+2026-07-13 20:56:28,655 INFO phase=outer_model repeat=3 fold=1 task=7 checkpoint=outputs\models\minimap_v2_resnet18_safe_aug\resnet18_repeat_3_fold_1_task_7.pt
+2026-07-13 20:56:28,657 INFO phase=cv repeat=3/5 fold=2/5
+2026-07-13 20:56:39,148 INFO phase=inner repeat=3 fold=2 task=1 inner=1 best={'head_best_epoch': 5, 'finetune_best_epoch': 3, 'head_best_macro_f1': 0.595959595959596, 'finetune_best_macro_f1': 0.4357366771159875}
+2026-07-13 20:56:47,492 INFO phase=inner repeat=3 fold=2 task=1 inner=2 best={'head_best_epoch': 1, 'finetune_best_epoch': 3, 'head_best_macro_f1': 0.39420289855072466, 'finetune_best_macro_f1': 0.5043478260869565}
+2026-07-13 20:56:59,498 INFO phase=inner repeat=3 fold=2 task=1 inner=3 best={'head_best_epoch': 3, 'finetune_best_epoch': 7, 'head_best_macro_f1': 0.5210084033613445, 'finetune_best_macro_f1': 0.47384615384615386}
+2026-07-13 20:57:12,483 INFO phase=inner repeat=3 fold=2 task=3 inner=1 best={'head_best_epoch': 9, 'finetune_best_epoch': 6, 'head_best_macro_f1': 0.6491228070175439, 'finetune_best_macro_f1': 0.797979797979798}
+2026-07-13 20:57:21,116 INFO phase=inner repeat=3 fold=2 task=3 inner=2 best={'head_best_epoch': 3, 'finetune_best_epoch': 2, 'head_best_macro_f1': 0.5604395604395604, 'finetune_best_macro_f1': 0.5}
+2026-07-13 20:57:29,549 INFO phase=inner repeat=3 fold=2 task=3 inner=3 best={'head_best_epoch': 1, 'finetune_best_epoch': 4, 'head_best_macro_f1': 0.696969696969697, 'finetune_best_macro_f1': 0.7}
+2026-07-13 20:57:42,164 INFO phase=inner repeat=3 fold=2 task=7 inner=1 best={'head_best_epoch': 7, 'finetune_best_epoch': 7, 'head_best_macro_f1': 0.7442455242966752, 'finetune_best_macro_f1': 0.7}
+2026-07-13 20:57:51,792 INFO phase=inner repeat=3 fold=2 task=7 inner=2 best={'head_best_epoch': 1, 'finetune_best_epoch': 6, 'head_best_macro_f1': 0.52, 'finetune_best_macro_f1': 0.6266666666666667}
+2026-07-13 20:58:00,286 INFO phase=inner repeat=3 fold=2 task=7 inner=3 best={'head_best_epoch': 4, 'finetune_best_epoch': 1, 'head_best_macro_f1': 0.7493734335839599, 'finetune_best_macro_f1': 0.4357366771159875}
+2026-07-13 20:58:00,290 INFO phase=weights repeat=3 fold=2 scores={1: 0.4876637222053, 3: 0.5661846496106786, 7: 0.5498749652681301} weights={1: 0.0793275468088159, 3: 0.5250265890016186, 7: 0.3956458641895655}
+2026-07-13 20:58:05,421 INFO phase=outer_model repeat=3 fold=2 task=1 checkpoint=outputs\models\minimap_v2_resnet18_safe_aug\resnet18_repeat_3_fold_2_task_1.pt
+2026-07-13 20:58:11,118 INFO phase=outer_model repeat=3 fold=2 task=3 checkpoint=outputs\models\minimap_v2_resnet18_safe_aug\resnet18_repeat_3_fold_2_task_3.pt
+2026-07-13 20:58:19,196 INFO phase=outer_model repeat=3 fold=2 task=7 checkpoint=outputs\models\minimap_v2_resnet18_safe_aug\resnet18_repeat_3_fold_2_task_7.pt
+2026-07-13 20:58:19,197 INFO phase=cv repeat=3/5 fold=3/5
+2026-07-13 20:58:26,368 INFO phase=inner repeat=3 fold=3 task=1 inner=1 best={'head_best_epoch': 1, 'finetune_best_epoch': 1, 'head_best_macro_f1': 0.595959595959596, 'finetune_best_macro_f1': 0.5833333333333333}
+2026-07-13 20:58:36,065 INFO phase=inner repeat=3 fold=3 task=1 inner=2 best={'head_best_epoch': 8, 'finetune_best_epoch': 1, 'head_best_macro_f1': 0.788888888888889, 'finetune_best_macro_f1': 0.6607142857142857}
+2026-07-13 20:58:47,417 INFO phase=inner repeat=3 fold=3 task=1 inner=3 best={'head_best_epoch': 3, 'finetune_best_epoch': 6, 'head_best_macro_f1': 0.6011396011396011, 'finetune_best_macro_f1': 0.6266666666666667}
+2026-07-13 20:58:59,417 INFO phase=inner repeat=3 fold=3 task=3 inner=1 best={'head_best_epoch': 6, 'finetune_best_epoch': 6, 'head_best_macro_f1': 0.45054945054945056, 'finetune_best_macro_f1': 0.48717948717948717}
+2026-07-13 20:59:12,090 INFO phase=inner repeat=3 fold=3 task=3 inner=2 best={'head_best_epoch': 9, 'finetune_best_epoch': 7, 'head_best_macro_f1': 0.52, 'finetune_best_macro_f1': 0.5488721804511278}
+2026-07-13 20:59:21,126 INFO phase=inner repeat=3 fold=3 task=3 inner=3 best={'head_best_epoch': 10, 'finetune_best_epoch': 1, 'head_best_macro_f1': 0.6491228070175439, 'finetune_best_macro_f1': 0.6491228070175439}
+2026-07-13 20:59:27,923 INFO phase=inner repeat=3 fold=3 task=7 inner=1 best={'head_best_epoch': 1, 'finetune_best_epoch': 1, 'head_best_macro_f1': 0.4357366771159875, 'finetune_best_macro_f1': 0.7916666666666667}
+2026-07-13 20:59:38,050 INFO phase=inner repeat=3 fold=3 task=7 inner=2 best={'head_best_epoch': 5, 'finetune_best_epoch': 3, 'head_best_macro_f1': 0.6, 'finetune_best_macro_f1': 0.6}
+2026-07-13 20:59:47,133 INFO phase=inner repeat=3 fold=3 task=7 inner=3 best={'head_best_epoch': 5, 'finetune_best_epoch': 1, 'head_best_macro_f1': 0.5488721804511278, 'finetune_best_macro_f1': 0.6419437340153453}
+2026-07-13 20:59:47,136 INFO phase=weights repeat=3 fold=3 scores={1: 0.6424242424242423, 3: 0.5132867132867133, 7: 0.6165601555987774} weights={1: 0.5230971502599917, 3: 0.04879957048251965, 7: 0.42810327925748864}
+2026-07-13 20:59:50,724 INFO phase=outer_model repeat=3 fold=3 task=1 checkpoint=outputs\models\minimap_v2_resnet18_safe_aug\resnet18_repeat_3_fold_3_task_1.pt
+2026-07-13 21:00:02,565 INFO phase=outer_model repeat=3 fold=3 task=3 checkpoint=outputs\models\minimap_v2_resnet18_safe_aug\resnet18_repeat_3_fold_3_task_3.pt
+2026-07-13 21:00:07,473 INFO phase=outer_model repeat=3 fold=3 task=7 checkpoint=outputs\models\minimap_v2_resnet18_safe_aug\resnet18_repeat_3_fold_3_task_7.pt
+2026-07-13 21:00:07,475 INFO phase=cv repeat=3/5 fold=4/5
+2026-07-13 21:00:14,534 INFO phase=inner repeat=3 fold=4 task=1 inner=1 best={'head_best_epoch': 1, 'finetune_best_epoch': 1, 'head_best_macro_f1': 0.32142857142857145, 'finetune_best_macro_f1': 0.32142857142857145}
+2026-07-13 21:00:23,824 INFO phase=inner repeat=3 fold=4 task=1 inner=2 best={'head_best_epoch': 9, 'finetune_best_epoch': 1, 'head_best_macro_f1': 0.6833333333333333, 'finetune_best_macro_f1': 0.6346153846153846}
+2026-07-13 21:00:32,720 INFO phase=inner repeat=3 fold=4 task=1 inner=3 best={'head_best_epoch': 1, 'finetune_best_epoch': 4, 'head_best_macro_f1': 0.32142857142857145, 'finetune_best_macro_f1': 0.6274509803921569}
+2026-07-13 21:00:44,741 INFO phase=inner repeat=3 fold=4 task=3 inner=1 best={'head_best_epoch': 3, 'finetune_best_epoch': 8, 'head_best_macro_f1': 0.45054945054945056, 'finetune_best_macro_f1': 0.6419437340153453}
+2026-07-13 21:00:54,870 INFO phase=inner repeat=3 fold=4 task=3 inner=2 best={'head_best_epoch': 6, 'finetune_best_epoch': 3, 'head_best_macro_f1': 0.5833333333333333, 'finetune_best_macro_f1': 0.7442455242966752}
+2026-07-13 21:01:03,850 INFO phase=inner repeat=3 fold=4 task=3 inner=3 best={'head_best_epoch': 7, 'finetune_best_epoch': 1, 'head_best_macro_f1': 0.52, 'finetune_best_macro_f1': 0.3333333333333333}
+2026-07-13 21:01:16,132 INFO phase=inner repeat=3 fold=4 task=7 inner=1 best={'head_best_epoch': 7, 'finetune_best_epoch': 7, 'head_best_macro_f1': 0.6011396011396011, 'finetune_best_macro_f1': 0.6011396011396011}
+2026-07-13 21:01:27,980 INFO phase=inner repeat=3 fold=4 task=7 inner=2 best={'head_best_epoch': 1, 'finetune_best_epoch': 10, 'head_best_macro_f1': 0.52, 'finetune_best_macro_f1': 0.4949494949494949}
+2026-07-13 21:01:40,009 INFO phase=inner repeat=3 fold=4 task=7 inner=3 best={'head_best_epoch': 6, 'finetune_best_epoch': 6, 'head_best_macro_f1': 0.44862155388471175, 'finetune_best_macro_f1': 0.5488721804511278}
+2026-07-13 21:01:40,014 INFO phase=weights repeat=3 fold=4 scores={1: 0.5378378378378379, 3: 0.5278344505974935, 7: 0.5396419437340154} weights={1: 0.35928513229811254, 3: 0.2642990412989506, 7: 0.3764158264029368}
+2026-07-13 21:01:42,031 INFO phase=outer_model repeat=3 fold=4 task=1 checkpoint=outputs\models\minimap_v2_resnet18_safe_aug\resnet18_repeat_3_fold_4_task_1.pt
+2026-07-13 21:01:49,117 INFO phase=outer_model repeat=3 fold=4 task=3 checkpoint=outputs\models\minimap_v2_resnet18_safe_aug\resnet18_repeat_3_fold_4_task_3.pt
+2026-07-13 21:01:59,744 INFO phase=outer_model repeat=3 fold=4 task=7 checkpoint=outputs\models\minimap_v2_resnet18_safe_aug\resnet18_repeat_3_fold_4_task_7.pt
+2026-07-13 21:01:59,746 INFO phase=cv repeat=3/5 fold=5/5
+2026-07-13 21:02:06,701 INFO phase=inner repeat=3 fold=5 task=1 inner=1 best={'head_best_epoch': 1, 'finetune_best_epoch': 1, 'head_best_macro_f1': 0.5907692307692307, 'finetune_best_macro_f1': 0.4242424242424242}
+2026-07-13 21:02:17,820 INFO phase=inner repeat=3 fold=5 task=1 inner=2 best={'head_best_epoch': 2, 'finetune_best_epoch': 7, 'head_best_macro_f1': 0.5263157894736842, 'finetune_best_macro_f1': 0.7246376811594203}
+2026-07-13 21:02:30,500 INFO phase=inner repeat=3 fold=5 task=1 inner=3 best={'head_best_epoch': 5, 'finetune_best_epoch': 7, 'head_best_macro_f1': 0.47384615384615386, 'finetune_best_macro_f1': 0.5476190476190476}
+2026-07-13 21:02:38,466 INFO phase=inner repeat=3 fold=5 task=3 inner=1 best={'head_best_epoch': 1, 'finetune_best_epoch': 3, 'head_best_macro_f1': 0.3333333333333333, 'finetune_best_macro_f1': 0.6491228070175439}
+2026-07-13 21:02:47,612 INFO phase=inner repeat=3 fold=5 task=3 inner=2 best={'head_best_epoch': 4, 'finetune_best_epoch': 2, 'head_best_macro_f1': 0.4357366771159875, 'finetune_best_macro_f1': 0.595959595959596}
+2026-07-13 21:02:56,652 INFO phase=inner repeat=3 fold=5 task=3 inner=3 best={'head_best_epoch': 8, 'finetune_best_epoch': 1, 'head_best_macro_f1': 0.52, 'finetune_best_macro_f1': 0.5396419437340154}
+2026-07-13 21:03:05,218 INFO phase=inner repeat=3 fold=5 task=7 inner=1 best={'head_best_epoch': 3, 'finetune_best_epoch': 2, 'head_best_macro_f1': 0.5238095238095238, 'finetune_best_macro_f1': 0.7}
+2026-07-13 21:03:15,340 INFO phase=inner repeat=3 fold=5 task=7 inner=2 best={'head_best_epoch': 1, 'finetune_best_epoch': 7, 'head_best_macro_f1': 0.3333333333333333, 'finetune_best_macro_f1': 0.4791666666666667}
+2026-07-13 21:03:25,025 INFO phase=inner repeat=3 fold=5 task=7 inner=3 best={'head_best_epoch': 8, 'finetune_best_epoch': 2, 'head_best_macro_f1': 0.6419437340153453, 'finetune_best_macro_f1': 0.6}
+2026-07-13 21:03:25,029 INFO phase=weights repeat=3 fold=5 scores={1: 0.5883830455259027, 3: 0.5468531468531468, 7: 0.5498749652681301} weights={1: 0.47745930958067967, 3: 0.25310817267130126, 7: 0.2694325177480191}
+2026-07-13 21:03:32,497 INFO phase=outer_model repeat=3 fold=5 task=1 checkpoint=outputs\models\minimap_v2_resnet18_safe_aug\resnet18_repeat_3_fold_5_task_1.pt
+2026-07-13 21:03:37,415 INFO phase=outer_model repeat=3 fold=5 task=3 checkpoint=outputs\models\minimap_v2_resnet18_safe_aug\resnet18_repeat_3_fold_5_task_3.pt
+2026-07-13 21:03:41,490 INFO phase=outer_model repeat=3 fold=5 task=7 checkpoint=outputs\models\minimap_v2_resnet18_safe_aug\resnet18_repeat_3_fold_5_task_7.pt
+2026-07-13 21:03:41,492 INFO phase=cv repeat=4/5 fold=1/5
+2026-07-13 21:03:50,884 INFO phase=inner repeat=4 fold=1 task=1 inner=1 best={'head_best_epoch': 10, 'finetune_best_epoch': 1, 'head_best_macro_f1': 0.6144927536231883, 'finetune_best_macro_f1': 0.6607142857142857}
+2026-07-13 21:04:03,913 INFO phase=inner repeat=4 fold=1 task=1 inner=2 best={'head_best_epoch': 3, 'finetune_best_epoch': 9, 'head_best_macro_f1': 0.5128205128205128, 'finetune_best_macro_f1': 0.6761363636363636}
+2026-07-13 21:04:12,546 INFO phase=inner repeat=4 fold=1 task=1 inner=3 best={'head_best_epoch': 4, 'finetune_best_epoch': 1, 'head_best_macro_f1': 0.7246376811594203, 'finetune_best_macro_f1': 0.6346153846153846}
+2026-07-13 21:04:21,654 INFO phase=inner repeat=4 fold=1 task=3 inner=1 best={'head_best_epoch': 8, 'finetune_best_epoch': 1, 'head_best_macro_f1': 0.595959595959596, 'finetune_best_macro_f1': 0.6266666666666667}
+2026-07-13 21:04:30,674 INFO phase=inner repeat=4 fold=1 task=3 inner=2 best={'head_best_epoch': 9, 'finetune_best_epoch': 1, 'head_best_macro_f1': 0.6419437340153453, 'finetune_best_macro_f1': 0.6491228070175439}
+2026-07-13 21:04:40,318 INFO phase=inner repeat=4 fold=1 task=3 inner=3 best={'head_best_epoch': 6, 'finetune_best_epoch': 2, 'head_best_macro_f1': 0.6266666666666667, 'finetune_best_macro_f1': 0.6}
+2026-07-13 21:04:54,460 INFO phase=inner repeat=4 fold=1 task=7 inner=1 best={'head_best_epoch': 1, 'finetune_best_epoch': 14, 'head_best_macro_f1': 0.52, 'finetune_best_macro_f1': 0.6266666666666667}
+2026-07-13 21:05:03,566 INFO phase=inner repeat=4 fold=1 task=7 inner=2 best={'head_best_epoch': 10, 'finetune_best_epoch': 1, 'head_best_macro_f1': 0.8, 'finetune_best_macro_f1': 0.7493734335839599}
+2026-07-13 21:05:16,267 INFO phase=inner repeat=4 fold=1 task=7 inner=3 best={'head_best_epoch': 4, 'finetune_best_epoch': 8, 'head_best_macro_f1': 0.4791666666666667, 'finetune_best_macro_f1': 0.6266666666666667}
+2026-07-13 21:05:16,271 INFO phase=weights repeat=4 fold=1 scores={1: 0.5705863085489682, 3: 0.5775837792171219, 7: 0.5628096764791606} weights={1: 0.3345643540814467, 3: 0.3677309029833574, 7: 0.2977047429351959}
+2026-07-13 21:05:20,553 INFO phase=outer_model repeat=4 fold=1 task=1 checkpoint=outputs\models\minimap_v2_resnet18_safe_aug\resnet18_repeat_4_fold_1_task_1.pt
+2026-07-13 21:05:27,843 INFO phase=outer_model repeat=4 fold=1 task=3 checkpoint=outputs\models\minimap_v2_resnet18_safe_aug\resnet18_repeat_4_fold_1_task_3.pt
+2026-07-13 21:05:37,595 INFO phase=outer_model repeat=4 fold=1 task=7 checkpoint=outputs\models\minimap_v2_resnet18_safe_aug\resnet18_repeat_4_fold_1_task_7.pt
+2026-07-13 21:05:37,597 INFO phase=cv repeat=4/5 fold=2/5
+2026-07-13 21:05:49,074 INFO phase=inner repeat=4 fold=2 task=1 inner=1 best={'head_best_epoch': 1, 'finetune_best_epoch': 8, 'head_best_macro_f1': 0.4, 'finetune_best_macro_f1': 0.6491228070175439}
+2026-07-13 21:05:58,487 INFO phase=inner repeat=4 fold=2 task=1 inner=2 best={'head_best_epoch': 6, 'finetune_best_epoch': 1, 'head_best_macro_f1': 0.849624060150376, 'finetune_best_macro_f1': 0.6419437340153453}
+2026-07-13 21:06:08,469 INFO phase=inner repeat=4 fold=2 task=1 inner=3 best={'head_best_epoch': 7, 'finetune_best_epoch': 1, 'head_best_macro_f1': 0.5263157894736842, 'finetune_best_macro_f1': 0.5907692307692307}
+2026-07-13 21:06:19,537 INFO phase=inner repeat=4 fold=2 task=3 inner=1 best={'head_best_epoch': 1, 'finetune_best_epoch': 9, 'head_best_macro_f1': 0.44862155388471175, 'finetune_best_macro_f1': 0.7}
+2026-07-13 21:06:28,552 INFO phase=inner repeat=4 fold=2 task=3 inner=2 best={'head_best_epoch': 8, 'finetune_best_epoch': 1, 'head_best_macro_f1': 0.5396419437340154, 'finetune_best_macro_f1': 0.4949494949494949}
+2026-07-13 21:06:38,277 INFO phase=inner repeat=4 fold=2 task=3 inner=3 best={'head_best_epoch': 1, 'finetune_best_epoch': 6, 'head_best_macro_f1': 0.5604395604395604, 'finetune_best_macro_f1': 0.595959595959596}
+2026-07-13 21:06:45,855 INFO phase=inner repeat=4 fold=2 task=7 inner=1 best={'head_best_epoch': 1, 'finetune_best_epoch': 2, 'head_best_macro_f1': 0.6011396011396011, 'finetune_best_macro_f1': 0.5604395604395604}
+2026-07-13 21:07:00,544 INFO phase=inner repeat=4 fold=2 task=7 inner=2 best={'head_best_epoch': 1, 'finetune_best_epoch': 14, 'head_best_macro_f1': 0.3333333333333333, 'finetune_best_macro_f1': 0.52}
+2026-07-13 21:07:11,320 INFO phase=inner repeat=4 fold=2 task=7 inner=3 best={'head_best_epoch': 7, 'finetune_best_epoch': 4, 'head_best_macro_f1': 0.6491228070175439, 'finetune_best_macro_f1': 0.6419437340153453}
+2026-07-13 21:07:11,324 INFO phase=weights repeat=4 fold=2 scores={1: 0.6261520737327189, 3: 0.5055413469735721, 7: 0.5661846496106786} weights={1: 0.623475915039994, 3: 0.049422565685362095, 7: 0.3271015192746438}
+2026-07-13 21:07:17,270 INFO phase=outer_model repeat=4 fold=2 task=1 checkpoint=outputs\models\minimap_v2_resnet18_safe_aug\resnet18_repeat_4_fold_2_task_1.pt
+2026-07-13 21:07:23,212 INFO phase=outer_model repeat=4 fold=2 task=3 checkpoint=outputs\models\minimap_v2_resnet18_safe_aug\resnet18_repeat_4_fold_2_task_3.pt
+2026-07-13 21:07:27,377 INFO phase=outer_model repeat=4 fold=2 task=7 checkpoint=outputs\models\minimap_v2_resnet18_safe_aug\resnet18_repeat_4_fold_2_task_7.pt
+2026-07-13 21:07:27,378 INFO phase=cv repeat=4/5 fold=3/5
+2026-07-13 21:07:40,448 INFO phase=inner repeat=4 fold=3 task=1 inner=1 best={'head_best_epoch': 5, 'finetune_best_epoch': 7, 'head_best_macro_f1': 0.4242424242424242, 'finetune_best_macro_f1': 0.6833333333333333}
+2026-07-13 21:07:54,812 INFO phase=inner repeat=4 fold=3 task=1 inner=2 best={'head_best_epoch': 5, 'finetune_best_epoch': 9, 'head_best_macro_f1': 0.6607142857142857, 'finetune_best_macro_f1': 0.6346153846153846}
+2026-07-13 21:08:03,542 INFO phase=inner repeat=4 fold=3 task=1 inner=3 best={'head_best_epoch': 4, 'finetune_best_epoch': 1, 'head_best_macro_f1': 0.595959595959596, 'finetune_best_macro_f1': 0.48717948717948717}
+2026-07-13 21:08:13,648 INFO phase=inner repeat=4 fold=3 task=3 inner=1 best={'head_best_epoch': 5, 'finetune_best_epoch': 3, 'head_best_macro_f1': 0.6266666666666667, 'finetune_best_macro_f1': 0.5238095238095238}
+2026-07-13 21:08:26,038 INFO phase=inner repeat=4 fold=3 task=3 inner=2 best={'head_best_epoch': 2, 'finetune_best_epoch': 10, 'head_best_macro_f1': 0.7493734335839599, 'finetune_best_macro_f1': 0.44862155388471175}
+2026-07-13 21:08:37,948 INFO phase=inner repeat=4 fold=3 task=3 inner=3 best={'head_best_epoch': 7, 'finetune_best_epoch': 6, 'head_best_macro_f1': 0.40476190476190477, 'finetune_best_macro_f1': 0.4373401534526854}
+2026-07-13 21:08:47,041 INFO phase=inner repeat=4 fold=3 task=7 inner=1 best={'head_best_epoch': 1, 'finetune_best_epoch': 5, 'head_best_macro_f1': 0.4791666666666667, 'finetune_best_macro_f1': 0.5488721804511278}
+2026-07-13 21:08:58,523 INFO phase=inner repeat=4 fold=3 task=7 inner=2 best={'head_best_epoch': 2, 'finetune_best_epoch': 8, 'head_best_macro_f1': 0.4373401534526854, 'finetune_best_macro_f1': 0.6266666666666667}
+2026-07-13 21:09:09,191 INFO phase=inner repeat=4 fold=3 task=7 inner=3 best={'head_best_epoch': 1, 'finetune_best_epoch': 8, 'head_best_macro_f1': 0.6491228070175439, 'finetune_best_macro_f1': 0.4791666666666667}
+2026-07-13 21:09:09,195 INFO phase=weights repeat=4 fold=3 scores={1: 0.6338383838383839, 3: 0.4762038862292312, 7: 0.47972027972027975} weights={1: 0.8699934340118188, 3: 0.0650032829940906, 7: 0.0650032829940906}
+2026-07-13 21:09:19,231 INFO phase=outer_model repeat=4 fold=3 task=1 checkpoint=outputs\models\minimap_v2_resnet18_safe_aug\resnet18_repeat_4_fold_3_task_1.pt
+2026-07-13 21:09:28,275 INFO phase=outer_model repeat=4 fold=3 task=3 checkpoint=outputs\models\minimap_v2_resnet18_safe_aug\resnet18_repeat_4_fold_3_task_3.pt
+2026-07-13 21:09:35,662 INFO phase=outer_model repeat=4 fold=3 task=7 checkpoint=outputs\models\minimap_v2_resnet18_safe_aug\resnet18_repeat_4_fold_3_task_7.pt
+2026-07-13 21:09:35,666 INFO phase=cv repeat=4/5 fold=4/5
+2026-07-13 21:09:43,411 INFO phase=inner repeat=4 fold=4 task=1 inner=1 best={'head_best_epoch': 1, 'finetune_best_epoch': 2, 'head_best_macro_f1': 0.6274509803921569, 'finetune_best_macro_f1': 0.5681818181818181}
+2026-07-13 21:09:50,447 INFO phase=inner repeat=4 fold=4 task=1 inner=2 best={'head_best_epoch': 1, 'finetune_best_epoch': 1, 'head_best_macro_f1': 0.391025641025641, 'finetune_best_macro_f1': 0.3522727272727273}
+2026-07-13 21:10:00,354 INFO phase=inner repeat=4 fold=4 task=1 inner=3 best={'head_best_epoch': 1, 'finetune_best_epoch': 6, 'head_best_macro_f1': 0.5777777777777777, 'finetune_best_macro_f1': 0.6833333333333333}
+2026-07-13 21:10:13,863 INFO phase=inner repeat=4 fold=4 task=3 inner=1 best={'head_best_epoch': 2, 'finetune_best_epoch': 12, 'head_best_macro_f1': 0.696969696969697, 'finetune_best_macro_f1': 0.849624060150376}
+2026-07-13 21:10:23,450 INFO phase=inner repeat=4 fold=4 task=3 inner=2 best={'head_best_epoch': 8, 'finetune_best_epoch': 2, 'head_best_macro_f1': 0.6703296703296704, 'finetune_best_macro_f1': 0.7}
+2026-07-13 21:10:37,098 INFO phase=inner repeat=4 fold=4 task=3 inner=3 best={'head_best_epoch': 4, 'finetune_best_epoch': 10, 'head_best_macro_f1': 0.4373401534526854, 'finetune_best_macro_f1': 0.52}
+2026-07-13 21:10:47,170 INFO phase=inner repeat=4 fold=4 task=7 inner=1 best={'head_best_epoch': 8, 'finetune_best_epoch': 3, 'head_best_macro_f1': 0.3732193732193732, 'finetune_best_macro_f1': 0.4949494949494949}
+2026-07-13 21:10:56,502 INFO phase=inner repeat=4 fold=4 task=7 inner=2 best={'head_best_epoch': 1, 'finetune_best_epoch': 5, 'head_best_macro_f1': 0.3333333333333333, 'finetune_best_macro_f1': 0.41333333333333333}
+2026-07-13 21:11:11,773 INFO phase=inner repeat=4 fold=4 task=7 inner=3 best={'head_best_epoch': 8, 'finetune_best_epoch': 12, 'head_best_macro_f1': 0.7, 'finetune_best_macro_f1': 0.5833333333333333}
+2026-07-13 21:11:11,777 INFO phase=weights repeat=4 fold=4 scores={1: 0.45344880915558305, 3: 0.5737425404944586, 7: 0.4660734149054505} weights={1: 0.10667515460167339, 3: 0.7866496907966531, 7: 0.10667515460167339}
+2026-07-13 21:11:14,558 INFO phase=outer_model repeat=4 fold=4 task=1 checkpoint=outputs\models\minimap_v2_resnet18_safe_aug\resnet18_repeat_4_fold_4_task_1.pt
+2026-07-13 21:11:25,850 INFO phase=outer_model repeat=4 fold=4 task=3 checkpoint=outputs\models\minimap_v2_resnet18_safe_aug\resnet18_repeat_4_fold_4_task_3.pt
+2026-07-13 21:11:36,380 INFO phase=outer_model repeat=4 fold=4 task=7 checkpoint=outputs\models\minimap_v2_resnet18_safe_aug\resnet18_repeat_4_fold_4_task_7.pt
+2026-07-13 21:11:36,382 INFO phase=cv repeat=4/5 fold=5/5
+2026-07-13 21:11:45,191 INFO phase=inner repeat=4 fold=5 task=1 inner=1 best={'head_best_epoch': 4, 'finetune_best_epoch': 1, 'head_best_macro_f1': 0.7338935574229692, 'finetune_best_macro_f1': 0.6274509803921569}
+2026-07-13 21:11:55,014 INFO phase=inner repeat=4 fold=5 task=1 inner=2 best={'head_best_epoch': 6, 'finetune_best_epoch': 2, 'head_best_macro_f1': 0.5210084033613445, 'finetune_best_macro_f1': 0.6761363636363636}
+2026-07-13 21:12:04,465 INFO phase=inner repeat=4 fold=5 task=1 inner=3 best={'head_best_epoch': 3, 'finetune_best_epoch': 3, 'head_best_macro_f1': 0.5263157894736842, 'finetune_best_macro_f1': 0.6833333333333333}
+2026-07-13 21:12:19,195 INFO phase=inner repeat=4 fold=5 task=3 inner=1 best={'head_best_epoch': 4, 'finetune_best_epoch': 12, 'head_best_macro_f1': 0.5604395604395604, 'finetune_best_macro_f1': 0.7}
+2026-07-13 21:12:32,765 INFO phase=inner repeat=4 fold=5 task=3 inner=2 best={'head_best_epoch': 1, 'finetune_best_epoch': 13, 'head_best_macro_f1': 0.40476190476190477, 'finetune_best_macro_f1': 0.7}
+2026-07-13 21:12:41,341 INFO phase=inner repeat=4 fold=5 task=3 inner=3 best={'head_best_epoch': 4, 'finetune_best_epoch': 1, 'head_best_macro_f1': 0.6875, 'finetune_best_macro_f1': 0.7493734335839599}
+2026-07-13 21:12:49,345 INFO phase=inner repeat=4 fold=5 task=7 inner=1 best={'head_best_epoch': 1, 'finetune_best_epoch': 3, 'head_best_macro_f1': 0.4357366771159875, 'finetune_best_macro_f1': 0.5604395604395604}
+2026-07-13 21:13:00,313 INFO phase=inner repeat=4 fold=5 task=7 inner=2 best={'head_best_epoch': 7, 'finetune_best_epoch': 4, 'head_best_macro_f1': 0.5238095238095238, 'finetune_best_macro_f1': 0.3939393939393939}
+2026-07-13 21:13:08,352 INFO phase=inner repeat=4 fold=5 task=7 inner=3 best={'head_best_epoch': 3, 'finetune_best_epoch': 1, 'head_best_macro_f1': 0.5833333333333333, 'finetune_best_macro_f1': 0.5396419437340154}
+2026-07-13 21:13:08,356 INFO phase=weights repeat=4 fold=5 scores={1: 0.6629318394024276, 3: 0.6832453459294248, 7: 0.4032395566922421} weights={1: 0.4574460299882011, 3: 0.5144780560795718, 7: 0.028075913932227133}
+2026-07-13 21:13:13,431 INFO phase=outer_model repeat=4 fold=5 task=1 checkpoint=outputs\models\minimap_v2_resnet18_safe_aug\resnet18_repeat_4_fold_5_task_1.pt
+2026-07-13 21:13:26,272 INFO phase=outer_model repeat=4 fold=5 task=3 checkpoint=outputs\models\minimap_v2_resnet18_safe_aug\resnet18_repeat_4_fold_5_task_3.pt
+2026-07-13 21:13:31,181 INFO phase=outer_model repeat=4 fold=5 task=7 checkpoint=outputs\models\minimap_v2_resnet18_safe_aug\resnet18_repeat_4_fold_5_task_7.pt
+2026-07-13 21:13:31,183 INFO phase=cv repeat=5/5 fold=1/5
+2026-07-13 21:13:41,060 INFO phase=inner repeat=5 fold=1 task=1 inner=1 best={'head_best_epoch': 3, 'finetune_best_epoch': 4, 'head_best_macro_f1': 0.7, 'finetune_best_macro_f1': 0.5238095238095238}
+2026-07-13 21:13:50,653 INFO phase=inner repeat=5 fold=1 task=1 inner=2 best={'head_best_epoch': 10, 'finetune_best_epoch': 1, 'head_best_macro_f1': 0.6833333333333333, 'finetune_best_macro_f1': 0.5777777777777777}
+2026-07-13 21:14:01,589 INFO phase=inner repeat=5 fold=1 task=1 inner=3 best={'head_best_epoch': 3, 'finetune_best_epoch': 5, 'head_best_macro_f1': 0.5043478260869565, 'finetune_best_macro_f1': 0.6144927536231883}
+2026-07-13 21:14:12,680 INFO phase=inner repeat=5 fold=1 task=3 inner=1 best={'head_best_epoch': 6, 'finetune_best_epoch': 4, 'head_best_macro_f1': 0.6266666666666667, 'finetune_best_macro_f1': 0.5488721804511278}
+2026-07-13 21:14:21,337 INFO phase=inner repeat=5 fold=1 task=3 inner=2 best={'head_best_epoch': 4, 'finetune_best_epoch': 1, 'head_best_macro_f1': 0.5604395604395604, 'finetune_best_macro_f1': 0.5488721804511278}
+2026-07-13 21:14:28,241 INFO phase=inner repeat=5 fold=1 task=3 inner=3 best={'head_best_epoch': 1, 'finetune_best_epoch': 1, 'head_best_macro_f1': 0.52, 'finetune_best_macro_f1': 0.5396419437340154}
+2026-07-13 21:14:36,277 INFO phase=inner repeat=5 fold=1 task=7 inner=1 best={'head_best_epoch': 3, 'finetune_best_epoch': 1, 'head_best_macro_f1': 0.6419437340153453, 'finetune_best_macro_f1': 0.6491228070175439}
+2026-07-13 21:14:44,473 INFO phase=inner repeat=5 fold=1 task=7 inner=2 best={'head_best_epoch': 3, 'finetune_best_epoch': 1, 'head_best_macro_f1': 0.5488721804511278, 'finetune_best_macro_f1': 0.52}
+2026-07-13 21:14:53,708 INFO phase=inner repeat=5 fold=1 task=7 inner=3 best={'head_best_epoch': 8, 'finetune_best_epoch': 1, 'head_best_macro_f1': 0.5604395604395604, 'finetune_best_macro_f1': 0.6}
+2026-07-13 21:14:53,712 INFO phase=weights repeat=5 fold=1 scores={1: 0.5606060606060606, 3: 0.5099971838918614, 7: 0.5343489508479448} weights={1: 0.5774479919200437, 3: 0.0952789186668073, 7: 0.32727308941314903}
+2026-07-13 21:14:59,848 INFO phase=outer_model repeat=5 fold=1 task=1 checkpoint=outputs\models\minimap_v2_resnet18_safe_aug\resnet18_repeat_5_fold_1_task_1.pt
+2026-07-13 21:15:03,939 INFO phase=outer_model repeat=5 fold=1 task=3 checkpoint=outputs\models\minimap_v2_resnet18_safe_aug\resnet18_repeat_5_fold_1_task_3.pt
+2026-07-13 21:15:07,306 INFO phase=outer_model repeat=5 fold=1 task=7 checkpoint=outputs\models\minimap_v2_resnet18_safe_aug\resnet18_repeat_5_fold_1_task_7.pt
+2026-07-13 21:15:07,309 INFO phase=cv repeat=5/5 fold=2/5
+2026-07-13 21:15:17,017 INFO phase=inner repeat=5 fold=2 task=1 inner=1 best={'head_best_epoch': 9, 'finetune_best_epoch': 2, 'head_best_macro_f1': 0.6, 'finetune_best_macro_f1': 0.6419437340153453}
+2026-07-13 21:15:29,006 INFO phase=inner repeat=5 fold=2 task=1 inner=2 best={'head_best_epoch': 3, 'finetune_best_epoch': 7, 'head_best_macro_f1': 0.5043478260869565, 'finetune_best_macro_f1': 0.5210084033613445}
+2026-07-13 21:15:42,128 INFO phase=inner repeat=5 fold=2 task=1 inner=3 best={'head_best_epoch': 1, 'finetune_best_epoch': 11, 'head_best_macro_f1': 0.3448275862068966, 'finetune_best_macro_f1': 0.5777777777777777}
+2026-07-13 21:15:51,685 INFO phase=inner repeat=5 fold=2 task=3 inner=1 best={'head_best_epoch': 8, 'finetune_best_epoch': 2, 'head_best_macro_f1': 0.6, 'finetune_best_macro_f1': 0.6491228070175439}
+2026-07-13 21:16:00,856 INFO phase=inner repeat=5 fold=2 task=3 inner=2 best={'head_best_epoch': 4, 'finetune_best_epoch': 2, 'head_best_macro_f1': 0.561128526645768, 'finetune_best_macro_f1': 0.5238095238095238}
+2026-07-13 21:16:13,895 INFO phase=inner repeat=5 fold=2 task=3 inner=3 best={'head_best_epoch': 7, 'finetune_best_epoch': 8, 'head_best_macro_f1': 0.6491228070175439, 'finetune_best_macro_f1': 0.4791666666666667}
+2026-07-13 21:16:22,423 INFO phase=inner repeat=5 fold=2 task=7 inner=1 best={'head_best_epoch': 1, 'finetune_best_epoch': 4, 'head_best_macro_f1': 0.52, 'finetune_best_macro_f1': 0.52}
+2026-07-13 21:16:32,654 INFO phase=inner repeat=5 fold=2 task=7 inner=2 best={'head_best_epoch': 1, 'finetune_best_epoch': 7, 'head_best_macro_f1': 0.3333333333333333, 'finetune_best_macro_f1': 0.4791666666666667}
+2026-07-13 21:16:45,203 INFO phase=inner repeat=5 fold=2 task=7 inner=3 best={'head_best_epoch': 1, 'finetune_best_epoch': 11, 'head_best_macro_f1': 0.3103448275862069, 'finetune_best_macro_f1': 0.5396419437340154}
+2026-07-13 21:16:45,206 INFO phase=weights repeat=5 fold=2 scores={1: 0.5332339791356184, 3: 0.4857142857142857, 7: 0.4642857142857143} weights={1: 0.6243001119820825, 3: 0.18784994400895874, 7: 0.18784994400895874}
+2026-07-13 21:16:53,590 INFO phase=outer_model repeat=5 fold=2 task=1 checkpoint=outputs\models\minimap_v2_resnet18_safe_aug\resnet18_repeat_5_fold_2_task_1.pt
+2026-07-13 21:17:01,535 INFO phase=outer_model repeat=5 fold=2 task=3 checkpoint=outputs\models\minimap_v2_resnet18_safe_aug\resnet18_repeat_5_fold_2_task_3.pt
+2026-07-13 21:17:08,151 INFO phase=outer_model repeat=5 fold=2 task=7 checkpoint=outputs\models\minimap_v2_resnet18_safe_aug\resnet18_repeat_5_fold_2_task_7.pt
+2026-07-13 21:17:08,153 INFO phase=cv repeat=5/5 fold=3/5
+2026-07-13 21:17:17,014 INFO phase=inner repeat=5 fold=3 task=1 inner=1 best={'head_best_epoch': 3, 'finetune_best_epoch': 2, 'head_best_macro_f1': 0.7338935574229692, 'finetune_best_macro_f1': 0.6274509803921569}
+2026-07-13 21:17:26,202 INFO phase=inner repeat=5 fold=3 task=1 inner=2 best={'head_best_epoch': 10, 'finetune_best_epoch': 1, 'head_best_macro_f1': 0.6607142857142857, 'finetune_best_macro_f1': 0.7840909090909092}
+2026-07-13 21:17:37,789 INFO phase=inner repeat=5 fold=3 task=1 inner=3 best={'head_best_epoch': 10, 'finetune_best_epoch': 5, 'head_best_macro_f1': 0.631578947368421, 'finetune_best_macro_f1': 0.6761363636363636}
+2026-07-13 21:17:45,818 INFO phase=inner repeat=5 fold=3 task=3 inner=1 best={'head_best_epoch': 3, 'finetune_best_epoch': 1, 'head_best_macro_f1': 0.48717948717948717, 'finetune_best_macro_f1': 0.6011396011396011}
+2026-07-13 21:17:54,926 INFO phase=inner repeat=5 fold=3 task=3 inner=2 best={'head_best_epoch': 10, 'finetune_best_epoch': 1, 'head_best_macro_f1': 0.52, 'finetune_best_macro_f1': 0.6419437340153453}
+2026-07-13 21:18:04,029 INFO phase=inner repeat=5 fold=3 task=3 inner=3 best={'head_best_epoch': 6, 'finetune_best_epoch': 1, 'head_best_macro_f1': 0.5604395604395604, 'finetune_best_macro_f1': 0.696969696969697}
+2026-07-13 21:18:16,465 INFO phase=inner repeat=5 fold=3 task=7 inner=1 best={'head_best_epoch': 9, 'finetune_best_epoch': 7, 'head_best_macro_f1': 0.5488721804511278, 'finetune_best_macro_f1': 0.6266666666666667}
+2026-07-13 21:18:27,688 INFO phase=inner repeat=5 fold=3 task=7 inner=2 best={'head_best_epoch': 7, 'finetune_best_epoch': 5, 'head_best_macro_f1': 0.44862155388471175, 'finetune_best_macro_f1': 0.6875}
+2026-07-13 21:18:36,123 INFO phase=inner repeat=5 fold=3 task=7 inner=3 best={'head_best_epoch': 2, 'finetune_best_epoch': 3, 'head_best_macro_f1': 0.3333333333333333, 'finetune_best_macro_f1': 0.696969696969697}
+2026-07-13 21:18:36,127 INFO phase=weights repeat=5 fold=3 scores={1: 0.6110421836228288, 3: 0.5688416211555045, 7: 0.513888888888889} weights={1: 0.5730538267354035, 3: 0.3552699807834145, 7: 0.07167619248118205}
+2026-07-13 21:18:45,922 INFO phase=outer_model repeat=5 fold=3 task=1 checkpoint=outputs\models\minimap_v2_resnet18_safe_aug\resnet18_repeat_5_fold_3_task_1.pt
+2026-07-13 21:18:51,577 INFO phase=outer_model repeat=5 fold=3 task=3 checkpoint=outputs\models\minimap_v2_resnet18_safe_aug\resnet18_repeat_5_fold_3_task_3.pt
+2026-07-13 21:19:01,043 INFO phase=outer_model repeat=5 fold=3 task=7 checkpoint=outputs\models\minimap_v2_resnet18_safe_aug\resnet18_repeat_5_fold_3_task_7.pt
+2026-07-13 21:19:01,045 INFO phase=cv repeat=5/5 fold=4/5
+2026-07-13 21:19:11,144 INFO phase=inner repeat=5 fold=4 task=1 inner=1 best={'head_best_epoch': 1, 'finetune_best_epoch': 6, 'head_best_macro_f1': 0.5681818181818181, 'finetune_best_macro_f1': 0.5476190476190476}
+2026-07-13 21:19:20,549 INFO phase=inner repeat=5 fold=4 task=1 inner=2 best={'head_best_epoch': 10, 'finetune_best_epoch': 1, 'head_best_macro_f1': 0.6761363636363636, 'finetune_best_macro_f1': 0.6274509803921569}
+2026-07-13 21:19:30,194 INFO phase=inner repeat=5 fold=4 task=1 inner=3 best={'head_best_epoch': 8, 'finetune_best_epoch': 1, 'head_best_macro_f1': 0.8347826086956522, 'finetune_best_macro_f1': 0.7368421052631579}
+2026-07-13 21:19:39,591 INFO phase=inner repeat=5 fold=4 task=3 inner=1 best={'head_best_epoch': 3, 'finetune_best_epoch': 3, 'head_best_macro_f1': 0.5396419437340154, 'finetune_best_macro_f1': 0.48717948717948717}
+2026-07-13 21:19:47,036 INFO phase=inner repeat=5 fold=4 task=3 inner=2 best={'head_best_epoch': 1, 'finetune_best_epoch': 2, 'head_best_macro_f1': 0.4373401534526854, 'finetune_best_macro_f1': 0.6}
+2026-07-13 21:20:00,105 INFO phase=inner repeat=5 fold=4 task=3 inner=3 best={'head_best_epoch': 1, 'finetune_best_epoch': 12, 'head_best_macro_f1': 0.5604395604395604, 'finetune_best_macro_f1': 0.4949494949494949}
+2026-07-13 21:20:11,006 INFO phase=inner repeat=5 fold=4 task=7 inner=1 best={'head_best_epoch': 2, 'finetune_best_epoch': 7, 'head_best_macro_f1': 0.4949494949494949, 'finetune_best_macro_f1': 0.5396419437340154}
+2026-07-13 21:20:19,984 INFO phase=inner repeat=5 fold=4 task=7 inner=2 best={'head_best_epoch': 2, 'finetune_best_epoch': 4, 'head_best_macro_f1': 0.45054945054945056, 'finetune_best_macro_f1': 0.5488721804511278}
+2026-07-13 21:20:31,253 INFO phase=inner repeat=5 fold=4 task=7 inner=3 best={'head_best_epoch': 6, 'finetune_best_epoch': 5, 'head_best_macro_f1': 0.5, 'finetune_best_macro_f1': 0.7}
+2026-07-13 21:20:31,257 INFO phase=weights repeat=5 fold=4 scores={1: 0.575682382133995, 3: 0.4714407502131287, 7: 0.5396419437340154} weights={1: 0.6038921941914333, 3: 0.07979296860955659, 7: 0.3163148371990101}
+2026-07-13 21:20:38,723 INFO phase=outer_model repeat=5 fold=4 task=1 checkpoint=outputs\models\minimap_v2_resnet18_safe_aug\resnet18_repeat_5_fold_4_task_1.pt
+2026-07-13 21:20:41,977 INFO phase=outer_model repeat=5 fold=4 task=3 checkpoint=outputs\models\minimap_v2_resnet18_safe_aug\resnet18_repeat_5_fold_4_task_3.pt
+2026-07-13 21:20:47,796 INFO phase=outer_model repeat=5 fold=4 task=7 checkpoint=outputs\models\minimap_v2_resnet18_safe_aug\resnet18_repeat_5_fold_4_task_7.pt
+2026-07-13 21:20:47,798 INFO phase=cv repeat=5/5 fold=5/5
+2026-07-13 21:20:55,392 INFO phase=inner repeat=5 fold=5 task=1 inner=1 best={'head_best_epoch': 2, 'finetune_best_epoch': 1, 'head_best_macro_f1': 0.6144927536231883, 'finetune_best_macro_f1': 0.5476190476190476}
+2026-07-13 21:21:02,954 INFO phase=inner repeat=5 fold=5 task=1 inner=2 best={'head_best_epoch': 1, 'finetune_best_epoch': 2, 'head_best_macro_f1': 0.3333333333333333, 'finetune_best_macro_f1': 0.6011396011396011}
+2026-07-13 21:21:12,817 INFO phase=inner repeat=5 fold=5 task=1 inner=3 best={'head_best_epoch': 10, 'finetune_best_epoch': 1, 'head_best_macro_f1': 0.5681818181818181, 'finetune_best_macro_f1': 0.5043478260869565}
+2026-07-13 21:21:20,706 INFO phase=inner repeat=5 fold=5 task=3 inner=1 best={'head_best_epoch': 3, 'finetune_best_epoch': 1, 'head_best_macro_f1': 0.52, 'finetune_best_macro_f1': 0.5396419437340154}
+2026-07-13 21:21:33,113 INFO phase=inner repeat=5 fold=5 task=3 inner=2 best={'head_best_epoch': 3, 'finetune_best_epoch': 9, 'head_best_macro_f1': 0.5604395604395604, 'finetune_best_macro_f1': 0.696969696969697}
+2026-07-13 21:21:47,245 INFO phase=inner repeat=5 fold=5 task=3 inner=3 best={'head_best_epoch': 3, 'finetune_best_epoch': 12, 'head_best_macro_f1': 0.40476190476190477, 'finetune_best_macro_f1': 0.6875}
+2026-07-13 21:21:58,033 INFO phase=inner repeat=5 fold=5 task=7 inner=1 best={'head_best_epoch': 3, 'finetune_best_epoch': 6, 'head_best_macro_f1': 0.3939393939393939, 'finetune_best_macro_f1': 0.7442455242966752}
+2026-07-13 21:22:09,374 INFO phase=inner repeat=5 fold=5 task=7 inner=2 best={'head_best_epoch': 1, 'finetune_best_epoch': 9, 'head_best_macro_f1': 0.4791666666666667, 'finetune_best_macro_f1': 0.696969696969697}
+2026-07-13 21:22:16,159 INFO phase=inner repeat=5 fold=5 task=7 inner=3 best={'head_best_epoch': 1, 'finetune_best_epoch': 1, 'head_best_macro_f1': 0.4357366771159875, 'finetune_best_macro_f1': 0.4357366771159875}
+2026-07-13 21:22:16,163 INFO phase=weights repeat=5 fold=5 scores={1: 0.4873737373737374, 3: 0.5822890559732665, 7: 0.6180555555555556} weights={1: 0.04754103243871197, 3: 0.3912106679376049, 7: 0.5612482996236831}
+2026-07-13 21:22:18,857 INFO phase=outer_model repeat=5 fold=5 task=1 checkpoint=outputs\models\minimap_v2_resnet18_safe_aug\resnet18_repeat_5_fold_5_task_1.pt
+2026-07-13 21:22:28,629 INFO phase=outer_model repeat=5 fold=5 task=3 checkpoint=outputs\models\minimap_v2_resnet18_safe_aug\resnet18_repeat_5_fold_5_task_3.pt
+2026-07-13 21:22:34,324 INFO phase=outer_model repeat=5 fold=5 task=7 checkpoint=outputs\models\minimap_v2_resnet18_safe_aug\resnet18_repeat_5_fold_5_task_7.pt

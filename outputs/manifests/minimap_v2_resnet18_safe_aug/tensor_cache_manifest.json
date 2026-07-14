@@ -1,0 +1,2264 @@
+{
+  "cache_path": "outputs\\cache\\minimap_v2_resnet18_safe_aug\\image_tensors_270f17680e47f5b7.pt",
+  "dtype": "torch.float32",
+  "items": [
+    {
+      "dtype": "float32",
+      "image_checksum": "59be7d3f8bcb293da64ba5b1a16ad397fd8c00504be162463dd932e0035255c0",
+      "shape": [
+        3,
+        224,
+        224
+      ],
+      "source_image": "dataset\\minimaps_v2\\task_01\\subject_00001_task_01_v2.png"
+    },
+    {
+      "dtype": "float32",
+      "image_checksum": "01bacb266724de7859b37ec15ffbc46af18aba57c9d1e7142e514095dae6af7a",
+      "shape": [
+        3,
+        224,
+        224
+      ],
+      "source_image": "dataset\\minimaps_v2\\task_01\\subject_00002_task_01_v2.png"
+    },
+    {
+      "dtype": "float32",
+      "image_checksum": "a132fb07b44c177078adf16be8c09c347a1baf0e4e1a798de427e8e485eeecc3",
+      "shape": [
+        3,
+        224,
+        224
+      ],
+      "source_image": "dataset\\minimaps_v2\\task_01\\subject_00003_task_01_v2.png"
+    },
+    {
+      "dtype": "float32",
+      "image_checksum": "4916c18ce4ccde7fb6fdb7bf0992236ce84f022a6437270343e9bde552196b05",
+      "shape": [
+        3,
+        224,
+        224
+      ],
+      "source_image": "dataset\\minimaps_v2\\task_01\\subject_00004_task_01_v2.png"
+    },
+    {
+      "dtype": "float32",
+      "image_checksum": "4a4e4c76c2e089412220a0aa14dde63455e314dc209c79388250317a19dde0bb",
+      "shape": [
+        3,
+        224,
+        224
+      ],
+      "source_image": "dataset\\minimaps_v2\\task_01\\subject_00005_task_01_v2.png"
+    },
+    {
+      "dtype": "float32",
+      "image_checksum": "2b5280abc7a712100c13edf31987e2d73fc982c03a3a643c4ab5bd129f93a3c1",
+      "shape": [
+        3,
+        224,
+        224
+      ],
+      "source_image": "dataset\\minimaps_v2\\task_01\\subject_00006_task_01_v2.png"
+    },
+    {
+      "dtype": "float32",
+      "image_checksum": "0586ffe2b402bf2abb9e99690d26ea7cf5a1d0312fd1ebf4afca9f66eb46d24b",
+      "shape": [
+        3,
+        224,
+        224
+      ],
+      "source_image": "dataset\\minimaps_v2\\task_01\\subject_00007_task_01_v2.png"
+    },
+    {
+      "dtype": "float32",
+      "image_checksum": "522cb8da7af93a8290aaebe80d9920104f2dc906e6797073b2d9daf3cb568e76",
+      "shape": [
+        3,
+        224,
+        224
+      ],
+      "source_image": "dataset\\minimaps_v2\\task_01\\subject_00008_task_01_v2.png"
+    },
+    {
+      "dtype": "float32",
+      "image_checksum": "6a24cea78eadff32e3807bbaf2fa630c5d7ebce5b45eaa781771543457635007",
+      "shape": [
+        3,
+        224,
+        224
+      ],
+      "source_image": "dataset\\minimaps_v2\\task_01\\subject_00009_task_01_v2.png"
+    },
+    {
+      "dtype": "float32",
+      "image_checksum": "4b77c11e854d5bbc40098894181d57080d2d6912389f0912e2673a9cb8888494",
+      "shape": [
+        3,
+        224,
+        224
+      ],
+      "source_image": "dataset\\minimaps_v2\\task_01\\subject_00010_task_01_v2.png"
+    },
+    {
+      "dtype": "float32",
+      "image_checksum": "2a4ebd60c1b354ed8a3e619108a8dc9353e2fbda0ce1000868e973f5ccabca1f",
+      "shape": [
+        3,
+        224,
+        224
+      ],
+      "source_image": "dataset\\minimaps_v2\\task_01\\subject_00013_task_01_v2.png"
+    },
+    {
+      "dtype": "float32",
+      "image_checksum": "26fc066da74ee8ef333aa86bc71ea59f2c1e6db39c4d7f73a22538f135d951cc",
+      "shape": [
+        3,
+        224,
+        224
+      ],
+      "source_image": "dataset\\minimaps_v2\\task_01\\subject_00014_task_01_v2.png"
+    },
+    {
+      "dtype": "float32",
+      "image_checksum": "7604a364e2f95ab46448e652d7710d67b5bb238221071d1f6798c1c7ba3d4abb",
+      "shape": [
+        3,
+        224,
+        224
+      ],
+      "source_image": "dataset\\minimaps_v2\\task_01\\subject_00015_task_01_v2.png"
+    },
+    {
+      "dtype": "float32",
+      "image_checksum": "5d491f78fa5359d99d6ff35b22a1468c5c0acfce3660f7e264ba6fbecdafd961",
+      "shape": [
+        3,
+        224,
+        224
+      ],
+      "source_image": "dataset\\minimaps_v2\\task_01\\subject_00016_task_01_v2.png"
+    },
+    {
+      "dtype": "float32",
+      "image_checksum": "65af9b22a991b84fdfd1dfe3c1351521201b1e07aed243ff6bd2ea7dcdf1c152",
+      "shape": [
+        3,
+        224,
+        224
+      ],
+      "source_image": "dataset\\minimaps_v2\\task_01\\subject_00017_task_01_v2.png"
+    },
+    {
+      "dtype": "float32",
+      "image_checksum": "d5e1dd0c00f504bc63b1370c43abda0a02e675c0ae0cbbcb34e3379de2dbb1c4",
+      "shape": [
+        3,
+        224,
+        224
+      ],
+      "source_image": "dataset\\minimaps_v2\\task_01\\subject_00018_task_01_v2.png"
+    },
+    {
+      "dtype": "float32",
+      "image_checksum": "240517a5dc8101f5b845755674e32e7871335e2be18331afcf520245663ef955",
+      "shape": [
+        3,
+        224,
+        224
+      ],
+      "source_image": "dataset\\minimaps_v2\\task_01\\subject_00019_task_01_v2.png"
+    },
+    {
+      "dtype": "float32",
+      "image_checksum": "141290aaf267617657aa7b47a6f0f650b77e0a13ce9d69b14ad0d474efaa9597",
+      "shape": [
+        3,
+        224,
+        224
+      ],
+      "source_image": "dataset\\minimaps_v2\\task_01\\subject_00020_task_01_v2.png"
+    },
+    {
+      "dtype": "float32",
+      "image_checksum": "d47cafa66908b8af96c0c73e4b166b733253f7224d46a4c49edc3e4d8c898aa8",
+      "shape": [
+        3,
+        224,
+        224
+      ],
+      "source_image": "dataset\\minimaps_v2\\task_01\\subject_00022_task_01_v2.png"
+    },
+    {
+      "dtype": "float32",
+      "image_checksum": "88a0eac3792e23a3e3611525343e41b045e4bb06cf650d14740a26800e748eef",
+      "shape": [
+        3,
+        224,
+        224
+      ],
+      "source_image": "dataset\\minimaps_v2\\task_01\\subject_00023_task_01_v2.png"
+    },
+    {
+      "dtype": "float32",
+      "image_checksum": "aa5f77214d8a6edb6b8b0eea1b7d0f83fbb32985d4159f46106a186c767ef1cd",
+      "shape": [
+        3,
+        224,
+        224
+      ],
+      "source_image": "dataset\\minimaps_v2\\task_01\\subject_00024_task_01_v2.png"
+    },
+    {
+      "dtype": "float32",
+      "image_checksum": "4c54b2ae64de2edaa043d7a07a78ce5bf73d6784dee79e05f1787db5871699e0",
+      "shape": [
+        3,
+        224,
+        224
+      ],
+      "source_image": "dataset\\minimaps_v2\\task_01\\subject_00025_task_01_v2.png"
+    },
+    {
+      "dtype": "float32",
+      "image_checksum": "ac3d51c14b0142f30fc7ec567f8177d140b64f38c08fffa328a37d06f90a9bb5",
+      "shape": [
+        3,
+        224,
+        224
+      ],
+      "source_image": "dataset\\minimaps_v2\\task_01\\subject_00026_task_01_v2.png"
+    },
+    {
+      "dtype": "float32",
+      "image_checksum": "9d6dd4a10ecf3f33eb633b2be8b734c94b3400378a7ed77667e6c36e4a6edce4",
+      "shape": [
+        3,
+        224,
+        224
+      ],
+      "source_image": "dataset\\minimaps_v2\\task_01\\subject_00027_task_01_v2.png"
+    },
+    {
+      "dtype": "float32",
+      "image_checksum": "909da839a251cb36ea7c53772dac4f75669fe7879adcabe571e9c706dcfcd331",
+      "shape": [
+        3,
+        224,
+        224
+      ],
+      "source_image": "dataset\\minimaps_v2\\task_01\\subject_00028_task_01_v2.png"
+    },
+    {
+      "dtype": "float32",
+      "image_checksum": "7e19dcda68b669c68ab6e350c3f562a3e7d72d2c52094d9e09a06abec626afa6",
+      "shape": [
+        3,
+        224,
+        224
+      ],
+      "source_image": "dataset\\minimaps_v2\\task_01\\subject_00029_task_01_v2.png"
+    },
+    {
+      "dtype": "float32",
+      "image_checksum": "22f22b9a5bcb82ac2c8faf3aa1004692484dd8b29dc70ef033b7899fdc33cb61",
+      "shape": [
+        3,
+        224,
+        224
+      ],
+      "source_image": "dataset\\minimaps_v2\\task_01\\subject_00030_task_01_v2.png"
+    },
+    {
+      "dtype": "float32",
+      "image_checksum": "89589e47800c41e8e40b911c6fc9d5fc581ac9ac6dd75ddccf8156e39ddfb3b6",
+      "shape": [
+        3,
+        224,
+        224
+      ],
+      "source_image": "dataset\\minimaps_v2\\task_01\\subject_00031_task_01_v2.png"
+    },
+    {
+      "dtype": "float32",
+      "image_checksum": "fba03abb48b396a88f49f2bd408011dacfa43f201773f87405594fbe59a9c279",
+      "shape": [
+        3,
+        224,
+        224
+      ],
+      "source_image": "dataset\\minimaps_v2\\task_01\\subject_00032_task_01_v2.png"
+    },
+    {
+      "dtype": "float32",
+      "image_checksum": "20451a4e0dba214382d8f542d99f86641e7f84a7f42d9162eb758d552e338ee7",
+      "shape": [
+        3,
+        224,
+        224
+      ],
+      "source_image": "dataset\\minimaps_v2\\task_01\\subject_00033_task_01_v2.png"
+    },
+    {
+      "dtype": "float32",
+      "image_checksum": "6aa1bc057659e2add1d19b6b50c9240b99b6fe0ee7e2fdfa096fb75b0509b5f7",
+      "shape": [
+        3,
+        224,
+        224
+      ],
+      "source_image": "dataset\\minimaps_v2\\task_01\\subject_00034_task_01_v2.png"
+    },
+    {
+      "dtype": "float32",
+      "image_checksum": "9a6d02bbd3a418cccccb54fdb098b958e1383338b457010541e6b934b55eca44",
+      "shape": [
+        3,
+        224,
+        224
+      ],
+      "source_image": "dataset\\minimaps_v2\\task_01\\subject_00036_task_01_v2.png"
+    },
+    {
+      "dtype": "float32",
+      "image_checksum": "1585601bd1c9499a8d7fa74feebdfd53307a161836ed13960c53975dd6ebb0f0",
+      "shape": [
+        3,
+        224,
+        224
+      ],
+      "source_image": "dataset\\minimaps_v2\\task_01\\subject_00039_task_01_v2.png"
+    },
+    {
+      "dtype": "float32",
+      "image_checksum": "01445530469d98b4b8df288050e739ae949ec08049a950724e5cf3ad7216b322",
+      "shape": [
+        3,
+        224,
+        224
+      ],
+      "source_image": "dataset\\minimaps_v2\\task_01\\subject_00040_task_01_v2.png"
+    },
+    {
+      "dtype": "float32",
+      "image_checksum": "1d11ede2169a1dd1397a35b50125be5cffcf41c60220828fc46fb20b696e254d",
+      "shape": [
+        3,
+        224,
+        224
+      ],
+      "source_image": "dataset\\minimaps_v2\\task_01\\subject_00041_task_01_v2.png"
+    },
+    {
+      "dtype": "float32",
+      "image_checksum": "1eca052d3448da97642cdf1e6afd7ce4671dc11029c760034c52c4c89df38178",
+      "shape": [
+        3,
+        224,
+        224
+      ],
+      "source_image": "dataset\\minimaps_v2\\task_01\\subject_00043_task_01_v2.png"
+    },
+    {
+      "dtype": "float32",
+      "image_checksum": "762bd3022a9acd077f6d329bc7193da13556afbf95ec344ad9bccb84d37c6250",
+      "shape": [
+        3,
+        224,
+        224
+      ],
+      "source_image": "dataset\\minimaps_v2\\task_01\\subject_00044_task_01_v2.png"
+    },
+    {
+      "dtype": "float32",
+      "image_checksum": "5df13488cc19533f52e75ea9d488c3b36639dc7d5751188026526279c78796cf",
+      "shape": [
+        3,
+        224,
+        224
+      ],
+      "source_image": "dataset\\minimaps_v2\\task_01\\subject_00048_task_01_v2.png"
+    },
+    {
+      "dtype": "float32",
+      "image_checksum": "db5237b97768d717e6f12d244053f94f0475c78ca507d686e0545abb0ba8b9ab",
+      "shape": [
+        3,
+        224,
+        224
+      ],
+      "source_image": "dataset\\minimaps_v2\\task_01\\subject_00049_task_01_v2.png"
+    },
+    {
+      "dtype": "float32",
+      "image_checksum": "baf35d4bee75fdb164e93f0a5619585d209fad8db2ac30d6c9acb8cb1fb51fa5",
+      "shape": [
+        3,
+        224,
+        224
+      ],
+      "source_image": "dataset\\minimaps_v2\\task_01\\subject_00051_task_01_v2.png"
+    },
+    {
+      "dtype": "float32",
+      "image_checksum": "d22be7c80432a5e5ff468f1f420a8e730cf1e3642f96a64a50e5d2e9e8e56c7a",
+      "shape": [
+        3,
+        224,
+        224
+      ],
+      "source_image": "dataset\\minimaps_v2\\task_01\\subject_00052_task_01_v2.png"
+    },
+    {
+      "dtype": "float32",
+      "image_checksum": "45b56bec4f542cf26eec1ac495b530a15bd68a2811038b466a1faa02ab464845",
+      "shape": [
+        3,
+        224,
+        224
+      ],
+      "source_image": "dataset\\minimaps_v2\\task_01\\subject_00053_task_01_v2.png"
+    },
+    {
+      "dtype": "float32",
+      "image_checksum": "4ec0b8a545b0c68e10fe54a7be7b5d9bb498a876c363291d080a036afd66d52c",
+      "shape": [
+        3,
+        224,
+        224
+      ],
+      "source_image": "dataset\\minimaps_v2\\task_01\\subject_00054_task_01_v2.png"
+    },
+    {
+      "dtype": "float32",
+      "image_checksum": "894c06051c14e5d1c94052c57485f2d49de299fa18597124a50c2534070587c2",
+      "shape": [
+        3,
+        224,
+        224
+      ],
+      "source_image": "dataset\\minimaps_v2\\task_01\\subject_00055_task_01_v2.png"
+    },
+    {
+      "dtype": "float32",
+      "image_checksum": "435c8eed0593e938899dac9a3d8ab774e4f4c8b4366f56ca2b7be512fdf8f78e",
+      "shape": [
+        3,
+        224,
+        224
+      ],
+      "source_image": "dataset\\minimaps_v2\\task_01\\subject_00057_task_01_v2.png"
+    },
+    {
+      "dtype": "float32",
+      "image_checksum": "ff8a6e5df7b532956cddda3eab1983e6e727860efd958d50b575c9f0ec3a4132",
+      "shape": [
+        3,
+        224,
+        224
+      ],
+      "source_image": "dataset\\minimaps_v2\\task_01\\subject_00060_task_01_v2.png"
+    },
+    {
+      "dtype": "float32",
+      "image_checksum": "06fee6689cdc73740658879742b4e0746939e5870ff6798d7f2ca06968bbc512",
+      "shape": [
+        3,
+        224,
+        224
+      ],
+      "source_image": "dataset\\minimaps_v2\\task_01\\subject_00062_task_01_v2.png"
+    },
+    {
+      "dtype": "float32",
+      "image_checksum": "df9b7e8b8cc576dcb1cbf7d60cf7feaf2b4cb9b8a12cf7cf246ea1de1c9254a9",
+      "shape": [
+        3,
+        224,
+        224
+      ],
+      "source_image": "dataset\\minimaps_v2\\task_01\\subject_00066_task_01_v2.png"
+    },
+    {
+      "dtype": "float32",
+      "image_checksum": "86298b980e6e7935ce26b0d403a4f7b97d8b4afd03e4563dbe84de05c9c602e3",
+      "shape": [
+        3,
+        224,
+        224
+      ],
+      "source_image": "dataset\\minimaps_v2\\task_01\\subject_00067_task_01_v2.png"
+    },
+    {
+      "dtype": "float32",
+      "image_checksum": "f45aec90ce6175ed005b37445d01a5e6e75dfe87bfc4f157900fb77eb0166814",
+      "shape": [
+        3,
+        224,
+        224
+      ],
+      "source_image": "dataset\\minimaps_v2\\task_01\\subject_00069_task_01_v2.png"
+    },
+    {
+      "dtype": "float32",
+      "image_checksum": "b2e539d36fc5d091dbfe7737ebf9be9241910da4f3034cb0a8ad58e6560d8bb7",
+      "shape": [
+        3,
+        224,
+        224
+      ],
+      "source_image": "dataset\\minimaps_v2\\task_01\\subject_00070_task_01_v2.png"
+    },
+    {
+      "dtype": "float32",
+      "image_checksum": "9ccbae41dd5ac4a41b77833d0a431aff4759075689d41d724ccc16c019f4021f",
+      "shape": [
+        3,
+        224,
+        224
+      ],
+      "source_image": "dataset\\minimaps_v2\\task_01\\subject_00071_task_01_v2.png"
+    },
+    {
+      "dtype": "float32",
+      "image_checksum": "9984c80233097a4932fa4624fec445a9a76da1488c747819289b3f594698728e",
+      "shape": [
+        3,
+        224,
+        224
+      ],
+      "source_image": "dataset\\minimaps_v2\\task_01\\subject_00072_task_01_v2.png"
+    },
+    {
+      "dtype": "float32",
+      "image_checksum": "74cfe505a1c104d2a162e7cc231b880627d1b5c8c99b74a259026b26e6f51c35",
+      "shape": [
+        3,
+        224,
+        224
+      ],
+      "source_image": "dataset\\minimaps_v2\\task_01\\subject_00073_task_01_v2.png"
+    },
+    {
+      "dtype": "float32",
+      "image_checksum": "4ab73d3fb61e00956a9e3bce0dc1720994ad6d1f487b3ac8d3c7425f6069c21d",
+      "shape": [
+        3,
+        224,
+        224
+      ],
+      "source_image": "dataset\\minimaps_v2\\task_01\\subject_00074_task_01_v2.png"
+    },
+    {
+      "dtype": "float32",
+      "image_checksum": "0e221ba17d0136d7bea9f0fbc48ec229f7cc5dc44af307dc6e88ff9009bcb530",
+      "shape": [
+        3,
+        224,
+        224
+      ],
+      "source_image": "dataset\\minimaps_v2\\task_01\\subject_00075_task_01_v2.png"
+    },
+    {
+      "dtype": "float32",
+      "image_checksum": "e13473a8329ae1deb1143bb5a8f42af6b7d9c2c0e6e3428604911a88a6b95492",
+      "shape": [
+        3,
+        224,
+        224
+      ],
+      "source_image": "dataset\\minimaps_v2\\task_01\\subject_00076_task_01_v2.png"
+    },
+    {
+      "dtype": "float32",
+      "image_checksum": "a66945ec7e267d9ec8f1e497e5d6b2bd89d5490ffaf3b72de5b916020b8ac5c1",
+      "shape": [
+        3,
+        224,
+        224
+      ],
+      "source_image": "dataset\\minimaps_v2\\task_01\\subject_00077_task_01_v2.png"
+    },
+    {
+      "dtype": "float32",
+      "image_checksum": "e925d073b96371dff3ed192c960ab0f245eae2a163a50e97d1b8b01fc5b192c1",
+      "shape": [
+        3,
+        224,
+        224
+      ],
+      "source_image": "dataset\\minimaps_v2\\task_01\\subject_00078_task_01_v2.png"
+    },
+    {
+      "dtype": "float32",
+      "image_checksum": "17e74d48631665a0c143430459fa1a95f5765b631a4a670aed12e9962be3187b",
+      "shape": [
+        3,
+        224,
+        224
+      ],
+      "source_image": "dataset\\minimaps_v2\\task_01\\subject_00082_task_01_v2.png"
+    },
+    {
+      "dtype": "float32",
+      "image_checksum": "fecbd06906092c37749ca033d5784cc1d3549f9b55e82506463fb49c0d63cc04",
+      "shape": [
+        3,
+        224,
+        224
+      ],
+      "source_image": "dataset\\minimaps_v2\\task_01\\subject_00083_task_01_v2.png"
+    },
+    {
+      "dtype": "float32",
+      "image_checksum": "ef34769b3c7cc66d9b2b55662fde5ec6df8d5e06cad8a62016535e50aae1f62d",
+      "shape": [
+        3,
+        224,
+        224
+      ],
+      "source_image": "dataset\\minimaps_v2\\task_01\\subject_00084_task_01_v2.png"
+    },
+    {
+      "dtype": "float32",
+      "image_checksum": "61148d05c52e5c8be91c2d3b5f7a53663728471a540d035754f1a5320484cf72",
+      "shape": [
+        3,
+        224,
+        224
+      ],
+      "source_image": "dataset\\minimaps_v2\\task_01\\subject_00085_task_01_v2.png"
+    },
+    {
+      "dtype": "float32",
+      "image_checksum": "ba6aa69a855bde809bdd02d11f9c3f8e451fad6eb0dc218e333db0080a10c7ac",
+      "shape": [
+        3,
+        224,
+        224
+      ],
+      "source_image": "dataset\\minimaps_v2\\task_01\\subject_00087_task_01_v2.png"
+    },
+    {
+      "dtype": "float32",
+      "image_checksum": "8b3bd056b0252eaabda892c0d0329a5b383e1d8ab760fda1b7d584c56cb6dbb1",
+      "shape": [
+        3,
+        224,
+        224
+      ],
+      "source_image": "dataset\\minimaps_v2\\task_01\\subject_00090_task_01_v2.png"
+    },
+    {
+      "dtype": "float32",
+      "image_checksum": "3157564e4248791a3cc06330ebd26ca101f298b137f240e332bfbba7eb994325",
+      "shape": [
+        3,
+        224,
+        224
+      ],
+      "source_image": "dataset\\minimaps_v2\\task_01\\subject_00091_task_01_v2.png"
+    },
+    {
+      "dtype": "float32",
+      "image_checksum": "b9a299d584a4cf0c2cec20699c009b122a46d9f83f0041925d3b07bb3a6d39dc",
+      "shape": [
+        3,
+        224,
+        224
+      ],
+      "source_image": "dataset\\minimaps_v2\\task_01\\subject_00092_task_01_v2.png"
+    },
+    {
+      "dtype": "float32",
+      "image_checksum": "2a068425d3b847a2f14580889ebc0733fe13c4070110daa319aa93209c5ac6c9",
+      "shape": [
+        3,
+        224,
+        224
+      ],
+      "source_image": "dataset\\minimaps_v2\\task_01\\subject_00094_task_01_v2.png"
+    },
+    {
+      "dtype": "float32",
+      "image_checksum": "fcdf4f71e3b623c9046cf67b838f27252f81d18e20a5280b67911b4a810b0e50",
+      "shape": [
+        3,
+        224,
+        224
+      ],
+      "source_image": "dataset\\minimaps_v2\\task_01\\subject_00095_task_01_v2.png"
+    },
+    {
+      "dtype": "float32",
+      "image_checksum": "7a2c7c64ffd705d4e84d53fb3750a5a3bbdc15868eaa2cefa4e2892d3c3b041f",
+      "shape": [
+        3,
+        224,
+        224
+      ],
+      "source_image": "dataset\\minimaps_v2\\task_01\\subject_00096_task_01_v2.png"
+    },
+    {
+      "dtype": "float32",
+      "image_checksum": "a6169af7a1d4da4dd905cd730f5cb45179a1b9d26689b8450440eaf2c647275d",
+      "shape": [
+        3,
+        224,
+        224
+      ],
+      "source_image": "dataset\\minimaps_v2\\task_01\\subject_00097_task_01_v2.png"
+    },
+    {
+      "dtype": "float32",
+      "image_checksum": "715daffb1d5b4bcc9f18ab976187a7f19b8c01c3963d79e5401d46e8c5cbb3e3",
+      "shape": [
+        3,
+        224,
+        224
+      ],
+      "source_image": "dataset\\minimaps_v2\\task_01\\subject_00098_task_01_v2.png"
+    },
+    {
+      "dtype": "float32",
+      "image_checksum": "67d0557df6bcc54b6890996847e9bc8b6cd94b53772413a5c03912232d02344a",
+      "shape": [
+        3,
+        224,
+        224
+      ],
+      "source_image": "dataset\\minimaps_v2\\task_03\\subject_00001_task_03_v2.png"
+    },
+    {
+      "dtype": "float32",
+      "image_checksum": "94846c816c57f367272ab1f272d7882c65486ac69d893f7238f9fc3666dd15ac",
+      "shape": [
+        3,
+        224,
+        224
+      ],
+      "source_image": "dataset\\minimaps_v2\\task_03\\subject_00002_task_03_v2.png"
+    },
+    {
+      "dtype": "float32",
+      "image_checksum": "4a05e548b06186345ed65351888e6af64f8b11a54fd9c27bfab6577fed0dacf1",
+      "shape": [
+        3,
+        224,
+        224
+      ],
+      "source_image": "dataset\\minimaps_v2\\task_03\\subject_00003_task_03_v2.png"
+    },
+    {
+      "dtype": "float32",
+      "image_checksum": "38be7452c01a07237835ad553a4593b0f41e8287bdcd4f53cec25a0d8cc5d0c2",
+      "shape": [
+        3,
+        224,
+        224
+      ],
+      "source_image": "dataset\\minimaps_v2\\task_03\\subject_00004_task_03_v2.png"
+    },
+    {
+      "dtype": "float32",
+      "image_checksum": "dc168225fbd2fdc388d592b43d3e50f1bd2c4038ac6b833f28ed11a2c237b174",
+      "shape": [
+        3,
+        224,
+        224
+      ],
+      "source_image": "dataset\\minimaps_v2\\task_03\\subject_00005_task_03_v2.png"
+    },
+    {
+      "dtype": "float32",
+      "image_checksum": "34590d83276f8b859323610735cbaaa488f51bf6c0fa410eddedfc31c17c6c2c",
+      "shape": [
+        3,
+        224,
+        224
+      ],
+      "source_image": "dataset\\minimaps_v2\\task_03\\subject_00006_task_03_v2.png"
+    },
+    {
+      "dtype": "float32",
+      "image_checksum": "a8c7b9f57a2344852cfb0322c60efc1386ddc0ec97603e682e006c490aa59150",
+      "shape": [
+        3,
+        224,
+        224
+      ],
+      "source_image": "dataset\\minimaps_v2\\task_03\\subject_00007_task_03_v2.png"
+    },
+    {
+      "dtype": "float32",
+      "image_checksum": "829ec8dd395aab91d6e51437bb307304309208af8a5f2217a26b9644e09cea11",
+      "shape": [
+        3,
+        224,
+        224
+      ],
+      "source_image": "dataset\\minimaps_v2\\task_03\\subject_00008_task_03_v2.png"
+    },
+    {
+      "dtype": "float32",
+      "image_checksum": "d81de5682a7ed5786b6efe8022b350565deb745d1f32ccd4479d8f59bb61d421",
+      "shape": [
+        3,
+        224,
+        224
+      ],
+      "source_image": "dataset\\minimaps_v2\\task_03\\subject_00009_task_03_v2.png"
+    },
+    {
+      "dtype": "float32",
+      "image_checksum": "eff6e8df141f5171eee07400915c90e3e107bfd4af40ffdc22b56809d967d1eb",
+      "shape": [
+        3,
+        224,
+        224
+      ],
+      "source_image": "dataset\\minimaps_v2\\task_03\\subject_00010_task_03_v2.png"
+    },
+    {
+      "dtype": "float32",
+      "image_checksum": "3273ba9e9ee7086c0e01f6c9de14e0b17a9a42e8ece4ac1ac09fc7e30bdb8542",
+      "shape": [
+        3,
+        224,
+        224
+      ],
+      "source_image": "dataset\\minimaps_v2\\task_03\\subject_00013_task_03_v2.png"
+    },
+    {
+      "dtype": "float32",
+      "image_checksum": "a9954eee7e092a90082dcad3b6b274d1c3a8837bc53d2d0997ea9d1298c98e69",
+      "shape": [
+        3,
+        224,
+        224
+      ],
+      "source_image": "dataset\\minimaps_v2\\task_03\\subject_00014_task_03_v2.png"
+    },
+    {
+      "dtype": "float32",
+      "image_checksum": "0007abb6b4e50cc44da25d5b446b041fde34e41a5acd4cc4d6766c477069c764",
+      "shape": [
+        3,
+        224,
+        224
+      ],
+      "source_image": "dataset\\minimaps_v2\\task_03\\subject_00015_task_03_v2.png"
+    },
+    {
+      "dtype": "float32",
+      "image_checksum": "fb1fbfb37206706e5fbaae98e74dcb1a3ea76b360e35c74daac47fef70935d11",
+      "shape": [
+        3,
+        224,
+        224
+      ],
+      "source_image": "dataset\\minimaps_v2\\task_03\\subject_00016_task_03_v2.png"
+    },
+    {
+      "dtype": "float32",
+      "image_checksum": "4b9c38330bf278455459653ff1e8663c01d9d964fc9c890ff91fddc438594de5",
+      "shape": [
+        3,
+        224,
+        224
+      ],
+      "source_image": "dataset\\minimaps_v2\\task_03\\subject_00017_task_03_v2.png"
+    },
+    {
+      "dtype": "float32",
+      "image_checksum": "e2f7542de1491e5f895c788a8b6936bd12f3e2b35003532046b197c321d6b25e",
+      "shape": [
+        3,
+        224,
+        224
+      ],
+      "source_image": "dataset\\minimaps_v2\\task_03\\subject_00018_task_03_v2.png"
+    },
+    {
+      "dtype": "float32",
+      "image_checksum": "d8eb28b77e2928323b94bc88828a2d480271d957d17222f2ad70758729828414",
+      "shape": [
+        3,
+        224,
+        224
+      ],
+      "source_image": "dataset\\minimaps_v2\\task_03\\subject_00019_task_03_v2.png"
+    },
+    {
+      "dtype": "float32",
+      "image_checksum": "3157f6b51d905f70378a92333b7d4ab5920769f6990750c0439c9ebff085e7f0",
+      "shape": [
+        3,
+        224,
+        224
+      ],
+      "source_image": "dataset\\minimaps_v2\\task_03\\subject_00020_task_03_v2.png"
+    },
+    {
+      "dtype": "float32",
+      "image_checksum": "3f4c73142c6979443dac36d22c329ee9bb351be9e7b8eb94b97c79bdcfc859f0",
+      "shape": [
+        3,
+        224,
+        224
+      ],
+      "source_image": "dataset\\minimaps_v2\\task_03\\subject_00022_task_03_v2.png"
+    },
+    {
+      "dtype": "float32",
+      "image_checksum": "5d09c44f6bbd460b6d2a4422aa8862fabedd3146adad953c1561af9074d664b0",
+      "shape": [
+        3,
+        224,
+        224
+      ],
+      "source_image": "dataset\\minimaps_v2\\task_03\\subject_00023_task_03_v2.png"
+    },
+    {
+      "dtype": "float32",
+      "image_checksum": "00e7de7641e4dacc8950fecac07578304779faf52b04061941cf9113f5caaace",
+      "shape": [
+        3,
+        224,
+        224
+      ],
+      "source_image": "dataset\\minimaps_v2\\task_03\\subject_00024_task_03_v2.png"
+    },
+    {
+      "dtype": "float32",
+      "image_checksum": "806668e3b92bab8cd5760b35366c8d1ff9485613cea46e1c6ee2cd9d62a7e4b6",
+      "shape": [
+        3,
+        224,
+        224
+      ],
+      "source_image": "dataset\\minimaps_v2\\task_03\\subject_00025_task_03_v2.png"
+    },
+    {
+      "dtype": "float32",
+      "image_checksum": "af84eaaa8a16933aa45ebcacb5866c5895008a816d1f726b30dd4cf3b0ac286c",
+      "shape": [
+        3,
+        224,
+        224
+      ],
+      "source_image": "dataset\\minimaps_v2\\task_03\\subject_00026_task_03_v2.png"
+    },
+    {
+      "dtype": "float32",
+      "image_checksum": "2cf1118351b9c9e9ca1ac3b4543af0e91750f4573a8c61f516c0b54159a60df8",
+      "shape": [
+        3,
+        224,
+        224
+      ],
+      "source_image": "dataset\\minimaps_v2\\task_03\\subject_00027_task_03_v2.png"
+    },
+    {
+      "dtype": "float32",
+      "image_checksum": "5d266aa52df28f00c50368b872a09ec0f7d6459f7a66d08d2b114017d344380f",
+      "shape": [
+        3,
+        224,
+        224
+      ],
+      "source_image": "dataset\\minimaps_v2\\task_03\\subject_00028_task_03_v2.png"
+    },
+    {
+      "dtype": "float32",
+      "image_checksum": "10188fd409d1f93ad9c6c71a2271b98538842a22a2a7486438cc5030f36c9378",
+      "shape": [
+        3,
+        224,
+        224
+      ],
+      "source_image": "dataset\\minimaps_v2\\task_03\\subject_00029_task_03_v2.png"
+    },
+    {
+      "dtype": "float32",
+      "image_checksum": "18a012d92f8d94a21954e9b1ffa43382364a6cfb2a16112497876063e94e8796",
+      "shape": [
+        3,
+        224,
+        224
+      ],
+      "source_image": "dataset\\minimaps_v2\\task_03\\subject_00030_task_03_v2.png"
+    },
+    {
+      "dtype": "float32",
+      "image_checksum": "525a5c21646b10322c2a6dc74a4990fb78ac81f4006730d4d7a5391bb0b9a374",
+      "shape": [
+        3,
+        224,
+        224
+      ],
+      "source_image": "dataset\\minimaps_v2\\task_03\\subject_00031_task_03_v2.png"
+    },
+    {
+      "dtype": "float32",
+      "image_checksum": "1517ed55e39669d5899b10683ecc9c4b38761df6f02fba7c8afe29e6c3daa4f2",
+      "shape": [
+        3,
+        224,
+        224
+      ],
+      "source_image": "dataset\\minimaps_v2\\task_03\\subject_00032_task_03_v2.png"
+    },
+    {
+      "dtype": "float32",
+      "image_checksum": "52ee31a8e747a399a18c9f563ce8a4d22d632cad4e85e8d2b2d689a73d3b48a0",
+      "shape": [
+        3,
+        224,
+        224
+      ],
+      "source_image": "dataset\\minimaps_v2\\task_03\\subject_00033_task_03_v2.png"
+    },
+    {
+      "dtype": "float32",
+      "image_checksum": "36d4bcc4561c47ac432323f04408bc42f317e0351e89f4f04c36d96427bd19c2",
+      "shape": [
+        3,
+        224,
+        224
+      ],
+      "source_image": "dataset\\minimaps_v2\\task_03\\subject_00034_task_03_v2.png"
+    },
+    {
+      "dtype": "float32",
+      "image_checksum": "3ee1fcdd3737746dc530c44760475fed6bc4bbe2e9006dd8dfdc1a3824b6b599",
+      "shape": [
+        3,
+        224,
+        224
+      ],
+      "source_image": "dataset\\minimaps_v2\\task_03\\subject_00036_task_03_v2.png"
+    },
+    {
+      "dtype": "float32",
+      "image_checksum": "1ead79991d99e312bc5376e2c77b4477d1518193a12910d8ac788e9ef168e10f",
+      "shape": [
+        3,
+        224,
+        224
+      ],
+      "source_image": "dataset\\minimaps_v2\\task_03\\subject_00039_task_03_v2.png"
+    },
+    {
+      "dtype": "float32",
+      "image_checksum": "2fbf889b472552b069f3f9b15f90193ed2e8ecf5224dc357083f8319cfa71923",
+      "shape": [
+        3,
+        224,
+        224
+      ],
+      "source_image": "dataset\\minimaps_v2\\task_03\\subject_00040_task_03_v2.png"
+    },
+    {
+      "dtype": "float32",
+      "image_checksum": "b3508d738ce52f24e10c1bb5721804ea7b8faedff61dbe290a1ee342775d7e66",
+      "shape": [
+        3,
+        224,
+        224
+      ],
+      "source_image": "dataset\\minimaps_v2\\task_03\\subject_00041_task_03_v2.png"
+    },
+    {
+      "dtype": "float32",
+      "image_checksum": "d02df9279d287816d31d28196c57412d2eef7d0d0b963b4a9d1723380b595978",
+      "shape": [
+        3,
+        224,
+        224
+      ],
+      "source_image": "dataset\\minimaps_v2\\task_03\\subject_00043_task_03_v2.png"
+    },
+    {
+      "dtype": "float32",
+      "image_checksum": "42e2699716d624bfa54b31776c7869177d932e29443a20529c3fb188ab503cef",
+      "shape": [
+        3,
+        224,
+        224
+      ],
+      "source_image": "dataset\\minimaps_v2\\task_03\\subject_00044_task_03_v2.png"
+    },
+    {
+      "dtype": "float32",
+      "image_checksum": "7ad08b6220e4db05e3bcd813132432c15f214b85536b9a113fd25fcae0681679",
+      "shape": [
+        3,
+        224,
+        224
+      ],
+      "source_image": "dataset\\minimaps_v2\\task_03\\subject_00048_task_03_v2.png"
+    },
+    {
+      "dtype": "float32",
+      "image_checksum": "66a58df531dbe00992a1b5c66cec89c88bcdeda17f25b276de7a25ca77a1db34",
+      "shape": [
+        3,
+        224,
+        224
+      ],
+      "source_image": "dataset\\minimaps_v2\\task_03\\subject_00049_task_03_v2.png"
+    },
+    {
+      "dtype": "float32",
+      "image_checksum": "999148fc2f7c49712dce04ef031d42bf51e0282e1fe661252e2402ea7d4909a3",
+      "shape": [
+        3,
+        224,
+        224
+      ],
+      "source_image": "dataset\\minimaps_v2\\task_03\\subject_00051_task_03_v2.png"
+    },
+    {
+      "dtype": "float32",
+      "image_checksum": "93ae089f9225323978f913a2d76bc7db0b03677c3e104e616f64950930b3bcfc",
+      "shape": [
+        3,
+        224,
+        224
+      ],
+      "source_image": "dataset\\minimaps_v2\\task_03\\subject_00052_task_03_v2.png"
+    },
+    {
+      "dtype": "float32",
+      "image_checksum": "e6404490a1bd69610768c11b635aebd293c6efae425231252f794378b655836d",
+      "shape": [
+        3,
+        224,
+        224
+      ],
+      "source_image": "dataset\\minimaps_v2\\task_03\\subject_00053_task_03_v2.png"
+    },
+    {
+      "dtype": "float32",
+      "image_checksum": "2e23bb4694791005c27c6434f99032f060e3ce136f5ad2cfddbbca49ad3d9331",
+      "shape": [
+        3,
+        224,
+        224
+      ],
+      "source_image": "dataset\\minimaps_v2\\task_03\\subject_00054_task_03_v2.png"
+    },
+    {
+      "dtype": "float32",
+      "image_checksum": "01c595d5eb3fc0b09b199f42c0df7441712b9e6e49e08630adae0e2efb49c435",
+      "shape": [
+        3,
+        224,
+        224
+      ],
+      "source_image": "dataset\\minimaps_v2\\task_03\\subject_00055_task_03_v2.png"
+    },
+    {
+      "dtype": "float32",
+      "image_checksum": "52cdd11e8a2dd50bcad2d52b1b597cf90f96a01cb7f5445a5eac75ebb329c865",
+      "shape": [
+        3,
+        224,
+        224
+      ],
+      "source_image": "dataset\\minimaps_v2\\task_03\\subject_00057_task_03_v2.png"
+    },
+    {
+      "dtype": "float32",
+      "image_checksum": "e123f13a12c687c6886538cc46d1f47892013fa8e3ca43d09b063b6f7b26d548",
+      "shape": [
+        3,
+        224,
+        224
+      ],
+      "source_image": "dataset\\minimaps_v2\\task_03\\subject_00060_task_03_v2.png"
+    },
+    {
+      "dtype": "float32",
+      "image_checksum": "4692b6616c31021b48c1b5f528d7bbfa2c40e7b8b37f905d7b915d726e20992e",
+      "shape": [
+        3,
+        224,
+        224
+      ],
+      "source_image": "dataset\\minimaps_v2\\task_03\\subject_00061_task_03_v2.png"
+    },
+    {
+      "dtype": "float32",
+      "image_checksum": "ed06aa8388f55a5b52bd6591b68e243ccb0b4f30d8a586463ff712d77c9c87b7",
+      "shape": [
+        3,
+        224,
+        224
+      ],
+      "source_image": "dataset\\minimaps_v2\\task_03\\subject_00062_task_03_v2.png"
+    },
+    {
+      "dtype": "float32",
+      "image_checksum": "22b423e088484d6dfed65106b1a03e45f927d9f14eadce34d4e977b9f1bc9a19",
+      "shape": [
+        3,
+        224,
+        224
+      ],
+      "source_image": "dataset\\minimaps_v2\\task_03\\subject_00066_task_03_v2.png"
+    },
+    {
+      "dtype": "float32",
+      "image_checksum": "479594ab24cc6d993af003bdf780e90e8dcefe848f1d279cd737b07d357dd1a8",
+      "shape": [
+        3,
+        224,
+        224
+      ],
+      "source_image": "dataset\\minimaps_v2\\task_03\\subject_00067_task_03_v2.png"
+    },
+    {
+      "dtype": "float32",
+      "image_checksum": "5d79f9b1d633613d4a4c549830f54c575b9149723c76d3c297c79e5b9b844073",
+      "shape": [
+        3,
+        224,
+        224
+      ],
+      "source_image": "dataset\\minimaps_v2\\task_03\\subject_00069_task_03_v2.png"
+    },
+    {
+      "dtype": "float32",
+      "image_checksum": "3abdd1eaa4f473ec145055875ddf77505b5e195f6d9c63ab43676a3cde32986c",
+      "shape": [
+        3,
+        224,
+        224
+      ],
+      "source_image": "dataset\\minimaps_v2\\task_03\\subject_00070_task_03_v2.png"
+    },
+    {
+      "dtype": "float32",
+      "image_checksum": "de0b74e5214fe97cf6f3f30caf9bc0c03f2dcf6068bffad1d846cecccd743589",
+      "shape": [
+        3,
+        224,
+        224
+      ],
+      "source_image": "dataset\\minimaps_v2\\task_03\\subject_00071_task_03_v2.png"
+    },
+    {
+      "dtype": "float32",
+      "image_checksum": "a493a5f334f82b244b15d268d79aa4ac0b92463675397cef7d524d4ba794e02d",
+      "shape": [
+        3,
+        224,
+        224
+      ],
+      "source_image": "dataset\\minimaps_v2\\task_03\\subject_00072_task_03_v2.png"
+    },
+    {
+      "dtype": "float32",
+      "image_checksum": "ded87342efca932a99975558ec094bfdac62b9924ac9afe66162f646d706a559",
+      "shape": [
+        3,
+        224,
+        224
+      ],
+      "source_image": "dataset\\minimaps_v2\\task_03\\subject_00073_task_03_v2.png"
+    },
+    {
+      "dtype": "float32",
+      "image_checksum": "4a4e3d65f40083be2280b20bef6bb56735b7d047c39792b3b597cf28cbb5c64e",
+      "shape": [
+        3,
+        224,
+        224
+      ],
+      "source_image": "dataset\\minimaps_v2\\task_03\\subject_00074_task_03_v2.png"
+    },
+    {
+      "dtype": "float32",
+      "image_checksum": "7eee98f8b432f47d0a11fd53a58dfe8712d90b689a0cf479f8a62d1152c5b9c3",
+      "shape": [
+        3,
+        224,
+        224
+      ],
+      "source_image": "dataset\\minimaps_v2\\task_03\\subject_00075_task_03_v2.png"
+    },
+    {
+      "dtype": "float32",
+      "image_checksum": "85d0e93b4331258c5d5fa92a0aacbe1e90aa4fa62caae13d885337ad15afa5ff",
+      "shape": [
+        3,
+        224,
+        224
+      ],
+      "source_image": "dataset\\minimaps_v2\\task_03\\subject_00076_task_03_v2.png"
+    },
+    {
+      "dtype": "float32",
+      "image_checksum": "e959c22960ecef0c3b987291fe65d4d1acee33a5dc6dda947c9acff04f950af6",
+      "shape": [
+        3,
+        224,
+        224
+      ],
+      "source_image": "dataset\\minimaps_v2\\task_03\\subject_00077_task_03_v2.png"
+    },
+    {
+      "dtype": "float32",
+      "image_checksum": "d6e09d54a8b7653121978849a2ebb225a382a276acf4aa833e0680e7603a6898",
+      "shape": [
+        3,
+        224,
+        224
+      ],
+      "source_image": "dataset\\minimaps_v2\\task_03\\subject_00078_task_03_v2.png"
+    },
+    {
+      "dtype": "float32",
+      "image_checksum": "53874106956aa8fa49ce0be91991598f929c3833a2e925e0e77c982c03c20c91",
+      "shape": [
+        3,
+        224,
+        224
+      ],
+      "source_image": "dataset\\minimaps_v2\\task_03\\subject_00080_task_03_v2.png"
+    },
+    {
+      "dtype": "float32",
+      "image_checksum": "3325dea48ea5797679ca6249b11938551e6d236bb3d86b9a12a1690b3a184c04",
+      "shape": [
+        3,
+        224,
+        224
+      ],
+      "source_image": "dataset\\minimaps_v2\\task_03\\subject_00082_task_03_v2.png"
+    },
+    {
+      "dtype": "float32",
+      "image_checksum": "aecb5d76943fba42d9dbb6274d01c4fc0f5eb0c2815dfdd3cd776058ffa0be23",
+      "shape": [
+        3,
+        224,
+        224
+      ],
+      "source_image": "dataset\\minimaps_v2\\task_03\\subject_00083_task_03_v2.png"
+    },
+    {
+      "dtype": "float32",
+      "image_checksum": "2e6858a48ba7db806c537e0a009bbf929e1d0ae0d4892282b2ee7dbc3622df9d",
+      "shape": [
+        3,
+        224,
+        224
+      ],
+      "source_image": "dataset\\minimaps_v2\\task_03\\subject_00084_task_03_v2.png"
+    },
+    {
+      "dtype": "float32",
+      "image_checksum": "15d0de68ef5942037423908810647b2af33af81f9609dda316a23a439d94151c",
+      "shape": [
+        3,
+        224,
+        224
+      ],
+      "source_image": "dataset\\minimaps_v2\\task_03\\subject_00085_task_03_v2.png"
+    },
+    {
+      "dtype": "float32",
+      "image_checksum": "31a3b2414adf751fb795ae830df4b8cc6e08c98ecb2723da14604d8735512f54",
+      "shape": [
+        3,
+        224,
+        224
+      ],
+      "source_image": "dataset\\minimaps_v2\\task_03\\subject_00087_task_03_v2.png"
+    },
+    {
+      "dtype": "float32",
+      "image_checksum": "d9594c1e0f8563fe58c3d8305289a6cc35e3bf7db0328a625fa32a69a469a4f9",
+      "shape": [
+        3,
+        224,
+        224
+      ],
+      "source_image": "dataset\\minimaps_v2\\task_03\\subject_00089_task_03_v2.png"
+    },
+    {
+      "dtype": "float32",
+      "image_checksum": "e0a48fbe892fbec60318b858791c4802c4452027d12db12ea2b289595674d5a3",
+      "shape": [
+        3,
+        224,
+        224
+      ],
+      "source_image": "dataset\\minimaps_v2\\task_03\\subject_00090_task_03_v2.png"
+    },
+    {
+      "dtype": "float32",
+      "image_checksum": "2d7231a0142a1a6d84b22f2944fcdeb5f98bd53336110884610d5d4448ee8512",
+      "shape": [
+        3,
+        224,
+        224
+      ],
+      "source_image": "dataset\\minimaps_v2\\task_03\\subject_00091_task_03_v2.png"
+    },
+    {
+      "dtype": "float32",
+      "image_checksum": "23e2e1af59da7e1e20456d51cee7c6599a35dbbef5d6d73014c674fd99299bff",
+      "shape": [
+        3,
+        224,
+        224
+      ],
+      "source_image": "dataset\\minimaps_v2\\task_03\\subject_00092_task_03_v2.png"
+    },
+    {
+      "dtype": "float32",
+      "image_checksum": "8d2e2403af84f8f929d2d6677aa56a9376c6f941e8f799065b79e9500c49a5f3",
+      "shape": [
+        3,
+        224,
+        224
+      ],
+      "source_image": "dataset\\minimaps_v2\\task_03\\subject_00094_task_03_v2.png"
+    },
+    {
+      "dtype": "float32",
+      "image_checksum": "a44845803f46a17cfa8113ee05a1842ab711c37864370d9861283a928e469bf1",
+      "shape": [
+        3,
+        224,
+        224
+      ],
+      "source_image": "dataset\\minimaps_v2\\task_03\\subject_00095_task_03_v2.png"
+    },
+    {
+      "dtype": "float32",
+      "image_checksum": "4996764328511926180c374a8110d66fa19ce7101b4c319a204465cb89d0e735",
+      "shape": [
+        3,
+        224,
+        224
+      ],
+      "source_image": "dataset\\minimaps_v2\\task_03\\subject_00096_task_03_v2.png"
+    },
+    {
+      "dtype": "float32",
+      "image_checksum": "25c5a4d630436a1b2aed94236bd47159918057a7197dc5ba8ec589c312cf27eb",
+      "shape": [
+        3,
+        224,
+        224
+      ],
+      "source_image": "dataset\\minimaps_v2\\task_03\\subject_00097_task_03_v2.png"
+    },
+    {
+      "dtype": "float32",
+      "image_checksum": "e8cc2b2bbdf5ee0340c12a443a9cd341313ce34622b096851748f96681f532a4",
+      "shape": [
+        3,
+        224,
+        224
+      ],
+      "source_image": "dataset\\minimaps_v2\\task_03\\subject_00098_task_03_v2.png"
+    },
+    {
+      "dtype": "float32",
+      "image_checksum": "e25fa4625976d525a5c04ddbac1fc2921b82afeabe51264981ad846ff4b2918f",
+      "shape": [
+        3,
+        224,
+        224
+      ],
+      "source_image": "dataset\\minimaps_v2\\task_07\\subject_00001_task_07_v2.png"
+    },
+    {
+      "dtype": "float32",
+      "image_checksum": "ffd656cecd156da1b52c3233736f8a00d4aea05b167775c68c65e51d37d265fd",
+      "shape": [
+        3,
+        224,
+        224
+      ],
+      "source_image": "dataset\\minimaps_v2\\task_07\\subject_00002_task_07_v2.png"
+    },
+    {
+      "dtype": "float32",
+      "image_checksum": "6c41218fe927f1d1169c8fea2e8dbe613365b26605d5d22af33b7e0c1fe5e30c",
+      "shape": [
+        3,
+        224,
+        224
+      ],
+      "source_image": "dataset\\minimaps_v2\\task_07\\subject_00003_task_07_v2.png"
+    },
+    {
+      "dtype": "float32",
+      "image_checksum": "31e782e3b52291f9c314600c6d3014136f6d1d7681bbc6f21feaad08379342f2",
+      "shape": [
+        3,
+        224,
+        224
+      ],
+      "source_image": "dataset\\minimaps_v2\\task_07\\subject_00004_task_07_v2.png"
+    },
+    {
+      "dtype": "float32",
+      "image_checksum": "ca9b73190359327533dbc128ad5a325093d62a66ae8e29e87a17deecf980fd7f",
+      "shape": [
+        3,
+        224,
+        224
+      ],
+      "source_image": "dataset\\minimaps_v2\\task_07\\subject_00005_task_07_v2.png"
+    },
+    {
+      "dtype": "float32",
+      "image_checksum": "8923b04c1379a66c188b7bf06d0613d8b8ef859d3271daedfa8e4da0ad1f36c1",
+      "shape": [
+        3,
+        224,
+        224
+      ],
+      "source_image": "dataset\\minimaps_v2\\task_07\\subject_00006_task_07_v2.png"
+    },
+    {
+      "dtype": "float32",
+      "image_checksum": "8f9a7d2e6163364560ba3ef43946f90c60d0d2a944625cd84f8dd1549dd65d6a",
+      "shape": [
+        3,
+        224,
+        224
+      ],
+      "source_image": "dataset\\minimaps_v2\\task_07\\subject_00007_task_07_v2.png"
+    },
+    {
+      "dtype": "float32",
+      "image_checksum": "0b126c592c4c41bca514a3e80afbd934ffbcef87687cfc5a9895df7806baf3f4",
+      "shape": [
+        3,
+        224,
+        224
+      ],
+      "source_image": "dataset\\minimaps_v2\\task_07\\subject_00008_task_07_v2.png"
+    },
+    {
+      "dtype": "float32",
+      "image_checksum": "c6efdf269f14e3bb4aeefeff2aa97841daf792121724397c1e3f802d36e998d7",
+      "shape": [
+        3,
+        224,
+        224
+      ],
+      "source_image": "dataset\\minimaps_v2\\task_07\\subject_00009_task_07_v2.png"
+    },
+    {
+      "dtype": "float32",
+      "image_checksum": "831b4e9fd8408a1e69365bece11a2fbf7dbf76abfe1984e74b4f68b4de2e997b",
+      "shape": [
+        3,
+        224,
+        224
+      ],
+      "source_image": "dataset\\minimaps_v2\\task_07\\subject_00010_task_07_v2.png"
+    },
+    {
+      "dtype": "float32",
+      "image_checksum": "d98e67cb51a08bda48b619372fcc95d53b61c6cb2581307701214a7062441d6b",
+      "shape": [
+        3,
+        224,
+        224
+      ],
+      "source_image": "dataset\\minimaps_v2\\task_07\\subject_00013_task_07_v2.png"
+    },
+    {
+      "dtype": "float32",
+      "image_checksum": "fafc15f26cfa565635169e146312696a501f3a3765c6a9e7a2e01e0f300787bd",
+      "shape": [
+        3,
+        224,
+        224
+      ],
+      "source_image": "dataset\\minimaps_v2\\task_07\\subject_00014_task_07_v2.png"
+    },
+    {
+      "dtype": "float32",
+      "image_checksum": "0e0bb2502e62e10ecb8acbc3653e8e2e2fba19da9b0be503c151cc9c4581d08d",
+      "shape": [
+        3,
+        224,
+        224
+      ],
+      "source_image": "dataset\\minimaps_v2\\task_07\\subject_00015_task_07_v2.png"
+    },
+    {
+      "dtype": "float32",
+      "image_checksum": "18ffb9f97eb2220434971113b95937c663f617220d90d56effb1acc44eaae5bb",
+      "shape": [
+        3,
+        224,
+        224
+      ],
+      "source_image": "dataset\\minimaps_v2\\task_07\\subject_00016_task_07_v2.png"
+    },
+    {
+      "dtype": "float32",
+      "image_checksum": "2e728872b4c39fb39fe511e3257b2a224e7265507785bd9d74677f783059ef71",
+      "shape": [
+        3,
+        224,
+        224
+      ],
+      "source_image": "dataset\\minimaps_v2\\task_07\\subject_00017_task_07_v2.png"
+    },
+    {
+      "dtype": "float32",
+      "image_checksum": "76fe5118167482e7199aec93b9fad3214e4113aadf74ce21da0d5ca0e56de77f",
+      "shape": [
+        3,
+        224,
+        224
+      ],
+      "source_image": "dataset\\minimaps_v2\\task_07\\subject_00018_task_07_v2.png"
+    },
+    {
+      "dtype": "float32",
+      "image_checksum": "bbf2a829730af44c409cdbd2fe8938811c7552231b419228024ac14e3c84fcd9",
+      "shape": [
+        3,
+        224,
+        224
+      ],
+      "source_image": "dataset\\minimaps_v2\\task_07\\subject_00019_task_07_v2.png"
+    },
+    {
+      "dtype": "float32",
+      "image_checksum": "5d92025ebb588ed7bdbf3a41eae87af559bcb60dd0a0c81a3407a06170e9ce31",
+      "shape": [
+        3,
+        224,
+        224
+      ],
+      "source_image": "dataset\\minimaps_v2\\task_07\\subject_00020_task_07_v2.png"
+    },
+    {
+      "dtype": "float32",
+      "image_checksum": "5ad04d2ee11f7ab90cc3ba8103925061a375c271a34033746b97b7c319b04af8",
+      "shape": [
+        3,
+        224,
+        224
+      ],
+      "source_image": "dataset\\minimaps_v2\\task_07\\subject_00022_task_07_v2.png"
+    },
+    {
+      "dtype": "float32",
+      "image_checksum": "d26fc716f1596e5c5ca511dd75886ffc2eb968de28c88d8246d707c436bce9d1",
+      "shape": [
+        3,
+        224,
+        224
+      ],
+      "source_image": "dataset\\minimaps_v2\\task_07\\subject_00023_task_07_v2.png"
+    },
+    {
+      "dtype": "float32",
+      "image_checksum": "8133e2471cfc0715426aeebbb37a1c6bbcc86a54005938bcdfbc2bc696e8134b",
+      "shape": [
+        3,
+        224,
+        224
+      ],
+      "source_image": "dataset\\minimaps_v2\\task_07\\subject_00024_task_07_v2.png"
+    },
+    {
+      "dtype": "float32",
+      "image_checksum": "91a7882a6e93fa62de89c693c8815194f7034ef8325836a087ecba8efd0850dd",
+      "shape": [
+        3,
+        224,
+        224
+      ],
+      "source_image": "dataset\\minimaps_v2\\task_07\\subject_00025_task_07_v2.png"
+    },
+    {
+      "dtype": "float32",
+      "image_checksum": "7ae627799a7ba05e3ed107afa69598956af3b3ab2b48440ca1e0cf5ae26eaa6a",
+      "shape": [
+        3,
+        224,
+        224
+      ],
+      "source_image": "dataset\\minimaps_v2\\task_07\\subject_00026_task_07_v2.png"
+    },
+    {
+      "dtype": "float32",
+      "image_checksum": "38abe7555be34b00a7bbab836af24c502371166b0e3de09f327bdc8676882379",
+      "shape": [
+        3,
+        224,
+        224
+      ],
+      "source_image": "dataset\\minimaps_v2\\task_07\\subject_00027_task_07_v2.png"
+    },
+    {
+      "dtype": "float32",
+      "image_checksum": "b546dca1ff9899f824c59e25c299d0bb00ae6c69a5fa377125d895d3c49fe088",
+      "shape": [
+        3,
+        224,
+        224
+      ],
+      "source_image": "dataset\\minimaps_v2\\task_07\\subject_00028_task_07_v2.png"
+    },
+    {
+      "dtype": "float32",
+      "image_checksum": "f0af0a443a14bdbe794e0dd51c294efb57d86093cc96ba35c0ffaf21fcd0f3d1",
+      "shape": [
+        3,
+        224,
+        224
+      ],
+      "source_image": "dataset\\minimaps_v2\\task_07\\subject_00029_task_07_v2.png"
+    },
+    {
+      "dtype": "float32",
+      "image_checksum": "02ea57666db5b686e630f8c0a53c83843302451ee90586a713fa4515379eb006",
+      "shape": [
+        3,
+        224,
+        224
+      ],
+      "source_image": "dataset\\minimaps_v2\\task_07\\subject_00030_task_07_v2.png"
+    },
+    {
+      "dtype": "float32",
+      "image_checksum": "3964ea8fdc81d3b3fe46e3d144f53e1b66afcab67eb1ba215c5635dfe4a4c359",
+      "shape": [
+        3,
+        224,
+        224
+      ],
+      "source_image": "dataset\\minimaps_v2\\task_07\\subject_00031_task_07_v2.png"
+    },
+    {
+      "dtype": "float32",
+      "image_checksum": "14026653a02742e8739c83f31c026e1361eaea787c7f332abb8b21f780a20b61",
+      "shape": [
+        3,
+        224,
+        224
+      ],
+      "source_image": "dataset\\minimaps_v2\\task_07\\subject_00032_task_07_v2.png"
+    },
+    {
+      "dtype": "float32",
+      "image_checksum": "e5fea1b85f7c85417e94af034d8938615025607c585182790226dddb03d2674a",
+      "shape": [
+        3,
+        224,
+        224
+      ],
+      "source_image": "dataset\\minimaps_v2\\task_07\\subject_00033_task_07_v2.png"
+    },
+    {
+      "dtype": "float32",
+      "image_checksum": "d802d1fce6930d51dad99868f89ad0fb0e6fd10c6a9a6dba6d9042c33c306873",
+      "shape": [
+        3,
+        224,
+        224
+      ],
+      "source_image": "dataset\\minimaps_v2\\task_07\\subject_00034_task_07_v2.png"
+    },
+    {
+      "dtype": "float32",
+      "image_checksum": "e89f9c6e93154afe9f30f379df51c5e0f45dc6afd6a9c12bac4330465ac6e658",
+      "shape": [
+        3,
+        224,
+        224
+      ],
+      "source_image": "dataset\\minimaps_v2\\task_07\\subject_00036_task_07_v2.png"
+    },
+    {
+      "dtype": "float32",
+      "image_checksum": "30cc4542302b92e78b5ce1547ebfaff5a0b8d75b96cb6c4d77c320da5abec050",
+      "shape": [
+        3,
+        224,
+        224
+      ],
+      "source_image": "dataset\\minimaps_v2\\task_07\\subject_00039_task_07_v2.png"
+    },
+    {
+      "dtype": "float32",
+      "image_checksum": "bd3e3dd5514ac4d4cbfca43afdca3d0c436ae6cac8e77c87afcb3dd61ceeb2d0",
+      "shape": [
+        3,
+        224,
+        224
+      ],
+      "source_image": "dataset\\minimaps_v2\\task_07\\subject_00040_task_07_v2.png"
+    },
+    {
+      "dtype": "float32",
+      "image_checksum": "f6c29d6d8850f9bff4719050bc443b1d078113eb957256b6905a98042c9621b1",
+      "shape": [
+        3,
+        224,
+        224
+      ],
+      "source_image": "dataset\\minimaps_v2\\task_07\\subject_00041_task_07_v2.png"
+    },
+    {
+      "dtype": "float32",
+      "image_checksum": "62b89b5d9f329a7a387a0c8b01dfeedd522057fe7858577b49f549c060119fbf",
+      "shape": [
+        3,
+        224,
+        224
+      ],
+      "source_image": "dataset\\minimaps_v2\\task_07\\subject_00043_task_07_v2.png"
+    },
+    {
+      "dtype": "float32",
+      "image_checksum": "5f2c02b0c0ce704d6216f6b64816e408d48d3ddc872a48b0f48cb494e9864bea",
+      "shape": [
+        3,
+        224,
+        224
+      ],
+      "source_image": "dataset\\minimaps_v2\\task_07\\subject_00044_task_07_v2.png"
+    },
+    {
+      "dtype": "float32",
+      "image_checksum": "abb0ea22f2246d427248f1bf8000ea5b95907966a96f89632b01650e210fa380",
+      "shape": [
+        3,
+        224,
+        224
+      ],
+      "source_image": "dataset\\minimaps_v2\\task_07\\subject_00048_task_07_v2.png"
+    },
+    {
+      "dtype": "float32",
+      "image_checksum": "b3e46d51d9c4fa3b258cf73458d47b0147083a6596f471dfb44a59d8ca9e14a0",
+      "shape": [
+        3,
+        224,
+        224
+      ],
+      "source_image": "dataset\\minimaps_v2\\task_07\\subject_00049_task_07_v2.png"
+    },
+    {
+      "dtype": "float32",
+      "image_checksum": "a669e8391799515f163c46a4e543fda2fc17a8a71156b49fb35f9f2ecfacd73c",
+      "shape": [
+        3,
+        224,
+        224
+      ],
+      "source_image": "dataset\\minimaps_v2\\task_07\\subject_00051_task_07_v2.png"
+    },
+    {
+      "dtype": "float32",
+      "image_checksum": "5b29d6b1ab4031a7725e5d746c10a0a4d33a00dcb0a44c77e4b4bba01232db3d",
+      "shape": [
+        3,
+        224,
+        224
+      ],
+      "source_image": "dataset\\minimaps_v2\\task_07\\subject_00052_task_07_v2.png"
+    },
+    {
+      "dtype": "float32",
+      "image_checksum": "b80d6d171b9e26355f7e871a300681d089f55a09e2066597cf623224e97b8003",
+      "shape": [
+        3,
+        224,
+        224
+      ],
+      "source_image": "dataset\\minimaps_v2\\task_07\\subject_00053_task_07_v2.png"
+    },
+    {
+      "dtype": "float32",
+      "image_checksum": "1e5a208e99011db22069be9d48207e1453966d036a6450599a85c240521b8351",
+      "shape": [
+        3,
+        224,
+        224
+      ],
+      "source_image": "dataset\\minimaps_v2\\task_07\\subject_00054_task_07_v2.png"
+    },
+    {
+      "dtype": "float32",
+      "image_checksum": "da3e7db3c4e6929cbcee37fb8aee27bf1f7f5fba7be8ce0ce596cad4a23a3981",
+      "shape": [
+        3,
+        224,
+        224
+      ],
+      "source_image": "dataset\\minimaps_v2\\task_07\\subject_00055_task_07_v2.png"
+    },
+    {
+      "dtype": "float32",
+      "image_checksum": "6136a8aec67aad073a82bac16972aa58fad21ef7ebc8287ced6a009b5c876184",
+      "shape": [
+        3,
+        224,
+        224
+      ],
+      "source_image": "dataset\\minimaps_v2\\task_07\\subject_00057_task_07_v2.png"
+    },
+    {
+      "dtype": "float32",
+      "image_checksum": "fb5bb009236782e93b6146b58ba25dcf802b2c77adcd9095fae8d5bf69b8f5f9",
+      "shape": [
+        3,
+        224,
+        224
+      ],
+      "source_image": "dataset\\minimaps_v2\\task_07\\subject_00060_task_07_v2.png"
+    },
+    {
+      "dtype": "float32",
+      "image_checksum": "5dd85493ceb4c9640ad45f0e62af96373781ec2e9b1abb6adefe848ae502fae3",
+      "shape": [
+        3,
+        224,
+        224
+      ],
+      "source_image": "dataset\\minimaps_v2\\task_07\\subject_00061_task_07_v2.png"
+    },
+    {
+      "dtype": "float32",
+      "image_checksum": "708f304e7e100166c5fddd837a329e2b1fad430f332c8a910724c5595d8a1f8b",
+      "shape": [
+        3,
+        224,
+        224
+      ],
+      "source_image": "dataset\\minimaps_v2\\task_07\\subject_00062_task_07_v2.png"
+    },
+    {
+      "dtype": "float32",
+      "image_checksum": "50d415bfe285cb2a91188d9be55f76e384e444580583d57ce57dbf73b68eeeb9",
+      "shape": [
+        3,
+        224,
+        224
+      ],
+      "source_image": "dataset\\minimaps_v2\\task_07\\subject_00066_task_07_v2.png"
+    },
+    {
+      "dtype": "float32",
+      "image_checksum": "d72c909db49a6c57d5877528f3d5ac6574544d1675661415dd145356d5e97ae4",
+      "shape": [
+        3,
+        224,
+        224
+      ],
+      "source_image": "dataset\\minimaps_v2\\task_07\\subject_00067_task_07_v2.png"
+    },
+    {
+      "dtype": "float32",
+      "image_checksum": "7ed4734e1f8190056b23c0cf7efa3bd18799d4a10b460303af97e41bcb6acf2d",
+      "shape": [
+        3,
+        224,
+        224
+      ],
+      "source_image": "dataset\\minimaps_v2\\task_07\\subject_00069_task_07_v2.png"
+    },
+    {
+      "dtype": "float32",
+      "image_checksum": "9c8180dd3835402f34055fc92749e814fce449bc87054ec9be9be4eec0e582a9",
+      "shape": [
+        3,
+        224,
+        224
+      ],
+      "source_image": "dataset\\minimaps_v2\\task_07\\subject_00070_task_07_v2.png"
+    },
+    {
+      "dtype": "float32",
+      "image_checksum": "2fa4bc766505e6e84a91b938d97536812c4987dd59fd3501bd3464dc87198ed6",
+      "shape": [
+        3,
+        224,
+        224
+      ],
+      "source_image": "dataset\\minimaps_v2\\task_07\\subject_00071_task_07_v2.png"
+    },
+    {
+      "dtype": "float32",
+      "image_checksum": "31a19e3037e004bb8fb3431229fa8808d386669d16b3e1b35971868eb032bab2",
+      "shape": [
+        3,
+        224,
+        224
+      ],
+      "source_image": "dataset\\minimaps_v2\\task_07\\subject_00072_task_07_v2.png"
+    },
+    {
+      "dtype": "float32",
+      "image_checksum": "ab6f4aa2191a12833227ea17f84662c1cd735248dba1711eadb72d7b3a7b6cd2",
+      "shape": [
+        3,
+        224,
+        224
+      ],
+      "source_image": "dataset\\minimaps_v2\\task_07\\subject_00073_task_07_v2.png"
+    },
+    {
+      "dtype": "float32",
+      "image_checksum": "d95d0c0308168c7a3ac2462e391fd9ecfeb8f325942807e562a9d2084322e212",
+      "shape": [
+        3,
+        224,
+        224
+      ],
+      "source_image": "dataset\\minimaps_v2\\task_07\\subject_00074_task_07_v2.png"
+    },
+    {
+      "dtype": "float32",
+      "image_checksum": "d94b71e7ac18b63ab1a959153f8c36b10eee0b8db66928f80517ad41f858942f",
+      "shape": [
+        3,
+        224,
+        224
+      ],
+      "source_image": "dataset\\minimaps_v2\\task_07\\subject_00075_task_07_v2.png"
+    },
+    {
+      "dtype": "float32",
+      "image_checksum": "e624db25294235b54f71e3a2dc40281bcd3785862b3095d3044e752e9d5fb96f",
+      "shape": [
+        3,
+        224,
+        224
+      ],
+      "source_image": "dataset\\minimaps_v2\\task_07\\subject_00076_task_07_v2.png"
+    },
+    {
+      "dtype": "float32",
+      "image_checksum": "d9e9df23584fb325c54efaabd377dfb01ca217d0d48067a85b9cf54448db9659",
+      "shape": [
+        3,
+        224,
+        224
+      ],
+      "source_image": "dataset\\minimaps_v2\\task_07\\subject_00077_task_07_v2.png"
+    },
+    {
+      "dtype": "float32",
+      "image_checksum": "3db25e450fcdbd204b2e38f2af336572e0e2b230638732d4c34b9a72a88dfe8a",
+      "shape": [
+        3,
+        224,
+        224
+      ],
+      "source_image": "dataset\\minimaps_v2\\task_07\\subject_00078_task_07_v2.png"
+    },
+    {
+      "dtype": "float32",
+      "image_checksum": "1e89cd471dfe87e83e0f3d9adf0e7637e430a660f6984493ac6f0df2427d4041",
+      "shape": [
+        3,
+        224,
+        224
+      ],
+      "source_image": "dataset\\minimaps_v2\\task_07\\subject_00080_task_07_v2.png"
+    },
+    {
+      "dtype": "float32",
+      "image_checksum": "c9491266e4b1861f7aa1a991a08def7788907d46eb16bb36fdf0db4d055cc178",
+      "shape": [
+        3,
+        224,
+        224
+      ],
+      "source_image": "dataset\\minimaps_v2\\task_07\\subject_00082_task_07_v2.png"
+    },
+    {
+      "dtype": "float32",
+      "image_checksum": "022c071a0691f28fc70a7b9a0e7066d4ebeb402528febb088587a4e9443e6f6e",
+      "shape": [
+        3,
+        224,
+        224
+      ],
+      "source_image": "dataset\\minimaps_v2\\task_07\\subject_00083_task_07_v2.png"
+    },
+    {
+      "dtype": "float32",
+      "image_checksum": "bd951998c793bbae7a44a28dc27a2527d267e94acec8a7d555db14a847eabd3a",
+      "shape": [
+        3,
+        224,
+        224
+      ],
+      "source_image": "dataset\\minimaps_v2\\task_07\\subject_00084_task_07_v2.png"
+    },
+    {
+      "dtype": "float32",
+      "image_checksum": "3cfb1b156f3e56f19852689f6136075ef2666fd6f61e1e094d1d854f91dfbef8",
+      "shape": [
+        3,
+        224,
+        224
+      ],
+      "source_image": "dataset\\minimaps_v2\\task_07\\subject_00085_task_07_v2.png"
+    },
+    {
+      "dtype": "float32",
+      "image_checksum": "6d8efa488962d7126f54c8cffdd5d7a5ca1e29b2c7e5002dfc0972d818f7a8f4",
+      "shape": [
+        3,
+        224,
+        224
+      ],
+      "source_image": "dataset\\minimaps_v2\\task_07\\subject_00087_task_07_v2.png"
+    },
+    {
+      "dtype": "float32",
+      "image_checksum": "fd9f070c0bd9136c0ccb441ac041d403264e2a01b64e540e713ff1c8f19347d5",
+      "shape": [
+        3,
+        224,
+        224
+      ],
+      "source_image": "dataset\\minimaps_v2\\task_07\\subject_00089_task_07_v2.png"
+    },
+    {
+      "dtype": "float32",
+      "image_checksum": "6625ddf8d2dd26b6cc0e5605a0873bf8c8bdcf228540409fcf6abd911a8a2877",
+      "shape": [
+        3,
+        224,
+        224
+      ],
+      "source_image": "dataset\\minimaps_v2\\task_07\\subject_00090_task_07_v2.png"
+    },
+    {
+      "dtype": "float32",
+      "image_checksum": "fa394665d13a0241ecad9f6626e99420a39f50dd135d00beea2dbbd0905e0368",
+      "shape": [
+        3,
+        224,
+        224
+      ],
+      "source_image": "dataset\\minimaps_v2\\task_07\\subject_00091_task_07_v2.png"
+    },
+    {
+      "dtype": "float32",
+      "image_checksum": "f0d4579b167d5afcd82a3f0b184092636b6f8de73e44d1d6c975f9840d5e0d87",
+      "shape": [
+        3,
+        224,
+        224
+      ],
+      "source_image": "dataset\\minimaps_v2\\task_07\\subject_00092_task_07_v2.png"
+    },
+    {
+      "dtype": "float32",
+      "image_checksum": "667bb6879f2b8780a17ddab4c1ec90e90c90379018997cb6a03c67ccdd0da5a3",
+      "shape": [
+        3,
+        224,
+        224
+      ],
+      "source_image": "dataset\\minimaps_v2\\task_07\\subject_00094_task_07_v2.png"
+    },
+    {
+      "dtype": "float32",
+      "image_checksum": "f9c20ef701d327a1dbbbf5adbc9a0f0e48898f3d1a62af507ff54fe6b7a647a5",
+      "shape": [
+        3,
+        224,
+        224
+      ],
+      "source_image": "dataset\\minimaps_v2\\task_07\\subject_00095_task_07_v2.png"
+    },
+    {
+      "dtype": "float32",
+      "image_checksum": "421483223971a46361db049f70a30db3076b53aea8be99466e9df6d2ad8dd128",
+      "shape": [
+        3,
+        224,
+        224
+      ],
+      "source_image": "dataset\\minimaps_v2\\task_07\\subject_00096_task_07_v2.png"
+    },
+    {
+      "dtype": "float32",
+      "image_checksum": "5fbdbc359ea35bc5a566c0492c6532eb6646e568a1ec786a83def71271f54284",
+      "shape": [
+        3,
+        224,
+        224
+      ],
+      "source_image": "dataset\\minimaps_v2\\task_07\\subject_00097_task_07_v2.png"
+    },
+    {
+      "dtype": "float32",
+      "image_checksum": "3ebc90a0fa38fd0444a1e18780caaf93896a8ac69e7a771dffa0e27bd463b8fb",
+      "shape": [
+        3,
+        224,
+        224
+      ],
+      "source_image": "dataset\\minimaps_v2\\task_07\\subject_00098_task_07_v2.png"
+    }
+  ],
+  "rows": 222,
+  "shape": [
+    222,
+    3,
+    224,
+    224
+  ],
+  "torch_version": "2.11.0+cu128",
+  "torchvision_version": "0.26.0+cpu",
+  "transform": {
+    "antialiasing": true,
+    "interpolation": "bilinear",
+    "mean": [
+      0.485,
+      0.456,
+      0.406
+    ],
+    "no_augmentation": true,
+    "open": "RGB",
+    "random_transforms": [],
+    "resize": [
+      224,
+      224
+    ],
+    "source_size": [
+      512,
+      512
+    ],
+    "std": [
+      0.229,
+      0.224,
+      0.225
+    ],
+    "tensor_dtype": "float32",
+    "weights_enum": "ResNet18_Weights.IMAGENET1K_V1"
+  },
+  "transform_checksum": "7498a88f868f398e8351a0b280652fad92eb95e9ac3d64be6eea30afc6cdc4f1",
+  "weight_enum": "ResNet18_Weights.IMAGENET1K_V1"
+}
