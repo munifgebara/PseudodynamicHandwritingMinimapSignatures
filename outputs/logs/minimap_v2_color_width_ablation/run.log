@@ -1,0 +1,244 @@
+2026-07-15 12:45:45,368 INFO phase=setup issue=GH-24 mode=smoke
+2026-07-15 12:45:52,340 INFO phase=render rows=120
+2026-07-15 12:45:57,822 INFO phase=render rows=240
+2026-07-15 12:46:02,693 INFO phase=render rows=360
+2026-07-15 12:46:07,622 INFO phase=render rows=480
+2026-07-15 12:46:12,633 INFO phase=render rows=600
+2026-07-15 12:46:17,443 INFO phase=render rows=720
+2026-07-15 12:46:22,362 INFO phase=render rows=840
+2026-07-15 12:46:24,831 INFO phase=data subjects=75 samples=888
+2026-07-15 12:46:44,415 INFO phase=renderer_validation rows=888 failed=0
+2026-07-15 12:46:52,291 INFO phase=features extracted=128/888
+2026-07-15 12:46:59,906 INFO phase=features extracted=256/888
+2026-07-15 12:47:07,420 INFO phase=features extracted=384/888
+2026-07-15 12:47:14,871 INFO phase=features extracted=512/888
+2026-07-15 12:47:22,055 INFO phase=features extracted=640/888
+2026-07-15 12:47:29,396 INFO phase=features extracted=768/888
+2026-07-15 12:47:36,173 INFO phase=features extracted=888/888
+2026-07-15 12:47:36,821 INFO phase=cv variant=mono_fixed repeat=1 fold=1
+2026-07-15 12:47:36,898 INFO phase=cv variant=rgb_fixed repeat=1 fold=1
+2026-07-15 12:47:36,964 INFO phase=cv variant=mono_speed repeat=1 fold=1
+2026-07-15 12:47:37,029 INFO phase=cv variant=rgb_speed_v2 repeat=1 fold=1
+2026-07-15 12:48:32,279 INFO phase=complete duration_seconds=166.91
+2026-07-15 12:48:49,083 INFO phase=setup issue=GH-24 mode=moderate
+2026-07-15 12:48:50,120 INFO phase=render rows=120
+2026-07-15 12:48:50,285 INFO phase=render rows=240
+2026-07-15 12:48:50,429 INFO phase=render rows=360
+2026-07-15 12:48:50,554 INFO phase=render rows=480
+2026-07-15 12:48:50,642 INFO phase=render rows=600
+2026-07-15 12:48:50,722 INFO phase=render rows=720
+2026-07-15 12:48:50,802 INFO phase=render rows=840
+2026-07-15 12:48:51,077 INFO phase=data subjects=75 samples=888
+2026-07-15 12:49:09,769 INFO phase=renderer_validation rows=888 failed=0
+2026-07-15 12:49:09,933 INFO phase=cv variant=mono_fixed repeat=1 fold=1
+2026-07-15 12:49:10,019 INFO phase=cv variant=mono_fixed repeat=1 fold=2
+2026-07-15 12:49:10,104 INFO phase=cv variant=mono_fixed repeat=1 fold=3
+2026-07-15 12:49:10,191 INFO phase=cv variant=mono_fixed repeat=1 fold=4
+2026-07-15 12:49:10,276 INFO phase=cv variant=mono_fixed repeat=1 fold=5
+2026-07-15 12:49:10,362 INFO phase=cv variant=mono_fixed repeat=2 fold=1
+2026-07-15 12:49:10,448 INFO phase=cv variant=mono_fixed repeat=2 fold=2
+2026-07-15 12:49:10,534 INFO phase=cv variant=mono_fixed repeat=2 fold=3
+2026-07-15 12:49:10,619 INFO phase=cv variant=mono_fixed repeat=2 fold=4
+2026-07-15 12:49:10,704 INFO phase=cv variant=mono_fixed repeat=2 fold=5
+2026-07-15 12:49:10,790 INFO phase=cv variant=mono_fixed repeat=3 fold=1
+2026-07-15 12:49:10,880 INFO phase=cv variant=mono_fixed repeat=3 fold=2
+2026-07-15 12:49:10,964 INFO phase=cv variant=mono_fixed repeat=3 fold=3
+2026-07-15 12:49:11,050 INFO phase=cv variant=mono_fixed repeat=3 fold=4
+2026-07-15 12:49:11,136 INFO phase=cv variant=mono_fixed repeat=3 fold=5
+2026-07-15 12:49:11,240 INFO phase=cv variant=mono_fixed repeat=4 fold=1
+2026-07-15 12:49:11,336 INFO phase=cv variant=mono_fixed repeat=4 fold=2
+2026-07-15 12:49:11,433 INFO phase=cv variant=mono_fixed repeat=4 fold=3
+2026-07-15 12:49:11,518 INFO phase=cv variant=mono_fixed repeat=4 fold=4
+2026-07-15 12:49:11,604 INFO phase=cv variant=mono_fixed repeat=4 fold=5
+2026-07-15 12:49:11,689 INFO phase=cv variant=mono_fixed repeat=5 fold=1
+2026-07-15 12:49:11,775 INFO phase=cv variant=mono_fixed repeat=5 fold=2
+2026-07-15 12:49:11,865 INFO phase=cv variant=mono_fixed repeat=5 fold=3
+2026-07-15 12:49:11,951 INFO phase=cv variant=mono_fixed repeat=5 fold=4
+2026-07-15 12:49:12,035 INFO phase=cv variant=mono_fixed repeat=5 fold=5
+2026-07-15 12:49:12,154 INFO phase=cv variant=rgb_fixed repeat=1 fold=1
+2026-07-15 12:49:12,237 INFO phase=cv variant=rgb_fixed repeat=1 fold=2
+2026-07-15 12:49:12,319 INFO phase=cv variant=rgb_fixed repeat=1 fold=3
+2026-07-15 12:49:12,403 INFO phase=cv variant=rgb_fixed repeat=1 fold=4
+2026-07-15 12:49:12,485 INFO phase=cv variant=rgb_fixed repeat=1 fold=5
+2026-07-15 12:49:12,567 INFO phase=cv variant=rgb_fixed repeat=2 fold=1
+2026-07-15 12:49:12,650 INFO phase=cv variant=rgb_fixed repeat=2 fold=2
+2026-07-15 12:49:12,734 INFO phase=cv variant=rgb_fixed repeat=2 fold=3
+2026-07-15 12:49:12,820 INFO phase=cv variant=rgb_fixed repeat=2 fold=4
+2026-07-15 12:49:12,901 INFO phase=cv variant=rgb_fixed repeat=2 fold=5
+2026-07-15 12:49:12,984 INFO phase=cv variant=rgb_fixed repeat=3 fold=1
+2026-07-15 12:49:13,067 INFO phase=cv variant=rgb_fixed repeat=3 fold=2
+2026-07-15 12:49:13,151 INFO phase=cv variant=rgb_fixed repeat=3 fold=3
+2026-07-15 12:49:13,235 INFO phase=cv variant=rgb_fixed repeat=3 fold=4
+2026-07-15 12:49:13,318 INFO phase=cv variant=rgb_fixed repeat=3 fold=5
+2026-07-15 12:49:13,401 INFO phase=cv variant=rgb_fixed repeat=4 fold=1
+2026-07-15 12:49:13,482 INFO phase=cv variant=rgb_fixed repeat=4 fold=2
+2026-07-15 12:49:13,565 INFO phase=cv variant=rgb_fixed repeat=4 fold=3
+2026-07-15 12:49:13,649 INFO phase=cv variant=rgb_fixed repeat=4 fold=4
+2026-07-15 12:49:13,734 INFO phase=cv variant=rgb_fixed repeat=4 fold=5
+2026-07-15 12:49:13,821 INFO phase=cv variant=rgb_fixed repeat=5 fold=1
+2026-07-15 12:49:13,906 INFO phase=cv variant=rgb_fixed repeat=5 fold=2
+2026-07-15 12:49:13,991 INFO phase=cv variant=rgb_fixed repeat=5 fold=3
+2026-07-15 12:49:14,074 INFO phase=cv variant=rgb_fixed repeat=5 fold=4
+2026-07-15 12:49:14,156 INFO phase=cv variant=rgb_fixed repeat=5 fold=5
+2026-07-15 12:49:14,239 INFO phase=cv variant=mono_speed repeat=1 fold=1
+2026-07-15 12:49:14,345 INFO phase=cv variant=mono_speed repeat=1 fold=2
+2026-07-15 12:49:14,440 INFO phase=cv variant=mono_speed repeat=1 fold=3
+2026-07-15 12:49:14,530 INFO phase=cv variant=mono_speed repeat=1 fold=4
+2026-07-15 12:49:14,619 INFO phase=cv variant=mono_speed repeat=1 fold=5
+2026-07-15 12:49:14,713 INFO phase=cv variant=mono_speed repeat=2 fold=1
+2026-07-15 12:49:14,805 INFO phase=cv variant=mono_speed repeat=2 fold=2
+2026-07-15 12:49:14,892 INFO phase=cv variant=mono_speed repeat=2 fold=3
+2026-07-15 12:49:15,021 INFO phase=cv variant=mono_speed repeat=2 fold=4
+2026-07-15 12:49:15,140 INFO phase=cv variant=mono_speed repeat=2 fold=5
+2026-07-15 12:49:15,227 INFO phase=cv variant=mono_speed repeat=3 fold=1
+2026-07-15 12:49:15,316 INFO phase=cv variant=mono_speed repeat=3 fold=2
+2026-07-15 12:49:15,401 INFO phase=cv variant=mono_speed repeat=3 fold=3
+2026-07-15 12:49:15,487 INFO phase=cv variant=mono_speed repeat=3 fold=4
+2026-07-15 12:49:15,570 INFO phase=cv variant=mono_speed repeat=3 fold=5
+2026-07-15 12:49:15,652 INFO phase=cv variant=mono_speed repeat=4 fold=1
+2026-07-15 12:49:15,737 INFO phase=cv variant=mono_speed repeat=4 fold=2
+2026-07-15 12:49:15,822 INFO phase=cv variant=mono_speed repeat=4 fold=3
+2026-07-15 12:49:15,904 INFO phase=cv variant=mono_speed repeat=4 fold=4
+2026-07-15 12:49:15,986 INFO phase=cv variant=mono_speed repeat=4 fold=5
+2026-07-15 12:49:16,069 INFO phase=cv variant=mono_speed repeat=5 fold=1
+2026-07-15 12:49:16,153 INFO phase=cv variant=mono_speed repeat=5 fold=2
+2026-07-15 12:49:16,236 INFO phase=cv variant=mono_speed repeat=5 fold=3
+2026-07-15 12:49:16,320 INFO phase=cv variant=mono_speed repeat=5 fold=4
+2026-07-15 12:49:16,403 INFO phase=cv variant=mono_speed repeat=5 fold=5
+2026-07-15 12:49:16,488 INFO phase=cv variant=rgb_speed_v2 repeat=1 fold=1
+2026-07-15 12:49:16,572 INFO phase=cv variant=rgb_speed_v2 repeat=1 fold=2
+2026-07-15 12:49:16,655 INFO phase=cv variant=rgb_speed_v2 repeat=1 fold=3
+2026-07-15 12:49:16,742 INFO phase=cv variant=rgb_speed_v2 repeat=1 fold=4
+2026-07-15 12:49:16,828 INFO phase=cv variant=rgb_speed_v2 repeat=1 fold=5
+2026-07-15 12:49:16,912 INFO phase=cv variant=rgb_speed_v2 repeat=2 fold=1
+2026-07-15 12:49:16,996 INFO phase=cv variant=rgb_speed_v2 repeat=2 fold=2
+2026-07-15 12:49:17,080 INFO phase=cv variant=rgb_speed_v2 repeat=2 fold=3
+2026-07-15 12:49:17,165 INFO phase=cv variant=rgb_speed_v2 repeat=2 fold=4
+2026-07-15 12:49:17,248 INFO phase=cv variant=rgb_speed_v2 repeat=2 fold=5
+2026-07-15 12:49:17,331 INFO phase=cv variant=rgb_speed_v2 repeat=3 fold=1
+2026-07-15 12:49:17,416 INFO phase=cv variant=rgb_speed_v2 repeat=3 fold=2
+2026-07-15 12:49:17,502 INFO phase=cv variant=rgb_speed_v2 repeat=3 fold=3
+2026-07-15 12:49:17,586 INFO phase=cv variant=rgb_speed_v2 repeat=3 fold=4
+2026-07-15 12:49:17,669 INFO phase=cv variant=rgb_speed_v2 repeat=3 fold=5
+2026-07-15 12:49:17,753 INFO phase=cv variant=rgb_speed_v2 repeat=4 fold=1
+2026-07-15 12:49:17,839 INFO phase=cv variant=rgb_speed_v2 repeat=4 fold=2
+2026-07-15 12:49:17,923 INFO phase=cv variant=rgb_speed_v2 repeat=4 fold=3
+2026-07-15 12:49:18,008 INFO phase=cv variant=rgb_speed_v2 repeat=4 fold=4
+2026-07-15 12:49:18,092 INFO phase=cv variant=rgb_speed_v2 repeat=4 fold=5
+2026-07-15 12:49:18,181 INFO phase=cv variant=rgb_speed_v2 repeat=5 fold=1
+2026-07-15 12:49:18,267 INFO phase=cv variant=rgb_speed_v2 repeat=5 fold=2
+2026-07-15 12:49:18,351 INFO phase=cv variant=rgb_speed_v2 repeat=5 fold=3
+2026-07-15 12:49:18,435 INFO phase=cv variant=rgb_speed_v2 repeat=5 fold=4
+2026-07-15 12:49:18,520 INFO phase=cv variant=rgb_speed_v2 repeat=5 fold=5
+2026-07-15 13:06:11,722 INFO phase=complete duration_seconds=1042.64
+2026-07-15 13:08:55,416 INFO phase=setup issue=GH-24 mode=moderate
+2026-07-15 13:08:56,439 INFO phase=render rows=120
+2026-07-15 13:08:56,611 INFO phase=render rows=240
+2026-07-15 13:08:56,759 INFO phase=render rows=360
+2026-07-15 13:08:56,898 INFO phase=render rows=480
+2026-07-15 13:08:56,988 INFO phase=render rows=600
+2026-07-15 13:08:57,072 INFO phase=render rows=720
+2026-07-15 13:08:57,152 INFO phase=render rows=840
+2026-07-15 13:08:57,420 INFO phase=data subjects=75 samples=888
+2026-07-15 13:09:15,821 INFO phase=renderer_validation rows=888 failed=0
+2026-07-15 13:09:15,967 INFO phase=cv variant=mono_fixed repeat=1 fold=1
+2026-07-15 13:09:16,063 INFO phase=cv variant=mono_fixed repeat=1 fold=2
+2026-07-15 13:09:16,151 INFO phase=cv variant=mono_fixed repeat=1 fold=3
+2026-07-15 13:09:16,235 INFO phase=cv variant=mono_fixed repeat=1 fold=4
+2026-07-15 13:09:16,320 INFO phase=cv variant=mono_fixed repeat=1 fold=5
+2026-07-15 13:09:16,404 INFO phase=cv variant=mono_fixed repeat=2 fold=1
+2026-07-15 13:09:16,491 INFO phase=cv variant=mono_fixed repeat=2 fold=2
+2026-07-15 13:09:16,573 INFO phase=cv variant=mono_fixed repeat=2 fold=3
+2026-07-15 13:09:16,656 INFO phase=cv variant=mono_fixed repeat=2 fold=4
+2026-07-15 13:09:16,743 INFO phase=cv variant=mono_fixed repeat=2 fold=5
+2026-07-15 13:09:16,830 INFO phase=cv variant=mono_fixed repeat=3 fold=1
+2026-07-15 13:09:16,915 INFO phase=cv variant=mono_fixed repeat=3 fold=2
+2026-07-15 13:09:16,998 INFO phase=cv variant=mono_fixed repeat=3 fold=3
+2026-07-15 13:09:17,082 INFO phase=cv variant=mono_fixed repeat=3 fold=4
+2026-07-15 13:09:17,167 INFO phase=cv variant=mono_fixed repeat=3 fold=5
+2026-07-15 13:09:17,253 INFO phase=cv variant=mono_fixed repeat=4 fold=1
+2026-07-15 13:09:17,336 INFO phase=cv variant=mono_fixed repeat=4 fold=2
+2026-07-15 13:09:17,420 INFO phase=cv variant=mono_fixed repeat=4 fold=3
+2026-07-15 13:09:17,507 INFO phase=cv variant=mono_fixed repeat=4 fold=4
+2026-07-15 13:09:17,592 INFO phase=cv variant=mono_fixed repeat=4 fold=5
+2026-07-15 13:09:17,678 INFO phase=cv variant=mono_fixed repeat=5 fold=1
+2026-07-15 13:09:17,762 INFO phase=cv variant=mono_fixed repeat=5 fold=2
+2026-07-15 13:09:17,849 INFO phase=cv variant=mono_fixed repeat=5 fold=3
+2026-07-15 13:09:17,933 INFO phase=cv variant=mono_fixed repeat=5 fold=4
+2026-07-15 13:09:18,018 INFO phase=cv variant=mono_fixed repeat=5 fold=5
+2026-07-15 13:09:18,106 INFO phase=cv variant=rgb_fixed repeat=1 fold=1
+2026-07-15 13:09:18,192 INFO phase=cv variant=rgb_fixed repeat=1 fold=2
+2026-07-15 13:09:18,275 INFO phase=cv variant=rgb_fixed repeat=1 fold=3
+2026-07-15 13:09:18,358 INFO phase=cv variant=rgb_fixed repeat=1 fold=4
+2026-07-15 13:09:18,442 INFO phase=cv variant=rgb_fixed repeat=1 fold=5
+2026-07-15 13:09:18,526 INFO phase=cv variant=rgb_fixed repeat=2 fold=1
+2026-07-15 13:09:18,609 INFO phase=cv variant=rgb_fixed repeat=2 fold=2
+2026-07-15 13:09:18,691 INFO phase=cv variant=rgb_fixed repeat=2 fold=3
+2026-07-15 13:09:18,777 INFO phase=cv variant=rgb_fixed repeat=2 fold=4
+2026-07-15 13:09:18,862 INFO phase=cv variant=rgb_fixed repeat=2 fold=5
+2026-07-15 13:09:18,949 INFO phase=cv variant=rgb_fixed repeat=3 fold=1
+2026-07-15 13:09:19,036 INFO phase=cv variant=rgb_fixed repeat=3 fold=2
+2026-07-15 13:09:19,123 INFO phase=cv variant=rgb_fixed repeat=3 fold=3
+2026-07-15 13:09:19,209 INFO phase=cv variant=rgb_fixed repeat=3 fold=4
+2026-07-15 13:09:19,292 INFO phase=cv variant=rgb_fixed repeat=3 fold=5
+2026-07-15 13:09:19,375 INFO phase=cv variant=rgb_fixed repeat=4 fold=1
+2026-07-15 13:09:19,458 INFO phase=cv variant=rgb_fixed repeat=4 fold=2
+2026-07-15 13:09:19,539 INFO phase=cv variant=rgb_fixed repeat=4 fold=3
+2026-07-15 13:09:19,622 INFO phase=cv variant=rgb_fixed repeat=4 fold=4
+2026-07-15 13:09:19,705 INFO phase=cv variant=rgb_fixed repeat=4 fold=5
+2026-07-15 13:09:19,788 INFO phase=cv variant=rgb_fixed repeat=5 fold=1
+2026-07-15 13:09:19,872 INFO phase=cv variant=rgb_fixed repeat=5 fold=2
+2026-07-15 13:09:19,954 INFO phase=cv variant=rgb_fixed repeat=5 fold=3
+2026-07-15 13:09:20,038 INFO phase=cv variant=rgb_fixed repeat=5 fold=4
+2026-07-15 13:09:20,120 INFO phase=cv variant=rgb_fixed repeat=5 fold=5
+2026-07-15 13:09:20,203 INFO phase=cv variant=mono_speed repeat=1 fold=1
+2026-07-15 13:09:20,287 INFO phase=cv variant=mono_speed repeat=1 fold=2
+2026-07-15 13:09:20,371 INFO phase=cv variant=mono_speed repeat=1 fold=3
+2026-07-15 13:09:20,454 INFO phase=cv variant=mono_speed repeat=1 fold=4
+2026-07-15 13:09:20,536 INFO phase=cv variant=mono_speed repeat=1 fold=5
+2026-07-15 13:09:20,619 INFO phase=cv variant=mono_speed repeat=2 fold=1
+2026-07-15 13:09:20,705 INFO phase=cv variant=mono_speed repeat=2 fold=2
+2026-07-15 13:09:20,789 INFO phase=cv variant=mono_speed repeat=2 fold=3
+2026-07-15 13:09:20,875 INFO phase=cv variant=mono_speed repeat=2 fold=4
+2026-07-15 13:09:20,960 INFO phase=cv variant=mono_speed repeat=2 fold=5
+2026-07-15 13:09:21,048 INFO phase=cv variant=mono_speed repeat=3 fold=1
+2026-07-15 13:09:21,135 INFO phase=cv variant=mono_speed repeat=3 fold=2
+2026-07-15 13:09:21,221 INFO phase=cv variant=mono_speed repeat=3 fold=3
+2026-07-15 13:09:21,305 INFO phase=cv variant=mono_speed repeat=3 fold=4
+2026-07-15 13:09:21,389 INFO phase=cv variant=mono_speed repeat=3 fold=5
+2026-07-15 13:09:21,472 INFO phase=cv variant=mono_speed repeat=4 fold=1
+2026-07-15 13:09:21,558 INFO phase=cv variant=mono_speed repeat=4 fold=2
+2026-07-15 13:09:21,642 INFO phase=cv variant=mono_speed repeat=4 fold=3
+2026-07-15 13:09:21,728 INFO phase=cv variant=mono_speed repeat=4 fold=4
+2026-07-15 13:09:21,812 INFO phase=cv variant=mono_speed repeat=4 fold=5
+2026-07-15 13:09:21,902 INFO phase=cv variant=mono_speed repeat=5 fold=1
+2026-07-15 13:09:21,989 INFO phase=cv variant=mono_speed repeat=5 fold=2
+2026-07-15 13:09:22,074 INFO phase=cv variant=mono_speed repeat=5 fold=3
+2026-07-15 13:09:22,160 INFO phase=cv variant=mono_speed repeat=5 fold=4
+2026-07-15 13:09:22,246 INFO phase=cv variant=mono_speed repeat=5 fold=5
+2026-07-15 13:09:22,568 INFO phase=cv variant=rgb_speed_v2 repeat=1 fold=1
+2026-07-15 13:09:22,653 INFO phase=cv variant=rgb_speed_v2 repeat=1 fold=2
+2026-07-15 13:09:22,736 INFO phase=cv variant=rgb_speed_v2 repeat=1 fold=3
+2026-07-15 13:09:22,817 INFO phase=cv variant=rgb_speed_v2 repeat=1 fold=4
+2026-07-15 13:09:22,904 INFO phase=cv variant=rgb_speed_v2 repeat=1 fold=5
+2026-07-15 13:09:22,987 INFO phase=cv variant=rgb_speed_v2 repeat=2 fold=1
+2026-07-15 13:09:23,069 INFO phase=cv variant=rgb_speed_v2 repeat=2 fold=2
+2026-07-15 13:09:23,150 INFO phase=cv variant=rgb_speed_v2 repeat=2 fold=3
+2026-07-15 13:09:23,234 INFO phase=cv variant=rgb_speed_v2 repeat=2 fold=4
+2026-07-15 13:09:23,316 INFO phase=cv variant=rgb_speed_v2 repeat=2 fold=5
+2026-07-15 13:09:23,400 INFO phase=cv variant=rgb_speed_v2 repeat=3 fold=1
+2026-07-15 13:09:23,482 INFO phase=cv variant=rgb_speed_v2 repeat=3 fold=2
+2026-07-15 13:09:23,567 INFO phase=cv variant=rgb_speed_v2 repeat=3 fold=3
+2026-07-15 13:09:23,650 INFO phase=cv variant=rgb_speed_v2 repeat=3 fold=4
+2026-07-15 13:09:23,733 INFO phase=cv variant=rgb_speed_v2 repeat=3 fold=5
+2026-07-15 13:09:23,816 INFO phase=cv variant=rgb_speed_v2 repeat=4 fold=1
+2026-07-15 13:09:23,902 INFO phase=cv variant=rgb_speed_v2 repeat=4 fold=2
+2026-07-15 13:09:23,985 INFO phase=cv variant=rgb_speed_v2 repeat=4 fold=3
+2026-07-15 13:09:24,069 INFO phase=cv variant=rgb_speed_v2 repeat=4 fold=4
+2026-07-15 13:09:24,153 INFO phase=cv variant=rgb_speed_v2 repeat=4 fold=5
+2026-07-15 13:09:24,237 INFO phase=cv variant=rgb_speed_v2 repeat=5 fold=1
+2026-07-15 13:09:24,321 INFO phase=cv variant=rgb_speed_v2 repeat=5 fold=2
+2026-07-15 13:09:24,405 INFO phase=cv variant=rgb_speed_v2 repeat=5 fold=3
+2026-07-15 13:09:24,489 INFO phase=cv variant=rgb_speed_v2 repeat=5 fold=4
+2026-07-15 13:09:24,573 INFO phase=cv variant=rgb_speed_v2 repeat=5 fold=5
+2026-07-15 13:26:27,073 INFO phase=complete duration_seconds=1051.66

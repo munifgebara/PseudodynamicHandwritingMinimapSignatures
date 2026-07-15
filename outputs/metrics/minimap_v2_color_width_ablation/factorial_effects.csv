@@ -1,0 +1,7 @@
+effect,macro_f1_difference,interpretation,absolute_difference_between_forms
+color_at_fixed_width,0.03967208590496274,semantic color effect when stroke width is fixed,
+color_at_speed_width,0.09239903931684768,semantic color effect when speed width is present,
+width_in_monochrome,0.08005692937199782,inverse-speed width effect without semantic color,
+width_with_color,0.13278388278388276,inverse-speed width effect with semantic color,
+color_width_interaction_form_1,0.052726953411884936,positive interaction: color and width work better together,
+color_width_interaction_form_2,0.052726953411884936,positive interaction: color and width work better together,0.0

@@ -1,0 +1,5 @@
+variant,rows,lpq_rgb_features,geometry_width_features,total_features,matrix_columns,finite,descriptor
+mono_fixed,222,768,44,812,812,True,lpq_rgb_visual_geometry_width
+rgb_fixed,222,768,44,812,812,True,lpq_rgb_visual_geometry_width
+mono_speed,222,768,44,812,812,True,lpq_rgb_visual_geometry_width
+rgb_speed_v2,222,768,44,812,812,True,lpq_rgb_visual_geometry_width

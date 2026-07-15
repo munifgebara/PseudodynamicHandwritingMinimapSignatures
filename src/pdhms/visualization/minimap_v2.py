@@ -36,10 +36,14 @@ class MinimapV2Config:
     margin: int = 20
     antialias_scale: int = 3
     encoding_version: str = "2.0"
+    semantic_color: bool = True
+    speed_width: bool = True
     semantic_channel_min: int = 30
     semantic_channel_max: int = 220
     stroke_width_min_px: int = 1
     stroke_width_max_px: int = 8
+    fixed_width_px: int = 4
+    pen_down_rgb: tuple[int, int, int] = (30, 30, 30)
     background_rgb: tuple[int, int, int] = (255, 255, 255)
     pen_up_rgb: tuple[int, int, int] = (225, 225, 225)
     pen_up_dash: tuple[float, float] = (4.0, 4.0)
@@ -249,24 +253,30 @@ def encode_segments_v2(
             _normalize_with_numpy(speeds, pressure, altitude, azimuth, profile)
         )
 
-    color_min = config.semantic_channel_min
-    color_span = config.semantic_channel_max - config.semantic_channel_min
-    rgb = np.column_stack(
-        [
-            np.rint(color_min + color_span * norm_pressure),
-            np.rint(color_min + color_span * norm_altitude),
-            np.rint(color_min + color_span * norm_azimuth),
-        ]
-    )
-    rgb = np.clip(rgb, color_min, config.semantic_channel_max).astype(np.uint8)
+    if config.semantic_color:
+        color_min = config.semantic_channel_min
+        color_span = config.semantic_channel_max - config.semantic_channel_min
+        rgb = np.column_stack(
+            [
+                np.rint(color_min + color_span * norm_pressure),
+                np.rint(color_min + color_span * norm_altitude),
+                np.rint(color_min + color_span * norm_azimuth),
+            ]
+        )
+        rgb = np.clip(rgb, color_min, config.semantic_channel_max).astype(np.uint8)
+    else:
+        rgb = np.tile(np.asarray(config.pen_down_rgb, dtype=np.uint8), (len(data) - 1, 1))
 
-    width_range = config.stroke_width_max_px - config.stroke_width_min_px
-    stroke_width = np.rint(config.stroke_width_max_px - width_range * norm_speed)
-    stroke_width = np.clip(
-        stroke_width,
-        config.stroke_width_min_px,
-        config.stroke_width_max_px,
-    ).astype(np.int16)
+    if config.speed_width:
+        width_range = config.stroke_width_max_px - config.stroke_width_min_px
+        stroke_width = np.rint(config.stroke_width_max_px - width_range * norm_speed)
+        stroke_width = np.clip(
+            stroke_width,
+            config.stroke_width_min_px,
+            config.stroke_width_max_px,
+        ).astype(np.int16)
+    else:
+        stroke_width = np.full(len(data) - 1, int(config.fixed_width_px), dtype=np.int16)
 
     warning_count = corrected + int(np.count_nonzero(~np.isfinite(speeds)))
     return SegmentEncoding(
