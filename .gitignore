@@ -30,6 +30,7 @@ dataset/processed/**
 !dataset/processed/.gitkeep
 dataset/viewer_data/**
 !dataset/viewer_data/.gitkeep
+dataset/*.zip
 outputs/figures/**
 !outputs/figures/.gitkeep
 outputs/cache/**
@@ -42,6 +43,9 @@ outputs/models/**
 !outputs/models/.gitkeep
 outputs/reports/**
 !outputs/reports/.gitkeep
+!outputs/reports/README.md
+outputs/xai/**
+!outputs/xai/.gitkeep
 
 # Local environment
 .env

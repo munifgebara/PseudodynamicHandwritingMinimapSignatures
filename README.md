@@ -185,6 +185,8 @@ outputs/manifests/minimap_v2/
 - [Migration to Minimap V2](docs/MIGRATION_TO_MINIMAP_V2.md)
 - [Rebuilding the Project](docs/REBUILDING_THE_PROJECT.md)
 - [Project Scope](docs/PROJECT_SCOPE.md)
+- [Project Decisions](docs/PROJECT_DECISIONS.md)
+- [Research Report Index](outputs/reports/README.md)
 
 ## Testing
 
